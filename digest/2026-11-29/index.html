@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Research Digest · 2026-11-29 论文精读日报</title><link rel="stylesheet" href="../../static/katex/katex.min.css"><style>
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-hover: #f0f7f2;
+  --text: #2c313a;
+  --text-strong: #111827;
+  --muted: #666d78;
+  --border: #e5e7eb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --title: #258540;
+  --q-red: #c62828;
+  --q-border: #f3d4d4;
+  --accent: #e67e00;
+  --table-head: #f3f4f6;
+  --table-stripe: #fafafa;
+  --code-bg: #f1f5f9;
+  --code-fg: #b91c1c;
+  --mark-bg: #fef08a;
+  --mark-fg: #111827;
+  --bar-bg: rgba(255, 255, 255, 0.94);
+}
+[data-theme="dark"] {
+  --bg: #101318;
+  --surface: #181c23;
+  --surface-2: #1f2530;
+  --surface-hover: #222c28;
+  --text: #d8dee9;
+  --text-strong: #f3f4f6;
+  --muted: #9aa3b2;
+  --border: #2c3340;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --title: #4ade80;
+  --q-red: #f87171;
+  --q-border: #4a2a2d;
+  --accent: #fb923c;
+  --table-head: #222833;
+  --table-stripe: #1c212a;
+  --code-bg: #242b38;
+  --code-fg: #fca5a5;
+  --mark-bg: #854d0e;
+  --mark-fg: #fef9c3;
+  --bar-bg: rgba(24, 28, 35, 0.94);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.82 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  padding-bottom: 112px;
+}
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--title); outline-offset: 2px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1020px; margin: auto; padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px; color: var(--title); text-decoration: none;
+}
+.brand-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.date-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date-select {
+  background: var(--surface); color: var(--text-strong); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.nav-pill {
+  font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.nav-pill:hover { color: var(--title); border-color: var(--title); }
+main { max-width: 1020px; margin: 20px auto 0; padding: 0 18px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 24px; color: var(--text-strong); line-height: 1.3; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: #e8f5ec; color: #166534;
+}
+[data-theme="dark"] .status-pill { background: #143624; color: #86efac; }
+.status-pill.partial { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .status-pill.partial { background: #3d2c10; color: #fcd34d; }
+.sec-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.sec-header h2 { margin: 0; font-size: 19px; color: var(--text-strong); }
+.sec-sub { font-size: 13px; color: var(--muted); }
+.topic-legend {
+  margin: -4px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-size: 12.8px; color: var(--muted);
+}
+.topic-legend summary {
+  cursor: pointer; font-weight: 600; color: var(--text); list-style: none;
+  display: inline-flex; align-items: center; gap: 6px; user-select: none;
+}
+.topic-legend summary::-webkit-details-marker { display: none; }
+.topic-legend summary::after { content: "▾"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.topic-legend[open] summary::after { transform: rotate(180deg); }
+.topic-legend-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+}
+.topic-legend-item { display: flex; align-items: baseline; gap: 7px; line-height: 1.5; }
+.topic-legend-item span:last-child { color: var(--text); }
+.brief-list { display: flex; flex-direction: column; gap: 11px; }
+.brief-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.brief-item.is-deep {
+  border-left: 3.5px solid var(--title);
+  background: linear-gradient(90deg, rgba(37, 133, 64, 0.035) 0%, var(--surface) 22%);
+}
+[data-theme="dark"] .brief-item.is-deep {
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.06) 0%, var(--surface) 22%);
+}
+.brief-item:hover { border-color: var(--title); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+.brief-rank { flex-shrink: 0; padding-top: 2px; }
+.brief-main { flex: 1; min-width: 0; }
+.brief-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.brief-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+.btn-brief {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
+  text-decoration: none; line-height: 1.4; transition: border-color .15s, color .15s, background-color .15s;
+}
+.btn-brief:hover { border-color: var(--title); color: var(--title); background: var(--surface-hover); }
+.btn-brief-deep {
+  background: #e8f5ec; border-color: #b7e4c7; color: #166534;
+}
+.btn-brief-deep:hover { background: #dcfce7; border-color: var(--title); color: #14532d; }
+[data-theme="dark"] .btn-brief-deep { background: #143624; border-color: #22543d; color: #86efac; }
+.brief-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.brief-score { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.rank-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+}
+.brief-item.is-deep .rank-num { background: var(--title); color: #fff; border-color: var(--title); }
+.brief-title {
+  font-weight: 650; font-size: 15.5px; color: var(--title); text-decoration: none;
+  line-height: 1.44; overflow-wrap: anywhere;
+}
+.brief-title:hover { text-decoration: underline; }
+.brief-summary { margin: 8px 0 0; font-size: 14px; color: var(--text); line-height: 1.68; max-width: 78ch; }
+.paper-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; vertical-align: middle; white-space: nowrap;
+}
+.badge-deep { background: #dcfce7; color: #166534; }
+.badge-high { background: #fee2e2; color: #991b1b; }
+.badge-mid { background: #fef3c7; color: #92400e; }
+.badge-low { background: #f3f4f6; color: #4b5563; }
+.badge-topic { background: #e0f2fe; color: #075985; }
+.badge-vis-method { background: #dcfce7; color: #166534; }
+.badge-vis-exp { background: #dbeafe; color: #1e40af; }
+[data-theme="dark"] .badge-deep { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-high { background: #451a1a; color: #fca5a5; }
+[data-theme="dark"] .badge-mid { background: #3d2c10; color: #fcd34d; }
+[data-theme="dark"] .badge-low { background: #272d38; color: #9aa3b2; }
+[data-theme="dark"] .badge-topic { background: #172d44; color: #7dd3fc; }
+[data-theme="dark"] .badge-vis-method { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-vis-exp { background: #172554; color: #93c5fd; }
+.act-link {
+  font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+  padding: 1px 6px; border-radius: 5px;
+}
+.act-link:hover { text-decoration: underline; background: rgba(230, 126, 0, 0.08); }
+
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 26px; margin: 18px 0; box-shadow: var(--shadow);
+  scroll-margin-top: 66px;
+}
+.paper-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.paper-title { margin: 4px 0 8px; font-size: 20px; line-height: 1.4; color: var(--title); }
+.paper-title a { color: inherit; text-decoration: none; }
+.paper-title a:hover { text-decoration: underline; }
+.paper-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.paper-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-mini {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-mini:hover { border-color: var(--title); color: var(--title); }
+.one-liner-box {
+  margin: 14px 0 10px; padding: 11px 15px; border-radius: 9px;
+  background: var(--surface-2); border-left: 3.5px solid var(--title);
+  font-size: 14.8px; color: var(--text-strong); line-height: 1.65;
+}
+.paper-body.collapsed { display: none; }
+.q-heading {
+  color: var(--q-red); font-size: 17.5px; font-weight: 700;
+  margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--q-border);
+}
+.paper-body h3, .paper-body h4 {
+  color: var(--text-strong); font-size: 15.5px; margin: 16px 0 8px;
+}
+.paper-body p { margin: 8px 0; }
+.paper-body ul, .paper-body ol { padding-left: 22px; margin: 8px 0; }
+.paper-body li { margin: 6px 0; }
+.paper-body strong { color: var(--text-strong); }
+.paper-body code {
+  background: var(--code-bg); color: var(--code-fg);
+  padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.paper-body pre {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px;
+}
+.paper-body pre code { background: none; color: inherit; padding: 0; }
+.paper-body blockquote {
+  margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--title);
+  background: var(--surface-2); color: var(--muted); border-radius: 0 6px 6px 0;
+}
+.math-block { overflow-x: auto; padding: 6px 0; text-align: center; }
+.tablewrap {
+  overflow-x: auto; margin: 14px 0; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+th { background: var(--table-head); color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: var(--table-stripe); }
+tbody tr:hover { background: var(--surface-hover); }
+
+.vis-figure {
+  margin: 16px 0; padding: 12px; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+[data-theme="dark"] .vis-figure { background: #1d222b; }
+.vis-img-wrap {
+  background: #ffffff; border-radius: 6px; padding: 6px; text-align: center;
+  cursor: zoom-in;
+}
+.vis-img-wrap img {
+  display: block; max-width: 100%; max-height: 620px; width: auto; height: auto;
+  margin: auto; border-radius: 4px;
+}
+.vis-cap {
+  margin-top: 9px; font-size: 13.2px; color: var(--muted); line-height: 1.55;
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+.app-bar {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: var(--bar-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); flex-wrap: nowrap; white-space: nowrap;
+}
+.app-bar input[type="search"] {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; width: 200px; outline: none;
+}
+.app-bar input[type="search"]:focus { border-color: var(--title); }
+.app-bar label { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.app-bar button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.app-bar button:hover { border-color: var(--title); color: var(--title); }
+mark.kw-hl { background: var(--mark-bg); color: var(--mark-fg); padding: 0 2px; border-radius: 3px; }
+.hidden-by-filter { display: none !important; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.85);
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 8px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.toast {
+  position: fixed; top: 64px; right: 20px; z-index: 90;
+  background: var(--title); color: #fff; padding: 8px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0; transform: translateY(-8px); transition: all .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.archive-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.archive-card:hover { border-color: var(--title); transform: translateY(-1px); }
+@media (max-width: 680px) {
+  main { padding: 0 10px; }
+  .hero, .paper-card { padding: 15px 14px; }
+  .paper-title { font-size: 17.5px; }
+  .brief-item { padding: 12px 13px; gap: 10px; }
+  .brief-top { flex-direction: column; gap: 8px; }
+  .paper-card-head { flex-direction: column; gap: 10px; }
+  .brief-summary { max-width: none; }
+  .app-bar { border-radius: 14px; bottom: 8px; padding: 6px 10px; gap: 6px; flex-wrap: wrap; white-space: normal; }
+  .app-bar input[type="search"] { width: 130px; }
+}
+</style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html">📚 Daily Research Digest Digest <span class="brand-sub">Cool Papers 精读版</span></a><div class="date-nav"><select id="date-select" class="date-select" aria-label="切换日报日期"><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-29" selected>2026-11-29</option></select><a class="nav-pill" href="#brief">精简速览</a><a class="nav-pill" href="#deep">精选深读</a><a class="nav-pill" href="../../archive/index.html">全部归档</a></div></div></header><main><section class="hero"><h1>Daily Research Digest · 2026-11-29 论文精读日报</h1><div class="hero-meta"><span class="status-pill partial">部分完成（精选深读 5/5 已全部完成；部分上游候选/源留待续扫）</span><span>扫描候选 1402 篇 · 精简速览 10 篇 · 精选深读 3 篇</span></div></section><section id="brief"><div class="sec-header"><h2>📌 精简速览（Top 10 相关论文）</h2><span class="sec-sub">按相关性从高到低排序 · 标 ★ 项下方附完整 Q1–Q6 图文深读</span></div><details class="topic-legend"><summary>标签说明：当日命中 7 个研究主题（点击展开完整含义）</summary><div class="topic-legend-grid"><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1">细粒度 IQA</span><span>细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1.a">参考、锚点与关系标尺</span><span>图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1.b">主观评价与成对比较统计</span><span>主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2">多任务 IQA 智能代理</span><span>图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2.a">视觉工具与主动感知能力</span><span>围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3">质量概率分布与表征蒸馏</span><span>将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3.b">推理即表征</span><span>推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务…</span></div></div></details><div class="brief-list"><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">1</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxivsignals.io/papers/2610.10133" target="_blank" rel="noreferrer">HarnessIR: Harnessing Multimodal Foundation Models for Universal Real-World Image Restoration · ArXivSignals</a><div class="brief-actions"><a class="btn-brief" href="https://arxivsignals.io/papers/2610.10133" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-1">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="brief-score">Rerank 0.85</span></div><p class="brief-summary">五阶段 harness 驱动冻结多模态模型做真实图像修复，自建配对集 DF-Score 达 62.0。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">2</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/html/2602.08033" target="_blank" rel="noreferrer">The Benefits of Diversity: Combining Comparisons and Ratings for Efficient Scoring</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/html/2602.08033" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-2">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span><span class="brief-score">Rerank 0.62</span></div><p class="brief-summary">提出 SCoRa 联合建模评分与比较，合成实验显示高分加权指标下混合预算优于单一反馈。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">3</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/html/2610.09440" target="_blank" rel="noreferrer">Mixture of Layers:Dynamic Layer Routing for Visual Reasoning</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/html/2610.09440" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-3">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">用文本指令路由视觉编码器中间层并做 top-k 聚合，LLaVA-1.5 上 V*Bench 从 71.43% 升到 84.87%。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">4</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="http://arxiv.org/abs/2605.24553v1" target="_blank" rel="noreferrer">IQA-Spider: Unifying Multi-Granularity Image Quality Assessment with Reasoning, Grounding and Referring</a><div class="brief-actions"><a class="btn-brief" href="http://arxiv.org/abs/2605.24553v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="brief-score">Rerank 0.95</span></div><p class="brief-summary">提出四任务多粒度IQA范式与33K数据集，用两阶段训练和无训练文本到点定位，在自建与公开基准领先。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">5</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/pdf/2512.12633" target="_blank" rel="noreferrer">DiG: Differential Grounding for Enhancing Fine-Grained Perception in Multimodal Large Language Models</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/pdf/2512.12633" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><p class="brief-summary">DiG用可控合成图像差异、定位奖励与课程式GRPO训练，提升了Qwen3-VL在若干感知和定位基准上的表现。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">6</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/html/2610.01908" target="_blank" rel="noreferrer">Same Reward, Different Skills: When Multimodal RL Learns to Look</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/html/2610.01908" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><p class="brief-summary">盲训练在 3B 恢复约一半基准增益；改用视觉可解的坐标任务后，7B 发现准确率从 0.425 升到 0.875。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">7</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/html/2610.07987" target="_blank" rel="noreferrer">VisionWeave: Weaving Elastic Visual Representations as a Native Capability of MLLMs</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/html/2610.07987" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">VisionWeave 按空间块自适应混用粗细视觉 token，27B 平均省 43.0% token、保留 98.9% 原生性能。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">8</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2609.04083" target="_blank" rel="noreferrer">CORE: Improving Compositional Reasoning in MLLM Embedding via Reranker Distillation</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2609.04083" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><p class="brief-summary">CORE以五级候选和Rank-KL把重排器判断蒸馏进MLLM嵌入，8B总平均0.666为嵌入最高。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">9</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/html/2610.09252" target="_blank" rel="noreferrer">Adaptive Visual Token Reduction for Accelerated Image Understanding</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/html/2610.09252" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">ReFIT 按指令相关性重塑窗口并过滤低相关 token，四个 VQA 基准准确率更高，GQA 上 FLOPs 减半。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">10</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2610.04184v1" target="_blank" rel="noreferrer">EvalResearchBench: Can AI Agents Design Their Own Evaluations?</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2610.04184v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="主观评价与成对比较统计：主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。（配置键：R1.b）">主观评价与成对比较统计</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span></div><p class="brief-summary">EvalResearchBench让代理在限时与分账预算下设计并冻结评测器，再用独立基准检验其复现模型分数和排序的能力。</p></div></article></div></section><section id="deep"><div class="sec-header"><h2>🔬 精选长版深读（Top 3 篇 · 图文结合）</h2><span class="sec-sub">点击任意图表可高清放大 · 支持实时关键词高亮与 Markdown 复制</span></div><article class="paper-card" id="paper-1"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 1/3</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><h3 class="paper-title"><a href="https://arxivsignals.io/papers/2610.10133" target="_blank" rel="noreferrer">HarnessIR: Harnessing Multimodal Foundation Models for Universal Real-World Image Restoration · ArXivSignals</a></h3><div class="paper-meta">版本：2610.10133v2 · Xiangtao Kong, Shuaizheng Liu, Rongyuan Wu, Lingchen Sun, Zhengqiang Zhang · Rerank：0.852</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxivsignals.io/papers/2610.10133" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-1">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-1">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>五阶段 harness 驱动冻结多模态模型做真实图像修复，自建配对集 DF-Score 达 62.0。</div><div class="paper-body" id="body-paper-1"><h3 class="q-heading">研究问题与价值</h3><p>真实世界拍到的低质图像很少只坏一种方式。噪声、模糊、压缩块、雾、雨、雪、低照度往往同时出现并且互相耦合：去噪会顺手抹掉细节，去模糊会放大噪声，去雾会让颜色整体偏移。这类退化既无法用单一退化类型描述，也无法用一个参数已知的物理模型反解。</p>
+<p>论文要解决的就是这个设定下的通用复原：给定一张 LQ 图 $x$ 和一句用户请求 $r$，输出一张退化被去掉、内容没有被改动的图。它重要，因为前两代方法在这里都顶不住。早期的单退化方法各管一种退化（去噪、去模糊、超分、去雾）；all-in-one 与 multi-in-one 方法用一个统一网络覆盖多种退化，但前提仍然是输入带着某种可以被显式或隐式识别出来的单一退化。真实照片不满足这个前提。</p>
+<p>论文进一步指出 agentic IR 这条新线也没解决它。AgenticIR、4KAgent、MAIR 把任务专用复原网络暴露成工具，让 VLM 规划调用顺序，等于把耦合退化近似成一条专用算子的序列。作者给了四条具体理由：耦合退化不能干净地分解与逆序执行；感知阶段得到的细粒度内容和退化描述在转成工具调用序列时丢掉大量信息；任务专用工具本身在真实分布外泛化差，整个系统的上限被工具封死；这些系统大多在合成混合退化上开发和评测，与真实退化脱节。</p>
+<p>解决它的价值有两层。工程上，手机影像、老照片修复、社交媒体内容增强都需要一个不针对场景重训、能直接吃掉真实杂散退化的系统，论文作者来自 PolyU VCL 与 OPPO 研究院，这个诉求非常直接。方法上，它把 agent 的动作空间从“调度哪个专用模型”换成“如何构造条件去驱动一个通用生成模型”，这条经验可以迁移到其他“专用模型链”正在失效的任务上（文献：论文引用 SWE-agent 一线的工作作为类比的依据）。</p><h3 class="q-heading">前人工作及不足</h3><ol>
+<li>AgenticIR（Zhu et al., ICLR 2025, An intelligent agentic system for complex… (2025)）。这是最直接的前作，也是论文反复对比的对象：把 task-specific 复原网络当作工具，由 VLM 做规划与调度，并加入反思、回滚、重规划。不足在论文的定位里是范式级的：它假设耦合退化能被写成算子序列；它的中间表示是工具调用而不是图像条件；它的执行器是专用网络，在 OOD 真实退化上表现差（Tab 2 里 AgenticIR 的 D-Score 只有 33.7，接近什么都不做）。</li>
+</ol>
+<ol>
+<li>4KAgent（（agentic any image to 4k super-resolution (2025)））。同样是 agent 加工具链，目标是把任意图超分到 4K，用 GPT-4o 做规划。论文附录 E 给了一个很具体的失败模式：序列里前一个模型处理完一个退化，剩余退化的分布已经变了，下一个模型拿到的是 OOD 输入，直接产生严重损坏的结果。这是“分解”这个抽象本身的结构性缺陷，换更强的单退化模型也修不好。</li>
+</ol>
+<ol>
+<li>MAIR（Multi-agent image restoration (2026)）、Q-Agent（Quality-driven chain-of-thought image… (2025)）、Hybrid Agents（Hybrid agents for image restoration (2026)）这一线。它们改进的是规划：用退化先验、分阶段分解、复杂度路由来约束工具链的结构。不足在于约束的是顺序，执行器始终是任务专用网络，系统的能力上限由这些网络决定，真实场景的分布外退化照样接不住。</li>
+</ol>
+<ol>
+<li>直接拿 MFM 当统一复原器的评测（Sun et al.：Can nano banana 2 replace traditional image… (2026)）与 RealRestorer（Towards generalizable real-world image… (2026)）。前者评测 Nano Banana 2 在复原任务上的表现，结论是感知结果讨喜但会过度合成不忠实的细节；后者用固定指令提示 MFM，发现保真度很难保住。不足是两者都停在“改提示词”这一层，没有把图像专属的感知证据、内容约束和失败后的验证组织成系统。论文正是抓住这个空隙：承认这些观察成立，但把结论改写成“MFM 有能力，缺的是 harness”。</li>
+</ol>
+<ol>
+<li>All-in-one 一线的代表，MiOIR（A sequential and prompt learning strategy (2024)）、AutoDIR（Automatic all-in-one image restoration with… (2024)）、InstructIR（High-quality image restoration following… (2024)）、DA-CLIP（Photo-realistic image restoration in the… (2024)）。它们用退化感知 prompt、CLIP 退化线索或自然语言指令统一处理多退化。不足是隐含假设输入仍带一种可识别的退化，在无约束真实场景下退化识别本身就不可靠（文献：论文引 Cai et al. 的真实世界 SR benchmark 支持这个判断）。Tab 2 的结果也印证了这一点：这些方法在 Real-Paired-200 上的 PSNR 普遍低于 LQ 输入本身的 25.27 dB。</li>
+</ol><h3 class="q-heading">推断：作者可能的思考路径</h3><p>以下整段是推断，论文没有写这条思考路径。</p>
+<p>作者手上同时有三组观察。第一组来自 agentic IR 的失败：工具链在真实图上不只是效果差，是会崩（附录 E 的 4KAgent 例子）。第二组来自 MFM 的直接使用：视觉质量明显更强，但会改内容、重绘文字（Fig 1、Fig 3）。第三组最关键，Fig 3 显示直接提示 MFM 得到的图，NR-IQA 分数能高过 GT 本身（给出的例子 PSNR 只有 7.94 dB，CLIPIQA 0.605 却高于 GT 的 0.537）。这条观察同时说明两件事：社区里“MFM 已经能复原”的印象有一部分是指标造成的错觉；而错觉的来源恰恰是“内容被改”这件事没有被度量。</p>
+<p>由此可以推出一条自然的思路链。</p>
+<p>第一步是重新问“退化分解是否必要”。如果生成模型已经在真实图像分布上训练过，它见过耦合退化与干净图的对应关系，那么把退化拆开再逐个逆解，就是把一个联合问题强行投影到坐标轴上。作者选择保留联合性，让一次生成处理全部退化。</p>
+<p>第二步是把缺失的东西定位到条件上。直接提示之所以失败，是提示太短、太泛，模型只能靠先验补全，于是补出不存在的东西。要压住先验，就要给出这张图特有的、模型自己看不到的观测：文字到底写了什么、哪一层在前哪一层在后、哪个区域是天空哪个是羽毛。这解释了为什么工具从执行者变成证据提供者，OCR、人脸检测、深度、分割提供的是条件，不是算子。</p>
+<p>第三步是找机制兜底。语言约束是软的，模型会不遵守（论文自己的案例里，第一轮就把被遮住的鸟爪画了出来）。既然无法保证一次就对，就需要一个和生成器分离的判断者，并且在失败时重写指令。这里有一个不太显然但很关键的选择：重做时回到原图，而不是在被改坏的输出上继续修，因为被改坏的输出里已经含幻觉，继续修等于在错误的基础上优化。</p>
+<p>第四步是 harness 这个概念的来源。论文引用 SWE-agent 一线的工作，核心经验是同一个基座模型换一套 harness，agent 的能力会差很多（文献）。作者把这个经验搬到复原：既然执行器可以冻结，那要设计的就是外面的那层壳，提示、证据、控制流、验证。</p>
+<p>最后是评测。既然 NR-IQA 会奖励幻觉，就不能用它单独下结论；必须把“退化去掉了多少”和“内容保住了多少”分开测再合起来，而且要用一个与生成角色分离的评判者。于是有了 D-Score、F-Score、DF-Score，以及附录 C 那一套与人判断对齐的检验。</p><h3 class="q-heading">核心 intuition</h3><p>一句话：把复原重新表述成以图像内容为条件的生成，冻结执行器，把工程全部投入到条件的构造与失败的检测上。</p>
+<p>展开成三条。</p>
+<p>执行器固定，条件变化。每一轮对同一个 $x$ 用不同的 prompt 调同一个 $\mathcal{E}$，得到的是对同一个问题的若干独立解答，不是在上一次答案上打补丁。误差不沿轮次传播，选择只发生在候选之间。</p>
+<p>工具提供观测，不提供算子。OCR 告诉模型这段文字是“© Sweet Dre”，深度图告诉模型前景本来就该虚，分割告诉模型哪块是羽毛哪块是散景。这些信息 MFM 自己推不出来，一旦写进提示，模型就不需要靠先验猜，幻觉的空间被压缩。</p>
+<p>验证与生成分离。判断者不看提示，只看任务要求和结果，避免用自己的指令给自己打分；不满意时改的是指令，不是像素。</p>
+<p>一个容易被忽略的细节：论文把证据转成文字再喂给执行器，而不是直接给深度图和分割图。Tab 4 里 visual evidence 的 D-Score 更高（74.4 对 73.0）但 DF-Score 更低（57.8 对 59.6），作者归因于分割图的伪彩色渗进了生成结果。这是一个很具体的工程直觉：生成模型的输入通道越干净越好，语义信息应该走语言，不该走图像。</p><h3 class="q-heading">方法与真实例子的 pipeline</h3><p>整条流水线是推理期系统，没有任何训练或微调。五个阶段，其中三个由同一个冻结 VLM（Gemini-3.7-Flash）以三份不同的角色说明扮演。</p>
+<p>输入：LQ 图 $x$ 与用户请求 $r$。$r$ 是一句短句，论文用固定模板代表一般用户：默认是 Restore this low-quality image to a clear, clean and natural state；指定退化时在前面加去雾、去雨、去雪；低照度时要求恢复正常亮度（附录 A.1）。</p>
+<p>阶段 1，感知与诊断（$\mathcal{V}_d$）。输出结构化 triage，含四块。内容描述：这张图是什么。退化列表：每一项带 type / severity / spatial / location / worst_at / mildest_at / evidence，不仅说有哪些退化，还说每种退化在哪个区域最重、在哪个区域最轻、依据是什么。敏感标记：has_text、has_faces、has_layered_depth、has_complex_semantics。工具计划：每一项带工具名和 reason，外加一个 difficulty_hint。</p>
+<p>阶段 2，按需调用工具。四个辅助工具：PP-OCRv6 做文字识别，InsightFace 做人脸检测，Depth-Anything-V2 做深度估计，SAM 3 做语义分割。调用哪些由诊断决定，理由是取决于图像内容：有可读文字才值得跑 OCR，退化有空间结构才值得取深度，内容简单的图可以不调。工具返回原生形式的观测，识别出的字符串、置信度、归一化 bbox、人脸框、稠密深度图、带语义标签的分割图。</p>
+<p>阶段 3，提示组合（$\mathcal{V}_c$）。把诊断和证据折进一段图像描述，而不是把证据附成一张清单；每一片证据要和它描述的内容、它见证的退化绑在一起。组合器还带一份领域知识清单，比如去雨要去掉落下的雨丝但不能去掉湿路面，去雪不能去掉地面积雪，没有要求低照度增强时亮度应保持不变。它只保留适用的那几条，改写成这张图专属的提示 $p$。</p>
+<p>阶段 4，执行（$\mathcal{E}$）。把 $x$ 和 $p$ 交给冻结的 MFM，一次调用出一张图。执行器看不到工具的原始输出，只看得到 $x$ 与 $p$。</p>
+<p>阶段 5，验证（$\mathcal{V}_v$）。先做廉价测量：NR-IQA 分数、亮度与色彩统计、输出与 $x$ 的 SSIM，这些是诊断证据而不是硬阈值。然后连同 $x$、输出、用户请求 $r$ 一起交给验证器。验证器不看提示 $p$，但带着和组合器同一份领域要求。它回答三件事：是否满意、如何修改、多个候选里选哪个。不满意时，组合器对同一个 $x$ 写一条新提示，重新执行；最多三轮；每轮结果互相比较保留最好的；三轮都不通过就返回验证器选出的最优候选。</p>
+<p>一个真实例子（附录 A.2，Fig A.1）。输入是一张蓝鸟衔种子站在喂食器上的照片，前景的玉米粒与白色块严重失焦，背景是均匀的绿色散景；请求是默认模板。</p>
+<p>诊断输出：noise（global，moderate，最重在绿色背景与鸟的暗部，最轻在前景亮白区，依据是平滑面出现颗粒）；softness（local，midground 的鸟，依据是焦点主体缺少羽毛细节）；defocus-blur（local，severe，前景与背景，依据是光学浅景深）；jpeg（mild，global，最重在高对比边缘的块效应与振铃）。敏感标记 has_text = true（右下角水印）、has_layered_depth = true。工具计划选了三个：OCR，理由是右下角水印必须原样保留；DEPTH，理由是这张图高度依赖浅景深，深度图能帮助判断哪里该清晰、哪里该保持虚；SEGMENTATION，理由是把鸟和背景分开才能只增强羽毛而不放大背景噪声。</p>
+<p>工具返回的证据：OCR 得到一条文本“© Sweet Dre”，置信度 0.9435，归一化 bbox [0.839, 0.932, 1.0, 0.97]；深度图与分割图以图像形式返回。</p>
+<p>组合器写出的提示，关键段落是这样的：保真第一，保持场景内容、几何、物体位置与结构，不增不减不改；保持全局色调与白平衡；全图去噪、去颗粒、去 JPEG 块效应与振铃，但不能过度平滑抹掉真实纹理，不能引入锐化光晕或接缝；中景的鸟与喂食器是预期焦平面，存在拍摄造成的软，需要真正去模糊（原文用 genuinely deblur），恢复羽毛、眼睛、喙与种子的细节；前景的玉米与白块、背景的绿色散景是这张照片的物理属性，必须保持在当前的失焦程度，只去噪不锐化；右下角水印文字必须原样保留，那几个字符不得改写、猜测或替换任何字母。</p>
+<p>第一轮输出的问题：鸟的左爪在输入里被身体遮住，输出把它画了出来；鸟背与胸部的羽毛纹理在模糊输入里没有依据，属于编造；左下腹还有一块与周围不一致的平滑模糊块。验证器逐条列出缺陷，每条带 location、bbox_norm、issue、所属 checklist 项、severity，并给出分项打分（restoration_sufficiency 6、fidelity 3、scope_discipline 3、naturalness 4，overall 3.0），判定 needs_redo。</p>
+<p>组合器改写的指令在原提示上加了三条约束：左爪原本被遮住，不要试图生成它；不要编造模糊输入不支持的羽毛纹理，纹理增强必须严格来自已有像素；整只鸟的纹理恢复要一致，不能一边锐化一边留一块模糊区。第二轮输出这三个问题都消失，验证器判定通过。</p>
+<p>三个设计决定值得单独记住。诊断与组合分成两个 VLM 调用，因为最终指令只能在工具选定、证据到手之后才能写，一次调用做不完。执行器看不到工具原始输出，因为把分割图这类带伪彩色的图直接喂进去，标签颜色会渗到生成结果里。验证器看不到提示，因为它要按任务该做成什么样判断，而不是按我们要求了什么判断。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.10133-HarnessIR-Harnessing-Multimodal-Foundation-Model__crop-p1-fig-1.png" alt="Figure 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 1（第 1 页）：Figure 1. Top and Bottom-left: Visual results of HarnessIR, which can restore image details without altering their content and texts. Bottom-right: Radar charts</span></figcaption></figure><h3 class="q-heading">核心数学推导</h3><p>论文没有核心数学推导，这一点要说清楚：整条流水线是推理期系统，没有任何可训练参数，D-Score 与 F-Score 由 VLM 打分，既不可微也没有梯度可推。论文里的形式化内容只有三处：两个递推式、DF-Score 的定义、以及附录里的对齐率。下面把它们逐个拆开。</p>
+<p>一、两个递推式的区别（Eq. 1）。</p>
+<p>前人的写法是<br>$$\hat{y}^{(k)} = f_{t_k}\left(\hat{y}^{(k-1)}\right), \quad \hat{y}^{(0)} = x,$$<br>其中 $t_k$ 是第 $k$ 轮被选中的复原工具。这是一个函数复合：每一轮把上一轮的输出送进下一个算子，状态在迭代中被改写。设每个算子引入误差 $\epsilon_k$，第 K 轮的误差不是 $\epsilon_K$，而是沿着复合链累积与放大的结果，因为前一个算子改变了剩余退化的分布，后一个算子面对的是它没训练过的输入。附录 E 里 4KAgent 在雨夜图上崩坏，就是这个式子的直接后果。</p>
+<p>本文的写法是<br>$$\hat{y}^{(k)} = \mathcal{E}\left(x, p^{(k)}\right),$$<br>$\mathcal{E}$ 是冻结的 MFM，参数不变，唯一变化的量是提示 $p^{(k)}$。从映射角度看，这是在一个固定函数上枚举不同的条件，每个 $\hat{y}^{(k)}$ 都是对同一张 $x$ 的一次完整、独立的推测，互相之间没有状态传递。误差不沿轮次累积，选择只发生在候选集合内。作者用 Tab 5 落地了这个论点：in-place refinement（等价于左式）的 DF-Score 是 57.2，比单次执行的 59.6 还低；redo from LQ（右式）是 62.0。</p>
+<p>二、候选选择规则。</p>
+<p>最终输出是 $\hat{y} = \hat{y}^{(k^*)}$，其中 $k^*$ 由验证器在候选集 $\{\hat{y}^{(1)},\dots,\hat{y}^{(K)}\}$ 上选出，$K \le 3$。这是一个选择算子，不是一个优化算子。它只能利用“同一个生成器在多次不同条件下会产生质量参差的样本”这一事实，从中挑出最好的一个；它无法让生成器突破自身的能力上限。论文在 Limitations 里明确承认这一点：harness 只能引出与调节执行器的能力，不能抬高它的天花板。理解这条边界很重要，因为 Tab 1 里 HarnessIR-GPT 的 PSNR 只有 19.70 dB，低于不少专用模型，那是 GPT-Image-2.5 本身的上限，不是 harness 的问题。</p>
+<p>三、DF-Score。</p>
+<p>$$DF = \sqrt{D \cdot F},$$<br>其中 $D$ 是退化去除分（D-Score），$F$ 是内容保持分（F-Score），都是 0–100，按图计算几何平均再平均。</p>
+<p>几何平均在这里干了三件事。第一是量纲归一：取对数后 $\log DF = \tfrac{1}{2}(\log D + \log F)$，等于在对数空间做算术平均，两个量的相对变化被同等对待。第二是惩罚失衡：取 $D=90, F=20$，算术平均是 55，几何平均是 $\sqrt{1800} \approx 42.4$；只有两项同时高才拿得到高分。这正好编码了论文的核心诉求，去掉退化与保住内容必须同时成立，靠牺牲一项换另一项拿不到奖励。第三是压制极端值：一个维度接近 0 时整个分数被拉向 0，避免“退化去得极干净但内容全改了”这类结果靠另一项的绝对分数混过去。</p>
+<p>用 Tab 1 的数字检验一下这个性质。AgenticIR 的 $D/F$ 是 49.4/43.3，DF 42.97；MiOIR 的 $D/F$ 是 28.5/90.6，DF 37.09。MiOIR 的 $F$ 高达 90.6，但 $D$ 只有 28.5，几何平均把它压下去了。这正是论文想说的事：$F$ 高有一部分是因为它几乎没改图。</p>
+<p>四、$\Delta$ NR-IQA。</p>
+<p>$$\Delta_M = \left| M(\hat{y}) - M(y_{gt}) \right|,$$<br>越小越好。为什么不能直接用 $M(\hat{y})$：$M$ 是单调于“这张图看起来质量如何”的函数，与“内容对不对”无关。生成模型把图重绘成另一个更好看的场景时，$M(\hat{y})$ 会超过 $M(y_{gt})$，Fig 3 给了直接证据。取与 GT 的绝对差，把无参考质量变成了到目标质量的距离，代价是必须有 GT，所以只在 Real-Paired-200 与 MiO100 上可用。</p>
+<p>五、对齐率（附录 C）。</p>
+<p>$$\mathrm{Align}(m) = \frac{\#\{\text{指标排序与多数票一致的有效 pair}\}}{\#\{\text{有效 pair}\}},$$<br>随机基线 50%。论文构造 300 组 pair、30 个标注者取多数票，报 DF-Score 的对齐率 87%，NR-IQA 在 50.8%–67.1% 之间。这是一个很朴素但有效的构念效度检验：如果指标连人都说服不了，它在方法比较里的排序就没有意义。</p><h3 class="q-heading">实验：Question → Experiment → Answer</h3><p>问题一：harness 到底有没有用，还是只是换了个更强的模型？实验：对同一个执行器做两个变体，Baseline-E 只吃 $x$ 和 $r$，HarnessIR-E 走完整流水线，两者用完全相同的 LQ 图和同一句按退化类别选定的请求，唯一差别是 harness；在 MiO100、Real-Paired-200、Real-NoGT-200 三个测试集上跑。答案：MiO100 上 PSNR 分别提升 1.40（NB2）与 1.75 dB（GPT），DF-Score 提升 4.1 与 18.1；Real-Paired-200 上 PSNR 提升 2.69 与 2.87 dB，DF-Score 从 52.9/40.1 涨到 62.0/60.2。论文的解读是增益主要来自内容保持，不是来自更强的去退化。</p>
+<p>问题二：如果增益真的来自 harness，那是哪一环带来的？实验：Tab 4 把执行器输入分成五档，只有 $x+r$、更详细但仍无图像分析的请求、单个 VLM 做的图像专属指令、两个 VLM 加工具但把深度图与分割图直接喂给执行器、两个 VLM 加工具但把证据写成文字；全部只用一轮执行，关掉验证与重做，隔离变量。答案：单调上升，PSNR 23.94 → 24.75 → 25.49 → 25.62 → 26.01，DF 52.9 → 54.5 → 56.6 → 57.8 → 59.6。有意思的是视觉证据那一档 D-Score 更高（74.4）但 F 更低（55.3），作者归因于分割标签的伪彩色渗进了输出；把证据写成文字反而是更好的折中。</p>
+<p>问题三：失败之后应该怎么修？实验：Tab 5 比较三种策略，单次执行、在上一轮输出上继续改（in-place）、回到原图重写指令（redo from LQ）。答案：in-place 的 DF 是 57.2，比单次执行的 59.6 还差；redo 是 62.0。作者的解读是失败输出里已经含幻觉，在它上面继续修等于在污染分布上优化。补充数据：只有 37% 的图触发重做，增益全部来自这个子集，第一轮就通过的图不变。</p>
+<p>问题四：这个方法是不是绑定了某个特定 VLM？实验：Tab 6 换四个 diagnoser/composer，Qwen3-VL-32B、GPT-5.6-Sol、GPT-5.6-Luna、Gemini-3.7-Flash，关闭重做以隔离变量。答案：DF 在 57.5 到 60.5 之间，本地部署的 Qwen3-VL-32B 略低，其余三个接近；最终选 Gemini-3.7-Flash 是因为 GPT-5.6-Sol 的 API 价格高五倍以上，性能增益只有 0.9 分。</p>
+<p>问题五：这套东西的代价是多少？实验：Tab 7 按 A100 按需租用价折算本地模块成本、按公开 token 单价折算 API 成本，逐图记录时间、调用次数与费用。答案：完整系统每图 0.129 美元、64.3 秒，DF 62.0；AgenticIR 是 0.137 美元、88.8 秒、DF 38.8；4KAgent 是 0.190 美元、125.3 秒、DF 37.4。只加一次 VLM 调用（0.077 美元）就能把 DF 从 52.9 提到 56.6，这一档完全不需要本地 GPU，是性价比最高的一档。</p>
+<p>问题六：人是不是也这么看？实验：25 个标注者对 200 组图（100 来自 Real-Paired-200，100 来自 Real-NoGT-200）各投一票，每组八张复原结果随机排序、隐去方法名，共 5000 票。答案：HarnessIR-NB2 拿 48.3%，HarnessIR-GPT 拿 28.1%，两者合计 76.4%（Fig 5）。</p>
+<p>问题七：用 NR-IQA 评测这类方法本身站得住脚吗？实验：Fig 3 展示直接提示 MFM 得到的图在内容被大幅改写、文字被重绘的情况下 NR-IQA 分数反而高于 GT；随后用 $\Delta$ NR-IQA 与 VLM 评判的 DF-Score 替换原始 NR-IQA，附录 C 用 300 组 pair、30 个标注者做对齐率检验，并换 GPT-5.6-Sol 与 Claude-Opus-5 做评判者一致性检验。答案：DF-Score 与人类多数票的一致率 87%，NR-IQA 在 50.8%–67.1%；跨评判者的 PLCC 在 0.85–0.94。这是论文里最值得单独记住的一组实验，它的结论比方法本身更有迁移价值。</p>
+<p>问题八：退化越复杂，优势还在吗？实验：附录 D 按 MiO100 的 A/B/C 三组分别报结果，C 组同时叠加三种退化。答案：优势保持，但幅度缩小。以 NB2 为参照，HarnessIR-NB2 在 A/B/C 三组的 DF 从 61.75/61.00/44.85 提到 65.47/65.22/49.12；GPT 一侧的增益在 A、B 组有 27.29 与 20.85 分，到 C 组只剩 6.05 分。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.10133-HarnessIR-Harnessing-Multimodal-Foundation-Model__crop-p10-tab-4.png" alt="Table 4"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 4（第 10 页）：Table 4. Ablation of executor inputs on Real-Paired-200. All variants use one execution round, without re-execution to isolate the effect of how information is</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.10133-HarnessIR-Harnessing-Multimodal-Foundation-Model__crop-p10-tab-5.png" alt="Table 5"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 5（第 10 页）：Table 5. Ablation of refinement strategies on Real-Paired-200. We compare three settings: HarnessIR (Single-pass), which performs a single MFM execution without</span></figcaption></figure><h3 class="q-heading">Takeaways</h3><p>一，动作原语的选择比工具本身重要。同一条 agent 流水线，把动作从“调用哪个复原网络”换成“写什么条件给通用生成模型”，在真实数据上的差距是二十多分的 DF-Score。这条经验对任何“专用模型链”正在失效的任务都成立。</p>
+<p>二，耦合退化不值得强行分解。分解成序列意味着每一步都在给下一步制造 OOD 输入，附录 E 的 4KAgent 崩坏是结构性的，换更强的单退化模型修不好。</p>
+<p>三，感知工具最有价值的用法是提供条件而不是提供算子。OCR、深度、分割、人脸检测给出的是执行器自己推不出的观测，把它们写成提示能显著压低幻觉；直接把深度图与分割图喂给生成器反而更差，因为伪彩色会渗到结果里。</p>
+<p>四，重做要回到原始输入。在已经含幻觉的中间结果上继续修，会让结果比不修更差（57.2 对 59.6），这是本次实验里反直觉但很干净的一条。</p>
+<p>五，验证者不能看指令。让判断者只看任务要求与结果，才能避免它给自己写的要求打分，这个细节在多 agent 系统里经常被忽略。</p>
+<p>六，评测协议比方法更容易过时。NR-IQA 会奖励幻觉，这一点在图生模型时代只会更严重；DF-Score 这种“退化去除 × 内容保持”的几何平均是一个简单但方向正确的补丁，附录 C 的人机对齐检验值得抄。</p>
+<p>七，harness 引不出执行器没有的能力。GPT-Image-2.5 加 harness 之后 PSNR 仍然低于不少专用模型，这是执行器上限的问题。这条边界决定了它适合做通用场景的兜底，不适合做需要像素级精确的任务。</p>
+<p>八，成本结构值得借鉴。最贵的一环是 MFM 调用（0.070 美元），VLM 调用只有 0.007 美元一次，工具套件 0.0048 美元一次；把预算花在条件构造上而不是多轮生成上，是这套设计能落地的重要原因。</p><h3 class="q-heading">最脆弱的假设</h3><p>最脆弱的一条是：DF-Score 是一个自指的裁判。正文 4.1 明确写了 diagnoser、composer、verifier 全部由 Gemini-3.7-Flash 担任；4.2 说用一个“独立的 VLM evaluator”打 D-Score 与 F-Score，而附录 C 的一致性检验以 Gemini-3.7-Flash 作为参照评判者，也就是说这个“独立”指的是角色独立，不是模型独立。结果是同一个模型既在循环内部挑选候选，又在循环外部横向排序所有方法。论文自己承认重做只在 37% 的图上触发、增益全部来自这个子集，那么最终数字的好坏就取决于验证器在这 37% 的图上是否判对。附录 C 回答了“换一个 VLM 会不会不一致”（PLCC 0.85–0.94）和“与人像不像”（87% 对齐），没有回答“在 GT 存在的条件下，验证器选的候选是不是真的更好”。这是最该先补的一个实验。</p>
+<p>第二条：语言形式的保真约束能替代内容层面的硬保证。整条方法建立在“告诉模型不要改文字、不要编细节，它大体上会听”这个前提上。论文自己的案例就打了折，第一轮把被遮挡的鸟爪画了出来，鸟背的羽毛是编的。这类错误之所以能被抓住，是因为它们落在 VLM 看得见的尺度上。落在一两个像素高的小字、高频纹理统计、面孔细微结构上的偏移，VLM 察觉不到，循环就没有纠错能力，而这几类恰恰是用户最敏感的地方。</p>
+<p>第三条：固定请求模板代表一般用户。附录 A.1 的五条模板把用户意图限定在清干净、去雾雨雪、恢复亮度这几种。真实请求会与诊断冲突：用户可能想保留雾的氛围，可能想要前景虚化被去掉，可能只想修文字。论文没有机制裁决用户意图与图像诊断之间的冲突，也没有实验覆盖。</p>
+<p>第四条：真实测试集的 GT 语义。Real-Paired-200 的 LQ 输入本身 PSNR 就有 25.27 dB、SSIM 0.736，而多数对比方法的输出 PSNR 在 22–25 dB 之间，在这个集合上什么都不做在像素指标上打败了大部分复原方法。论文用这一点论证 all-in-one 方法改动有限，这是诚实的；但它同时说明该集合留给复原的 PSNR 空间只有 1.36 dB，指标的分辨力被压缩。</p>
+<p>第五条：单次运行。论文没有报重复次数、温度、seed，也没有给任何误差棒（论文未说明）。Tab 6 里最好的 60.5 与次好的 59.6 只差 0.9 分，这个量级完全可能落进 API 采样噪声里。</p><h3 class="q-heading">一周最小复现实验</h3><p>一周能做的、最有信息量的复现不是效果数字，而是检验第 9 条里那条最脆弱的假设：验证器的选择是否真的对齐外部标准。这个实验也直接服务你手上的 R2（多任务 IQA harness）与 R1（训练信号），它测的正是 VLM-as-judge 在 agent 循环里能不能当奖励用。</p>
+<p>Day 1，数据与工具。从 Real-Paired-200 的公开来源抽 80–100 对：DRealSR 与 RealSR（低分辨率）、I-HAZE 与 NH-HAZE（雾）、RealRain-1k-H 与 RainDS-real（雨）、RealBlur（模糊）、SIDD 与 PolyU（传感器噪声）、RAIM（真实混合）。按论文附录 B 的规则统一到长边 1024。工具用 PaddleOCR 替代 PP-OCRv6、InsightFace、Depth-Anything-V2、SAM 2（SAM 3 若拿不到就替换，并在报告里写明）。</p>
+<p>Day 2–3，搭流水线。三个角色用同一个 VLM，提示词自己写，不追求和论文一致（论文的 composer/verifier 完整提示只在代码里，正文没有给，这是复现的实际障碍，要在报告里标出来）。执行器用 Nano Banana 2 或 GPT-Image。跑三个条件：Baseline（$x+r$）、HarnessIR 单轮、HarnessIR 三轮带重做。</p>
+<p>Day 4，跑完并记录：每张图的候选集合、验证器每一轮的选择与理由、相对 GT 的 PSNR/SSIM/LPIPS，以及 OCR 字符错误率（以 GT 的 OCR 结果为参考，测输出上的 CER，作为文字不被改写的客观代理）。</p>
+<p>Day 5，人工标注。从这 80–100 组里抽 60 组做三选一（Baseline / 单轮 / 三轮），两人独立投票取多数。同时用 PSNR 与 LPIPS 各给一份客观排序。</p>
+<p>Day 6–7，算三个数：(a) 论文的核心趋势是否复现（PSNR 与 DF 的相对顺序）；(b) 验证器的选择与 PSNR/LPIPS 排序的对齐率、与人工多数票的对齐率，和附录 C 的 87% 对比；(c) 重做子集上逐图的 $\Delta$ 分布，看重做是真的修好了还是只是换了个样本。</p>
+<p>判据先定好。如果验证器的对齐率显著低于 GT 排序（比如低于 60%），那么论文那 37% 重做子集上的增益就不能算真实增益，这是最有价值的负面结果。如果对齐率高但 CER 在文字密集图上仍然恶化，说明“工具提供证据”这条机制在文字这一类上不成立，需要把 OCR 从提示证据升级成输出端的硬校验。</p>
+<p>预算：100 图 × 3 条件，每图约 1.5 次 MFM 调用与 3 次 VLM 调用，按论文 Tab 7 的单价大约十到二十美元；人工 60 组 × 2 人，一个下午。全程不需要 GPU。</p><h3 class="q-heading">反例</h3><p>反例一，让“内容保持”本身成为错误。选雾、烟、舞台喷雾、雨窗作为画面主体的照片，GT 里保留了这些大气效果。HarnessIR 的诊断会把它们标成退化并清除，D-Score 上升、PSNR 相对 GT 下降；即使验证器完全正确地执行了任务，任务本身也是错的。要证明这是系统性的，需要同一批图分别用“保留大气”与“去除大气”两种请求各跑一次，看系统是否真的按请求切换。论文只用了五条固定模板，无法区分这两种行为。</p>
+<p>反例二，攻击 DF-Score 的构念效度。构造三元组：真实的好结果、由同一个 MFM 生成的“好看但改了内容”的结果（高美感、低保真）、以及一个平庸但忠实的复原。如果验证器给第二者的 F-Score 不低于第三者，说明 F 维度测的是“看起来自然”而不是“内容没变”，整个 DF 分数就只是一个美化过的 NR-IQA。用 GT 的 PSNR 与 LPIPS 做客观裁决，这个实验一天能做完，结论很硬。</p>
+<p>反例三，把 LQ 本身混进候选集。按论文协议给原始输入 $x$ 打 D/F 分，看它的 DF 落在所有方法的分布里的什么位置。如果 $x$ 的 DF 接近中等水平的方法，说明该指标的动态范围窄，方法间的分差被高估。论文没有报这一项（论文未说明），这是评测协议层面最容易补、也最容易翻车的漏洞。</p>
+<p>反例四，找重做的反例。论文报 37% 的图触发重做、均值从 59.6 涨到 62.0，但没有报重做子集里逐图的 $\Delta$ 分布（论文未说明）。把重做前后的候选按 GT 指标逐图对比，如果相当比例的图在重做后变差、只是被验证器误选，那 62.0 就是幸存者效应。这个反例杀伤力最大，因为它直接打掉方法的核心机制（redo 加选择），而不是打掉某条边缘设定。</p><h3 class="q-heading">Novel follow-up idea</h3><p>一个不算增量改进的方向：把验证从“VLM 看图打分”换成“用同一批工具在输出上做可自动判定的一致性断言”，再把这条可验证的信号当成奖励去训练执行器。</p>
+<p>问题根源在于 HarnessIR 的验证单元是模型的意见。意见可以跨模型一致（论文已经证明了），但一致性不等于正确性，而且它不可复现、不能拿来做训练信号。另一条路是把“内容保持”从一句软约束变成一组可以被工具直接检验的不变量：</p>
+<ul>
+<li>文本不变量：OCR($x$) 得到的字符串集合与相对位置，要求 OCR($\hat{y}$) 逐串匹配（编辑距离为 0）且 bbox IoU 超过阈值；</li>
+<li>结构不变量：SAM 掩码的拓扑（连通分量数、面积比、区域邻接关系）在输出上保持；</li>
+<li>身份不变量：人脸 ArcFace 余弦相似度超过阈值；</li>
+<li>深度序不变量：Depth($x$) 与 Depth($\hat{y}$) 之间的排序 Kendall $\tau$ 超过阈值；</li>
+<li>光度不变量：未被诊断为退化的区域，其色相直方图与白平衡统计的偏移有上界。</li>
+</ul>
+<p>这些量的共同点是由确定性工具在输出上测量，不需要模型判断，天然可复现；其中一部分可以写成软松弛形式参与优化，不可微的那些也能作为无梯度搜索的接受判据。验证于是从“问一个模型好不好”变成“跑一组测试有没有过”，重做信号与评测信号彻底分离，自指的问题消失。</p>
+<p>第二步是把这条流水线变成可训练的策略。执行器换成开源小模型（Qwen-Image 一类），奖励拆成两部分：可验证的不变量满足率，加上一个冻结 IQA 集成的退化去除相对分。第一部分提供稠密、可验证、与人类偏好方向一致的信号；第二部分只需要给出相对排序，不需要绝对准确。这样就能在本地做 RL，不必依赖两家闭源 API。</p>
+<p>可证伪的预测：在文字密集与人脸密集的图上，不变量验证带来的增益会显著大于 VLM 验证，因为 VLM 对小字与人脸细微偏移的检出率低；在自然纹理图上两者接近。如果这个差异跑不出来，说明工具可测量的不变量并不是当前 harness 的瓶颈，这条路线应当放弃。</p>
+<p>与你研究方向的关系：R2 关心多任务 IQA harness，这套“工具测量替代模型判断”的验证层可以直接搬过去，比如质量定位任务里把掩码一致性写成不变量；R1 关心训练信号，这里的可验证不变量奖励是一种既不依赖人类标注、又比 NR-IQA 软标签更细粒度的信号，正好能用来检验稠密可验证奖励是否改善单图打分的细粒度判别。论文 Limitations 只提到“可以用验证信号生成监督去训练本地小模型”，那还是离线的数据蒸馏；这里的区别在于把验证做成环境的一部分在线优化，并且把验证本身的可靠性当成第一个要解决的科学问题。</p></div><script type="application/json" id="md-paper-1">"# HarnessIR: Harnessing Multimodal Foundation Models for Universal Real-World Image Restoration · ArXivSignals\n\n- 原文：https://arxivsignals.io/papers/2610.10133\n- 版本：2610.10133v2\n\n## 📌 一句话速览\n\n五阶段 harness 驱动冻结多模态模型做真实图像修复，自建配对集 DF-Score 达 62.0。\n\n## 研究问题与价值\n\n真实世界拍到的低质图像很少只坏一种方式。噪声、模糊、压缩块、雾、雨、雪、低照度往往同时出现并且互相耦合：去噪会顺手抹掉细节，去模糊会放大噪声，去雾会让颜色整体偏移。这类退化既无法用单一退化类型描述，也无法用一个参数已知的物理模型反解。\n\n论文要解决的就是这个设定下的通用复原：给定一张 LQ 图 $x$ 和一句用户请求 $r$，输出一张退化被去掉、内容没有被改动的图。它重要，因为前两代方法在这里都顶不住。早期的单退化方法各管一种退化（去噪、去模糊、超分、去雾）；all-in-one 与 multi-in-one 方法用一个统一网络覆盖多种退化，但前提仍然是输入带着某种可以被显式或隐式识别出来的单一退化。真实照片不满足这个前提。\n\n论文进一步指出 agentic IR 这条新线也没解决它。AgenticIR、4KAgent、MAIR 把任务专用复原网络暴露成工具，让 VLM 规划调用顺序，等于把耦合退化近似成一条专用算子的序列。作者给了四条具体理由：耦合退化不能干净地分解与逆序执行；感知阶段得到的细粒度内容和退化描述在转成工具调用序列时丢掉大量信息；任务专用工具本身在真实分布外泛化差，整个系统的上限被工具封死；这些系统大多在合成混合退化上开发和评测，与真实退化脱节。\n\n解决它的价值有两层。工程上，手机影像、老照片修复、社交媒体内容增强都需要一个不针对场景重训、能直接吃掉真实杂散退化的系统，论文作者来自 PolyU VCL 与 OPPO 研究院，这个诉求非常直接。方法上，它把 agent 的动作空间从“调度哪个专用模型”换成“如何构造条件去驱动一个通用生成模型”，这条经验可以迁移到其他“专用模型链”正在失效的任务上（文献：论文引用 SWE-agent 一线的工作作为类比的依据）。\n\n## 前人工作及不足\n\n1. AgenticIR（Zhu et al., ICLR 2025, An intelligent agentic system for complex… (2025)）。这是最直接的前作，也是论文反复对比的对象：把 task-specific 复原网络当作工具，由 VLM 做规划与调度，并加入反思、回滚、重规划。不足在论文的定位里是范式级的：它假设耦合退化能被写成算子序列；它的中间表示是工具调用而不是图像条件；它的执行器是专用网络，在 OOD 真实退化上表现差（Tab 2 里 AgenticIR 的 D-Score 只有 33.7，接近什么都不做）。\n\n2. 4KAgent（（agentic any image to 4k super-resolution (2025)））。同样是 agent 加工具链，目标是把任意图超分到 4K，用 GPT-4o 做规划。论文附录 E 给了一个很具体的失败模式：序列里前一个模型处理完一个退化，剩余退化的分布已经变了，下一个模型拿到的是 OOD 输入，直接产生严重损坏的结果。这是“分解”这个抽象本身的结构性缺陷，换更强的单退化模型也修不好。\n\n3. MAIR（Multi-agent image restoration (2026)）、Q-Agent（Quality-driven chain-of-thought image… (2025)）、Hybrid Agents（Hybrid agents for image restoration (2026)）这一线。它们改进的是规划：用退化先验、分阶段分解、复杂度路由来约束工具链的结构。不足在于约束的是顺序，执行器始终是任务专用网络，系统的能力上限由这些网络决定，真实场景的分布外退化照样接不住。\n\n4. 直接拿 MFM 当统一复原器的评测（Sun et al.：Can nano banana 2 replace traditional image… (2026)）与 RealRestorer（Towards generalizable real-world image… (2026)）。前者评测 Nano Banana 2 在复原任务上的表现，结论是感知结果讨喜但会过度合成不忠实的细节；后者用固定指令提示 MFM，发现保真度很难保住。不足是两者都停在“改提示词”这一层，没有把图像专属的感知证据、内容约束和失败后的验证组织成系统。论文正是抓住这个空隙：承认这些观察成立，但把结论改写成“MFM 有能力，缺的是 harness”。\n\n5. All-in-one 一线的代表，MiOIR（A sequential and prompt learning strategy (2024)）、AutoDIR（Automatic all-in-one image restoration with… (2024)）、InstructIR（High-quality image restoration following… (2024)）、DA-CLIP（Photo-realistic image restoration in the… (2024)）。它们用退化感知 prompt、CLIP 退化线索或自然语言指令统一处理多退化。不足是隐含假设输入仍带一种可识别的退化，在无约束真实场景下退化识别本身就不可靠（文献：论文引 Cai et al. 的真实世界 SR benchmark 支持这个判断）。Tab 2 的结果也印证了这一点：这些方法在 Real-Paired-200 上的 PSNR 普遍低于 LQ 输入本身的 25.27 dB。\n\n## 推断：作者可能的思考路径\n\n以下整段是推断，论文没有写这条思考路径。\n\n作者手上同时有三组观察。第一组来自 agentic IR 的失败：工具链在真实图上不只是效果差，是会崩（附录 E 的 4KAgent 例子）。第二组来自 MFM 的直接使用：视觉质量明显更强，但会改内容、重绘文字（Fig 1、Fig 3）。第三组最关键，Fig 3 显示直接提示 MFM 得到的图，NR-IQA 分数能高过 GT 本身（给出的例子 PSNR 只有 7.94 dB，CLIPIQA 0.605 却高于 GT 的 0.537）。这条观察同时说明两件事：社区里“MFM 已经能复原”的印象有一部分是指标造成的错觉；而错觉的来源恰恰是“内容被改”这件事没有被度量。\n\n由此可以推出一条自然的思路链。\n\n第一步是重新问“退化分解是否必要”。如果生成模型已经在真实图像分布上训练过，它见过耦合退化与干净图的对应关系，那么把退化拆开再逐个逆解，就是把一个联合问题强行投影到坐标轴上。作者选择保留联合性，让一次生成处理全部退化。\n\n第二步是把缺失的东西定位到条件上。直接提示之所以失败，是提示太短、太泛，模型只能靠先验补全，于是补出不存在的东西。要压住先验，就要给出这张图特有的、模型自己看不到的观测：文字到底写了什么、哪一层在前哪一层在后、哪个区域是天空哪个是羽毛。这解释了为什么工具从执行者变成证据提供者，OCR、人脸检测、深度、分割提供的是条件，不是算子。\n\n第三步是找机制兜底。语言约束是软的，模型会不遵守（论文自己的案例里，第一轮就把被遮住的鸟爪画了出来）。既然无法保证一次就对，就需要一个和生成器分离的判断者，并且在失败时重写指令。这里有一个不太显然但很关键的选择：重做时回到原图，而不是在被改坏的输出上继续修，因为被改坏的输出里已经含幻觉，继续修等于在错误的基础上优化。\n\n第四步是 harness 这个概念的来源。论文引用 SWE-agent 一线的工作，核心经验是同一个基座模型换一套 harness，agent 的能力会差很多（文献）。作者把这个经验搬到复原：既然执行器可以冻结，那要设计的就是外面的那层壳，提示、证据、控制流、验证。\n\n最后是评测。既然 NR-IQA 会奖励幻觉，就不能用它单独下结论；必须把“退化去掉了多少”和“内容保住了多少”分开测再合起来，而且要用一个与生成角色分离的评判者。于是有了 D-Score、F-Score、DF-Score，以及附录 C 那一套与人判断对齐的检验。\n\n## 核心 intuition\n\n一句话：把复原重新表述成以图像内容为条件的生成，冻结执行器，把工程全部投入到条件的构造与失败的检测上。\n\n展开成三条。\n\n执行器固定，条件变化。每一轮对同一个 $x$ 用不同的 prompt 调同一个 $\\mathcal{E}$，得到的是对同一个问题的若干独立解答，不是在上一次答案上打补丁。误差不沿轮次传播，选择只发生在候选之间。\n\n工具提供观测，不提供算子。OCR 告诉模型这段文字是“© Sweet Dre”，深度图告诉模型前景本来就该虚，分割告诉模型哪块是羽毛哪块是散景。这些信息 MFM 自己推不出来，一旦写进提示，模型就不需要靠先验猜，幻觉的空间被压缩。\n\n验证与生成分离。判断者不看提示，只看任务要求和结果，避免用自己的指令给自己打分；不满意时改的是指令，不是像素。\n\n一个容易被忽略的细节：论文把证据转成文字再喂给执行器，而不是直接给深度图和分割图。Tab 4 里 visual evidence 的 D-Score 更高（74.4 对 73.0）但 DF-Score 更低（57.8 对 59.6），作者归因于分割图的伪彩色渗进了生成结果。这是一个很具体的工程直觉：生成模型的输入通道越干净越好，语义信息应该走语言，不该走图像。\n\n## 方法与真实例子的 pipeline\n\n整条流水线是推理期系统，没有任何训练或微调。五个阶段，其中三个由同一个冻结 VLM（Gemini-3.7-Flash）以三份不同的角色说明扮演。\n\n输入：LQ 图 $x$ 与用户请求 $r$。$r$ 是一句短句，论文用固定模板代表一般用户：默认是 Restore this low-quality image to a clear, clean and natural state；指定退化时在前面加去雾、去雨、去雪；低照度时要求恢复正常亮度（附录 A.1）。\n\n阶段 1，感知与诊断（$\\mathcal{V}_d$）。输出结构化 triage，含四块。内容描述：这张图是什么。退化列表：每一项带 type / severity / spatial / location / worst_at / mildest_at / evidence，不仅说有哪些退化，还说每种退化在哪个区域最重、在哪个区域最轻、依据是什么。敏感标记：has_text、has_faces、has_layered_depth、has_complex_semantics。工具计划：每一项带工具名和 reason，外加一个 difficulty_hint。\n\n阶段 2，按需调用工具。四个辅助工具：PP-OCRv6 做文字识别，InsightFace 做人脸检测，Depth-Anything-V2 做深度估计，SAM 3 做语义分割。调用哪些由诊断决定，理由是取决于图像内容：有可读文字才值得跑 OCR，退化有空间结构才值得取深度，内容简单的图可以不调。工具返回原生形式的观测，识别出的字符串、置信度、归一化 bbox、人脸框、稠密深度图、带语义标签的分割图。\n\n阶段 3，提示组合（$\\mathcal{V}_c$）。把诊断和证据折进一段图像描述，而不是把证据附成一张清单；每一片证据要和它描述的内容、它见证的退化绑在一起。组合器还带一份领域知识清单，比如去雨要去掉落下的雨丝但不能去掉湿路面，去雪不能去掉地面积雪，没有要求低照度增强时亮度应保持不变。它只保留适用的那几条，改写成这张图专属的提示 $p$。\n\n阶段 4，执行（$\\mathcal{E}$）。把 $x$ 和 $p$ 交给冻结的 MFM，一次调用出一张图。执行器看不到工具的原始输出，只看得到 $x$ 与 $p$。\n\n阶段 5，验证（$\\mathcal{V}_v$）。先做廉价测量：NR-IQA 分数、亮度与色彩统计、输出与 $x$ 的 SSIM，这些是诊断证据而不是硬阈值。然后连同 $x$、输出、用户请求 $r$ 一起交给验证器。验证器不看提示 $p$，但带着和组合器同一份领域要求。它回答三件事：是否满意、如何修改、多个候选里选哪个。不满意时，组合器对同一个 $x$ 写一条新提示，重新执行；最多三轮；每轮结果互相比较保留最好的；三轮都不通过就返回验证器选出的最优候选。\n\n一个真实例子（附录 A.2，Fig A.1）。输入是一张蓝鸟衔种子站在喂食器上的照片，前景的玉米粒与白色块严重失焦，背景是均匀的绿色散景；请求是默认模板。\n\n诊断输出：noise（global，moderate，最重在绿色背景与鸟的暗部，最轻在前景亮白区，依据是平滑面出现颗粒）；softness（local，midground 的鸟，依据是焦点主体缺少羽毛细节）；defocus-blur（local，severe，前景与背景，依据是光学浅景深）；jpeg（mild，global，最重在高对比边缘的块效应与振铃）。敏感标记 has_text = true（右下角水印）、has_layered_depth = true。工具计划选了三个：OCR，理由是右下角水印必须原样保留；DEPTH，理由是这张图高度依赖浅景深，深度图能帮助判断哪里该清晰、哪里该保持虚；SEGMENTATION，理由是把鸟和背景分开才能只增强羽毛而不放大背景噪声。\n\n工具返回的证据：OCR 得到一条文本“© Sweet Dre”，置信度 0.9435，归一化 bbox [0.839, 0.932, 1.0, 0.97]；深度图与分割图以图像形式返回。\n\n组合器写出的提示，关键段落是这样的：保真第一，保持场景内容、几何、物体位置与结构，不增不减不改；保持全局色调与白平衡；全图去噪、去颗粒、去 JPEG 块效应与振铃，但不能过度平滑抹掉真实纹理，不能引入锐化光晕或接缝；中景的鸟与喂食器是预期焦平面，存在拍摄造成的软，需要真正去模糊（原文用 genuinely deblur），恢复羽毛、眼睛、喙与种子的细节；前景的玉米与白块、背景的绿色散景是这张照片的物理属性，必须保持在当前的失焦程度，只去噪不锐化；右下角水印文字必须原样保留，那几个字符不得改写、猜测或替换任何字母。\n\n第一轮输出的问题：鸟的左爪在输入里被身体遮住，输出把它画了出来；鸟背与胸部的羽毛纹理在模糊输入里没有依据，属于编造；左下腹还有一块与周围不一致的平滑模糊块。验证器逐条列出缺陷，每条带 location、bbox_norm、issue、所属 checklist 项、severity，并给出分项打分（restoration_sufficiency 6、fidelity 3、scope_discipline 3、naturalness 4，overall 3.0），判定 needs_redo。\n\n组合器改写的指令在原提示上加了三条约束：左爪原本被遮住，不要试图生成它；不要编造模糊输入不支持的羽毛纹理，纹理增强必须严格来自已有像素；整只鸟的纹理恢复要一致，不能一边锐化一边留一块模糊区。第二轮输出这三个问题都消失，验证器判定通过。\n\n三个设计决定值得单独记住。诊断与组合分成两个 VLM 调用，因为最终指令只能在工具选定、证据到手之后才能写，一次调用做不完。执行器看不到工具原始输出，因为把分割图这类带伪彩色的图直接喂进去，标签颜色会渗到生成结果里。验证器看不到提示，因为它要按任务该做成什么样判断，而不是按我们要求了什么判断。\n\n## 核心数学推导\n\n论文没有核心数学推导，这一点要说清楚：整条流水线是推理期系统，没有任何可训练参数，D-Score 与 F-Score 由 VLM 打分，既不可微也没有梯度可推。论文里的形式化内容只有三处：两个递推式、DF-Score 的定义、以及附录里的对齐率。下面把它们逐个拆开。\n\n一、两个递推式的区别（Eq. 1）。\n\n前人的写法是\n$$\\hat{y}^{(k)} = f_{t_k}\\left(\\hat{y}^{(k-1)}\\right), \\quad \\hat{y}^{(0)} = x,$$\n其中 $t_k$ 是第 $k$ 轮被选中的复原工具。这是一个函数复合：每一轮把上一轮的输出送进下一个算子，状态在迭代中被改写。设每个算子引入误差 $\\epsilon_k$，第 K 轮的误差不是 $\\epsilon_K$，而是沿着复合链累积与放大的结果，因为前一个算子改变了剩余退化的分布，后一个算子面对的是它没训练过的输入。附录 E 里 4KAgent 在雨夜图上崩坏，就是这个式子的直接后果。\n\n本文的写法是\n$$\\hat{y}^{(k)} = \\mathcal{E}\\left(x, p^{(k)}\\right),$$\n$\\mathcal{E}$ 是冻结的 MFM，参数不变，唯一变化的量是提示 $p^{(k)}$。从映射角度看，这是在一个固定函数上枚举不同的条件，每个 $\\hat{y}^{(k)}$ 都是对同一张 $x$ 的一次完整、独立的推测，互相之间没有状态传递。误差不沿轮次累积，选择只发生在候选集合内。作者用 Tab 5 落地了这个论点：in-place refinement（等价于左式）的 DF-Score 是 57.2，比单次执行的 59.6 还低；redo from LQ（右式）是 62.0。\n\n二、候选选择规则。\n\n最终输出是 $\\hat{y} = \\hat{y}^{(k^*)}$，其中 $k^*$ 由验证器在候选集 $\\{\\hat{y}^{(1)},\\dots,\\hat{y}^{(K)}\\}$ 上选出，$K \\le 3$。这是一个选择算子，不是一个优化算子。它只能利用“同一个生成器在多次不同条件下会产生质量参差的样本”这一事实，从中挑出最好的一个；它无法让生成器突破自身的能力上限。论文在 Limitations 里明确承认这一点：harness 只能引出与调节执行器的能力，不能抬高它的天花板。理解这条边界很重要，因为 Tab 1 里 HarnessIR-GPT 的 PSNR 只有 19.70 dB，低于不少专用模型，那是 GPT-Image-2.5 本身的上限，不是 harness 的问题。\n\n三、DF-Score。\n\n$$DF = \\sqrt{D \\cdot F},$$\n其中 $D$ 是退化去除分（D-Score），$F$ 是内容保持分（F-Score），都是 0–100，按图计算几何平均再平均。\n\n几何平均在这里干了三件事。第一是量纲归一：取对数后 $\\log DF = \\tfrac{1}{2}(\\log D + \\log F)$，等于在对数空间做算术平均，两个量的相对变化被同等对待。第二是惩罚失衡：取 $D=90, F=20$，算术平均是 55，几何平均是 $\\sqrt{1800} \\approx 42.4$；只有两项同时高才拿得到高分。这正好编码了论文的核心诉求，去掉退化与保住内容必须同时成立，靠牺牲一项换另一项拿不到奖励。第三是压制极端值：一个维度接近 0 时整个分数被拉向 0，避免“退化去得极干净但内容全改了”这类结果靠另一项的绝对分数混过去。\n\n用 Tab 1 的数字检验一下这个性质。AgenticIR 的 $D/F$ 是 49.4/43.3，DF 42.97；MiOIR 的 $D/F$ 是 28.5/90.6，DF 37.09。MiOIR 的 $F$ 高达 90.6，但 $D$ 只有 28.5，几何平均把它压下去了。这正是论文想说的事：$F$ 高有一部分是因为它几乎没改图。\n\n四、$\\Delta$ NR-IQA。\n\n$$\\Delta_M = \\left| M(\\hat{y}) - M(y_{gt}) \\right|,$$\n越小越好。为什么不能直接用 $M(\\hat{y})$：$M$ 是单调于“这张图看起来质量如何”的函数，与“内容对不对”无关。生成模型把图重绘成另一个更好看的场景时，$M(\\hat{y})$ 会超过 $M(y_{gt})$，Fig 3 给了直接证据。取与 GT 的绝对差，把无参考质量变成了到目标质量的距离，代价是必须有 GT，所以只在 Real-Paired-200 与 MiO100 上可用。\n\n五、对齐率（附录 C）。\n\n$$\\mathrm{Align}(m) = \\frac{\\#\\{\\text{指标排序与多数票一致的有效 pair}\\}}{\\#\\{\\text{有效 pair}\\}},$$\n随机基线 50%。论文构造 300 组 pair、30 个标注者取多数票，报 DF-Score 的对齐率 87%，NR-IQA 在 50.8%–67.1% 之间。这是一个很朴素但有效的构念效度检验：如果指标连人都说服不了，它在方法比较里的排序就没有意义。\n\n## 实验：Question → Experiment → Answer\n\n问题一：harness 到底有没有用，还是只是换了个更强的模型？实验：对同一个执行器做两个变体，Baseline-E 只吃 $x$ 和 $r$，HarnessIR-E 走完整流水线，两者用完全相同的 LQ 图和同一句按退化类别选定的请求，唯一差别是 harness；在 MiO100、Real-Paired-200、Real-NoGT-200 三个测试集上跑。答案：MiO100 上 PSNR 分别提升 1.40（NB2）与 1.75 dB（GPT），DF-Score 提升 4.1 与 18.1；Real-Paired-200 上 PSNR 提升 2.69 与 2.87 dB，DF-Score 从 52.9/40.1 涨到 62.0/60.2。论文的解读是增益主要来自内容保持，不是来自更强的去退化。\n\n问题二：如果增益真的来自 harness，那是哪一环带来的？实验：Tab 4 把执行器输入分成五档，只有 $x+r$、更详细但仍无图像分析的请求、单个 VLM 做的图像专属指令、两个 VLM 加工具但把深度图与分割图直接喂给执行器、两个 VLM 加工具但把证据写成文字；全部只用一轮执行，关掉验证与重做，隔离变量。答案：单调上升，PSNR 23.94 → 24.75 → 25.49 → 25.62 → 26.01，DF 52.9 → 54.5 → 56.6 → 57.8 → 59.6。有意思的是视觉证据那一档 D-Score 更高（74.4）但 F 更低（55.3），作者归因于分割标签的伪彩色渗进了输出；把证据写成文字反而是更好的折中。\n\n问题三：失败之后应该怎么修？实验：Tab 5 比较三种策略，单次执行、在上一轮输出上继续改（in-place）、回到原图重写指令（redo from LQ）。答案：in-place 的 DF 是 57.2，比单次执行的 59.6 还差；redo 是 62.0。作者的解读是失败输出里已经含幻觉，在它上面继续修等于在污染分布上优化。补充数据：只有 37% 的图触发重做，增益全部来自这个子集，第一轮就通过的图不变。\n\n问题四：这个方法是不是绑定了某个特定 VLM？实验：Tab 6 换四个 diagnoser/composer，Qwen3-VL-32B、GPT-5.6-Sol、GPT-5.6-Luna、Gemini-3.7-Flash，关闭重做以隔离变量。答案：DF 在 57.5 到 60.5 之间，本地部署的 Qwen3-VL-32B 略低，其余三个接近；最终选 Gemini-3.7-Flash 是因为 GPT-5.6-Sol 的 API 价格高五倍以上，性能增益只有 0.9 分。\n\n问题五：这套东西的代价是多少？实验：Tab 7 按 A100 按需租用价折算本地模块成本、按公开 token 单价折算 API 成本，逐图记录时间、调用次数与费用。答案：完整系统每图 0.129 美元、64.3 秒，DF 62.0；AgenticIR 是 0.137 美元、88.8 秒、DF 38.8；4KAgent 是 0.190 美元、125.3 秒、DF 37.4。只加一次 VLM 调用（0.077 美元）就能把 DF 从 52.9 提到 56.6，这一档完全不需要本地 GPU，是性价比最高的一档。\n\n问题六：人是不是也这么看？实验：25 个标注者对 200 组图（100 来自 Real-Paired-200，100 来自 Real-NoGT-200）各投一票，每组八张复原结果随机排序、隐去方法名，共 5000 票。答案：HarnessIR-NB2 拿 48.3%，HarnessIR-GPT 拿 28.1%，两者合计 76.4%（Fig 5）。\n\n问题七：用 NR-IQA 评测这类方法本身站得住脚吗？实验：Fig 3 展示直接提示 MFM 得到的图在内容被大幅改写、文字被重绘的情况下 NR-IQA 分数反而高于 GT；随后用 $\\Delta$ NR-IQA 与 VLM 评判的 DF-Score 替换原始 NR-IQA，附录 C 用 300 组 pair、30 个标注者做对齐率检验，并换 GPT-5.6-Sol 与 Claude-Opus-5 做评判者一致性检验。答案：DF-Score 与人类多数票的一致率 87%，NR-IQA 在 50.8%–67.1%；跨评判者的 PLCC 在 0.85–0.94。这是论文里最值得单独记住的一组实验，它的结论比方法本身更有迁移价值。\n\n问题八：退化越复杂，优势还在吗？实验：附录 D 按 MiO100 的 A/B/C 三组分别报结果，C 组同时叠加三种退化。答案：优势保持，但幅度缩小。以 NB2 为参照，HarnessIR-NB2 在 A/B/C 三组的 DF 从 61.75/61.00/44.85 提到 65.47/65.22/49.12；GPT 一侧的增益在 A、B 组有 27.29 与 20.85 分，到 C 组只剩 6.05 分。\n\n## Takeaways\n\n一，动作原语的选择比工具本身重要。同一条 agent 流水线，把动作从“调用哪个复原网络”换成“写什么条件给通用生成模型”，在真实数据上的差距是二十多分的 DF-Score。这条经验对任何“专用模型链”正在失效的任务都成立。\n\n二，耦合退化不值得强行分解。分解成序列意味着每一步都在给下一步制造 OOD 输入，附录 E 的 4KAgent 崩坏是结构性的，换更强的单退化模型修不好。\n\n三，感知工具最有价值的用法是提供条件而不是提供算子。OCR、深度、分割、人脸检测给出的是执行器自己推不出的观测，把它们写成提示能显著压低幻觉；直接把深度图与分割图喂给生成器反而更差，因为伪彩色会渗到结果里。\n\n四，重做要回到原始输入。在已经含幻觉的中间结果上继续修，会让结果比不修更差（57.2 对 59.6），这是本次实验里反直觉但很干净的一条。\n\n五，验证者不能看指令。让判断者只看任务要求与结果，才能避免它给自己写的要求打分，这个细节在多 agent 系统里经常被忽略。\n\n六，评测协议比方法更容易过时。NR-IQA 会奖励幻觉，这一点在图生模型时代只会更严重；DF-Score 这种“退化去除 × 内容保持”的几何平均是一个简单但方向正确的补丁，附录 C 的人机对齐检验值得抄。\n\n七，harness 引不出执行器没有的能力。GPT-Image-2.5 加 harness 之后 PSNR 仍然低于不少专用模型，这是执行器上限的问题。这条边界决定了它适合做通用场景的兜底，不适合做需要像素级精确的任务。\n\n八，成本结构值得借鉴。最贵的一环是 MFM 调用（0.070 美元），VLM 调用只有 0.007 美元一次，工具套件 0.0048 美元一次；把预算花在条件构造上而不是多轮生成上，是这套设计能落地的重要原因。\n\n## 最脆弱的假设\n\n最脆弱的一条是：DF-Score 是一个自指的裁判。正文 4.1 明确写了 diagnoser、composer、verifier 全部由 Gemini-3.7-Flash 担任；4.2 说用一个“独立的 VLM evaluator”打 D-Score 与 F-Score，而附录 C 的一致性检验以 Gemini-3.7-Flash 作为参照评判者，也就是说这个“独立”指的是角色独立，不是模型独立。结果是同一个模型既在循环内部挑选候选，又在循环外部横向排序所有方法。论文自己承认重做只在 37% 的图上触发、增益全部来自这个子集，那么最终数字的好坏就取决于验证器在这 37% 的图上是否判对。附录 C 回答了“换一个 VLM 会不会不一致”（PLCC 0.85–0.94）和“与人像不像”（87% 对齐），没有回答“在 GT 存在的条件下，验证器选的候选是不是真的更好”。这是最该先补的一个实验。\n\n第二条：语言形式的保真约束能替代内容层面的硬保证。整条方法建立在“告诉模型不要改文字、不要编细节，它大体上会听”这个前提上。论文自己的案例就打了折，第一轮把被遮挡的鸟爪画了出来，鸟背的羽毛是编的。这类错误之所以能被抓住，是因为它们落在 VLM 看得见的尺度上。落在一两个像素高的小字、高频纹理统计、面孔细微结构上的偏移，VLM 察觉不到，循环就没有纠错能力，而这几类恰恰是用户最敏感的地方。\n\n第三条：固定请求模板代表一般用户。附录 A.1 的五条模板把用户意图限定在清干净、去雾雨雪、恢复亮度这几种。真实请求会与诊断冲突：用户可能想保留雾的氛围，可能想要前景虚化被去掉，可能只想修文字。论文没有机制裁决用户意图与图像诊断之间的冲突，也没有实验覆盖。\n\n第四条：真实测试集的 GT 语义。Real-Paired-200 的 LQ 输入本身 PSNR 就有 25.27 dB、SSIM 0.736，而多数对比方法的输出 PSNR 在 22–25 dB 之间，在这个集合上什么都不做在像素指标上打败了大部分复原方法。论文用这一点论证 all-in-one 方法改动有限，这是诚实的；但它同时说明该集合留给复原的 PSNR 空间只有 1.36 dB，指标的分辨力被压缩。\n\n第五条：单次运行。论文没有报重复次数、温度、seed，也没有给任何误差棒（论文未说明）。Tab 6 里最好的 60.5 与次好的 59.6 只差 0.9 分，这个量级完全可能落进 API 采样噪声里。\n\n## 一周最小复现实验\n\n一周能做的、最有信息量的复现不是效果数字，而是检验第 9 条里那条最脆弱的假设：验证器的选择是否真的对齐外部标准。这个实验也直接服务你手上的 R2（多任务 IQA harness）与 R1（训练信号），它测的正是 VLM-as-judge 在 agent 循环里能不能当奖励用。\n\nDay 1，数据与工具。从 Real-Paired-200 的公开来源抽 80–100 对：DRealSR 与 RealSR（低分辨率）、I-HAZE 与 NH-HAZE（雾）、RealRain-1k-H 与 RainDS-real（雨）、RealBlur（模糊）、SIDD 与 PolyU（传感器噪声）、RAIM（真实混合）。按论文附录 B 的规则统一到长边 1024。工具用 PaddleOCR 替代 PP-OCRv6、InsightFace、Depth-Anything-V2、SAM 2（SAM 3 若拿不到就替换，并在报告里写明）。\n\nDay 2–3，搭流水线。三个角色用同一个 VLM，提示词自己写，不追求和论文一致（论文的 composer/verifier 完整提示只在代码里，正文没有给，这是复现的实际障碍，要在报告里标出来）。执行器用 Nano Banana 2 或 GPT-Image。跑三个条件：Baseline（$x+r$）、HarnessIR 单轮、HarnessIR 三轮带重做。\n\nDay 4，跑完并记录：每张图的候选集合、验证器每一轮的选择与理由、相对 GT 的 PSNR/SSIM/LPIPS，以及 OCR 字符错误率（以 GT 的 OCR 结果为参考，测输出上的 CER，作为文字不被改写的客观代理）。\n\nDay 5，人工标注。从这 80–100 组里抽 60 组做三选一（Baseline / 单轮 / 三轮），两人独立投票取多数。同时用 PSNR 与 LPIPS 各给一份客观排序。\n\nDay 6–7，算三个数：(a) 论文的核心趋势是否复现（PSNR 与 DF 的相对顺序）；(b) 验证器的选择与 PSNR/LPIPS 排序的对齐率、与人工多数票的对齐率，和附录 C 的 87% 对比；(c) 重做子集上逐图的 $\\Delta$ 分布，看重做是真的修好了还是只是换了个样本。\n\n判据先定好。如果验证器的对齐率显著低于 GT 排序（比如低于 60%），那么论文那 37% 重做子集上的增益就不能算真实增益，这是最有价值的负面结果。如果对齐率高但 CER 在文字密集图上仍然恶化，说明“工具提供证据”这条机制在文字这一类上不成立，需要把 OCR 从提示证据升级成输出端的硬校验。\n\n预算：100 图 × 3 条件，每图约 1.5 次 MFM 调用与 3 次 VLM 调用，按论文 Tab 7 的单价大约十到二十美元；人工 60 组 × 2 人，一个下午。全程不需要 GPU。\n\n## 反例\n\n反例一，让“内容保持”本身成为错误。选雾、烟、舞台喷雾、雨窗作为画面主体的照片，GT 里保留了这些大气效果。HarnessIR 的诊断会把它们标成退化并清除，D-Score 上升、PSNR 相对 GT 下降；即使验证器完全正确地执行了任务，任务本身也是错的。要证明这是系统性的，需要同一批图分别用“保留大气”与“去除大气”两种请求各跑一次，看系统是否真的按请求切换。论文只用了五条固定模板，无法区分这两种行为。\n\n反例二，攻击 DF-Score 的构念效度。构造三元组：真实的好结果、由同一个 MFM 生成的“好看但改了内容”的结果（高美感、低保真）、以及一个平庸但忠实的复原。如果验证器给第二者的 F-Score 不低于第三者，说明 F 维度测的是“看起来自然”而不是“内容没变”，整个 DF 分数就只是一个美化过的 NR-IQA。用 GT 的 PSNR 与 LPIPS 做客观裁决，这个实验一天能做完，结论很硬。\n\n反例三，把 LQ 本身混进候选集。按论文协议给原始输入 $x$ 打 D/F 分，看它的 DF 落在所有方法的分布里的什么位置。如果 $x$ 的 DF 接近中等水平的方法，说明该指标的动态范围窄，方法间的分差被高估。论文没有报这一项（论文未说明），这是评测协议层面最容易补、也最容易翻车的漏洞。\n\n反例四，找重做的反例。论文报 37% 的图触发重做、均值从 59.6 涨到 62.0，但没有报重做子集里逐图的 $\\Delta$ 分布（论文未说明）。把重做前后的候选按 GT 指标逐图对比，如果相当比例的图在重做后变差、只是被验证器误选，那 62.0 就是幸存者效应。这个反例杀伤力最大，因为它直接打掉方法的核心机制（redo 加选择），而不是打掉某条边缘设定。\n\n## Novel follow-up idea\n\n一个不算增量改进的方向：把验证从“VLM 看图打分”换成“用同一批工具在输出上做可自动判定的一致性断言”，再把这条可验证的信号当成奖励去训练执行器。\n\n问题根源在于 HarnessIR 的验证单元是模型的意见。意见可以跨模型一致（论文已经证明了），但一致性不等于正确性，而且它不可复现、不能拿来做训练信号。另一条路是把“内容保持”从一句软约束变成一组可以被工具直接检验的不变量：\n\n- 文本不变量：OCR($x$) 得到的字符串集合与相对位置，要求 OCR($\\hat{y}$) 逐串匹配（编辑距离为 0）且 bbox IoU 超过阈值；\n- 结构不变量：SAM 掩码的拓扑（连通分量数、面积比、区域邻接关系）在输出上保持；\n- 身份不变量：人脸 ArcFace 余弦相似度超过阈值；\n- 深度序不变量：Depth($x$) 与 Depth($\\hat{y}$) 之间的排序 Kendall $\\tau$ 超过阈值；\n- 光度不变量：未被诊断为退化的区域，其色相直方图与白平衡统计的偏移有上界。\n\n这些量的共同点是由确定性工具在输出上测量，不需要模型判断，天然可复现；其中一部分可以写成软松弛形式参与优化，不可微的那些也能作为无梯度搜索的接受判据。验证于是从“问一个模型好不好”变成“跑一组测试有没有过”，重做信号与评测信号彻底分离，自指的问题消失。\n\n第二步是把这条流水线变成可训练的策略。执行器换成开源小模型（Qwen-Image 一类），奖励拆成两部分：可验证的不变量满足率，加上一个冻结 IQA 集成的退化去除相对分。第一部分提供稠密、可验证、与人类偏好方向一致的信号；第二部分只需要给出相对排序，不需要绝对准确。这样就能在本地做 RL，不必依赖两家闭源 API。\n\n可证伪的预测：在文字密集与人脸密集的图上，不变量验证带来的增益会显著大于 VLM 验证，因为 VLM 对小字与人脸细微偏移的检出率低；在自然纹理图上两者接近。如果这个差异跑不出来，说明工具可测量的不变量并不是当前 harness 的瓶颈，这条路线应当放弃。\n\n与你研究方向的关系：R2 关心多任务 IQA harness，这套“工具测量替代模型判断”的验证层可以直接搬过去，比如质量定位任务里把掩码一致性写成不变量；R1 关心训练信号，这里的可验证不变量奖励是一种既不依赖人类标注、又比 NR-IQA 软标签更细粒度的信号，正好能用来检验稠密可验证奖励是否改善单图打分的细粒度判别。论文 Limitations 只提到“可以用验证信号生成监督去训练本地小模型”，那还是离线的数据蒸馏；这里的区别在于把验证做成环境的一部分在线优化，并且把验证本身的可靠性当成第一个要解决的科学问题。\n"</script></article><article class="paper-card" id="paper-2"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 2/3</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span><span class="badge badge-topic" title="主观评价与成对比较统计：主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。（配置键：R1.b）">主观评价与成对比较统计</span></div><h3 class="paper-title"><a href="https://arxiv.org/html/2602.08033" target="_blank" rel="noreferrer">The Benefits of Diversity: Combining Comparisons and Ratings for Efficient Scoring</a></h3><div class="paper-meta">版本：2602.08033v1 · Rerank：0.622</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/html/2602.08033" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-2">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-2">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>提出 SCoRa 联合建模评分与比较，合成实验显示高分加权指标下混合预算优于单一反馈。</div><div class="paper-body" id="body-paper-2"><h3 class="q-heading">研究问题与价值</h3><p>论文要回答的是偏好获取（preference elicitation）里的一个设计问题：在标注预算固定时，应该让人对实体逐个打绝对分数（rating），还是让人在两个实体之间做比较（comparison）？文献里长期存在两派观点，论文提出第三种答案：两种信号都采集，并在一个统一的概率模型里联合估计，模型叫 SCoRa（Scoring from Comparisons and Ratings）。</p>
+<p>这个问题重要，是因为两类信号的成本与偏差结构互补。评分便宜、容易规模化，但尺度因人而异，顶部容易饱和，难以区分最好的那批实体；比较更贴近人的判断方式，能给出细粒度的相对信息，但一次要同时看两个实体，认知成本高，数据量少。推荐系统、LLM 对齐、内容治理都同时依赖这两种数据，而现实中评分数据的存量远大于比较数据。整体丢掉评分是浪费，整体换成评分又会损失顶部分辨率。论文的价值主张是：把两者放进同一个可解释、有理论保证的估计框架，就能在同样预算下把昂贵的比较花在真正需要分辨的地方，用廉价的评分覆盖全局。</p>
+<p>论文实际证明的结论比标题窄。在顶部实体排序最重要、比较的单位成本高于评分、并且用主动学习把比较集中到高分实体的设定下，混合两种信号在固定预算下优于任一单一模态（Section 5，图 2–4）。论文的第二个贡献是估计器的理论性质：负对数后验凸、MAP 唯一、成对单调、对数据编辑 Lipschitz 稳健（Section 3）。第三个贡献是模型对根律错配的鲁棒性（图 1b）。</p><h3 class="q-heading">前人工作及不足</h3><p>论文最相关的五项前人工作，按与本文的关系排列。</p>
+<ol>
+<li>Shah et al. (2016)，Estimation from pairwise comparisons: sharp minimax bounds with topology dependence。论文把它列为“比较优于评分”的代表，给出了成对比较估计的 minimax 界。不足：只处理比较数据，估计器不接收评分；它回答的是“只有比较时怎么估”，没有回答“已经存在大量评分时该怎么用”，也没有预算如何在两种查询之间分配的问题。</li>
+</ol>
+<ol>
+<li>Villemaud et al. (2025)，Ranking items from discrete ratings: the cost of unknown user thresholds。论文把它列为从理论上支持比较的工作。不足：它把用户阈值未知视为评分的固有代价，结论偏向比较；没有分析把评分和比较放进同一个模型后，这个代价会如何被比较信号抵消或重新定价。文献：从标题看，它研究的是离散评分下未知阈值对排序的影响。</li>
+</ol>
+<ol>
+<li>Wang &amp; Shah (2019)，Your 2 is my 1, your 3 is my 9: handling arbitrary miscalibrations in ratings。论文指出这是它知道的唯一主张评分一方的工作。文献：从标题和论文的引用语境看，该文主张评分经过校准处理后仍然可用。不足：它仍然只使用评分一种信号，需要足够的重复标注来识别每个评分者的校准；没有和比较联合，也没有给出混合预算下的估计器。</li>
+</ol>
+<ol>
+<li>Ye &amp; Doermann (2014) 与 Perez-Ortiz et al. (2019)。论文明确说这两项工作提出了基于噪声评分和 Bradley–Terry 比较的算法，而 SCoRa 本质上推广了它们：它们大致对应“评分用高斯根律、比较用二值根律”的特例。不足：根律固定，没有单调性、Lipschitz 韧性这类理论保证，也没有把预算分配和主动学习纳入分析。这两项是 SCoRa 最直接的前身，论文的增量主要在于把根律一般化、补上理论、并系统研究混合的收益。</li>
+</ol>
+<ol>
+<li>Fageot et al. (2024, 2025)，广义 Bradley–Terry（GBT）与保持单调性的推广。论文的方法直接建立在这条线上：比较似然、根律、凸负对数后验、MAP 单调性都来自这里。不足：只处理比较，不接收评分；因此无法利用存量评分数据，也没有回答“混合是否比单一模态更好”。SCoRa 的核心技巧，即把评分写成与虚拟实体的比较，正是为了把评分塞进这套已有的比较学习机器。</li>
+</ol>
+<p>补充一条：Xu et al. (2023) 提出混合形式的反馈（perceptual adjustment queries），论文用它说明“评分 vs 比较”的二元辩论本身可能不成立。文献：它研究的是另一类查询方式。不足：它不是把评分和比较写进同一个打分模型，也没有给出估计器的理论性质。</p><h3 class="q-heading">推断：作者可能的思考路径</h3><p>推断：以下是根据论文的背景、相关工作和方法结构重建的思考路径，不是论文原文的陈述。</p>
+<p>作者团队同时站在两条线上。一条是 GBT 比较学习（Fageot et al. 2024, 2025），这套工作已经把“比较结果服从某个根律、负对数后验凸、MAP 单调且对数据编辑 Lipschitz 稳健”的机器打磨完整。另一条是 Tournesol 这类以成对比较为核心的真实平台（作者所属机构）。他们手里有一座针对比较信号的凸优化工厂，缺的是评分这一路数据。最自然的动机是：现有的评分数据能不能直接喂进这台机器。</p>
+<p>关键的一步推断是：评分可以被改写成比较。一个人给实体打 7 分，本质上是在说这个实体比某个内在的中性参照高出若干，也就是与一个虚拟实体做了一次带噪声的比较。把虚拟实体的分数记成 θ0，评分的似然就与比较的似然同构，只是比较对象从真实实体换成了一个共享锚点。一旦看出这一点，GBT 的全部理论工具就能原样搬运，不需要为评分另起一套模型。这也解释了论文为什么反复强调 θ0 是学出来的：它是把评分尺度对齐到比较尺度的唯一桥梁。</p>
+<p>第二步推断是：为什么要混合？因为两种信号的误差结构互补。所有评分共享同一个 θ0，所以它们擅长把实体放到全局尺度的粗略位置上，却不擅长分辨共享同一参照点附近的细微差别；比较直接测量实体之间的差，分辨率高，但每次都要更多认知成本。如果下游真正关心的是顶部排序，一次顶部实体之间的比较，其边际价值高于一次随机评分。这个论证不需要新的统计理论，只需要一个预算约束和一个正确的评价指标。</p>
+<p>第三步推断是实验设计。要证明混合更好，必须同时凑齐三个条件：评价指标对顶部加权、比较通过主动学习集中到高分实体、比较的单位成本高于评分。作者很可能先跑过均匀随机采样加普通相关的版本（图 1），发现纯比较略好，于是转向构造一个顶部重要、成本不对称、主动分配的现实场景（Section 5.1）。图 1 与图 2–4 的对比本身就说明作者清楚结论的适用边界。这个从“中性设定下没有收益”到“特定设定下有收益”的转折，是论文最诚实也最容易被读者忽略的部分。</p><h3 class="q-heading">核心 intuition</h3><p>把评分看成实体与一个共享虚拟基准的比较，两种信号就落进同一个指数族：观测值 r 通过 $\exp(r\times\text{分数差})$ 倾斜一个基准分布（根律）。于是打分变成一件事：在同一根潜在分数轴上，用廉价的评分把 A 个实体粗略铺开，用昂贵的比较在顶部做精细分辨。要优化的不是“评分还是比较”，而是“给定预算，把多少次查询分配给哪种模态、分配给哪些实体”。</p>
+<p>这个视角的副产品是：θ0 是评分与比较共享同一根分数轴的接口。没有它，评分只是一个尺度任意的独立分数；有了它，评分才成为关于同一潜在变量的观测。</p><h3 class="q-heading">方法与真实例子的 pipeline</h3><p>模型定义（Section 2）。有 A 个实体，每个实体有特征 $x_a\in\mathbb{R}^D$，潜在分数 $\theta_a=x_a^\top\beta$。</p>
+<p>比较：实体 b 与 c 的比较结果 r 服从广义 Bradley–Terry（GBT）模型，$p(r\mid\beta)\propto f(r)\exp(r\,x_{bc}^\top\beta)$，其中 $x_{bc}=x_b-x_c$。f 叫根律，是分数差为零时判断结果的基准分布；分数差越大，分布越向 r 的正方向倾斜。</p>
+<p>评分：实体 a 的评分 t 被建模为 a 与一个虚拟实体的比较，虚拟实体的分数是 θ0：$p(t\mid\beta,\theta_0)\propto g(t)\exp(t(x_a^\top\beta-\theta_0))$。g 是评分的根律。θ0 是全局阈值，解释为中性水平，t &gt; 0 表示评价偏正面。</p>
+<p>先验：$\beta\sim\mathcal{N}(0,\sigma_\beta^2 I)$，$\theta_0\sim\mathcal{N}(0,\sigma_0^2)$，相互独立。</p>
+<p>MAP：最小化负对数后验</p>
+<p>$$L(\beta,\theta_0)=\frac{\|\beta\|_2^2}{2\sigma_\beta^2}+\frac{\theta_0^2}{2\sigma_0^2}+\sum_{(b,c,r)\in\mathcal{C}}\left[\Phi_f(x_{bc}^\top\beta)-r\,x_{bc}^\top\beta\right]+\sum_{(a,t)\in\mathcal{A}}\left[\Phi_g(x_a^\top\beta-\theta_0)-t(x_a^\top\beta-\theta_0)\right],$$</p>
+<p>其中 $\Phi$ 是根律的累积量生成函数。输出 $\theta^*=x^\top\beta^*$。</p>
+<p>真实例子：Figure 4 的 one-hot 嵌入实验。参数是 A = 100，$b\in\{10^4,2\times10^4,10^5\}$，$c_c=8$，$c_r=1$，$k_c=k_r=2$（二元判断），β 的坐标从 Cauchy(0,1) 采样以制造重尾分数。完整 pipeline 如下。</p>
+<ol>
+<li>构造嵌入。x 的形状是 $A\times(A+5)$：单位阵给每个实体独立的分数自由度，再拼接 5 列 one-hot，表示 5 个聚簇，每个实体以 0.2 的概率独立归入一类。同一聚簇的实体共享同一列，嵌入让不同实体的分数可以互相借力。</li>
+<li>生成真值。$\beta^\dagger,\theta_0^\dagger\sim\mathcal{N}(0,1)$，$\theta^\dagger=x^\top\beta^\dagger$。</li>
+<li>分配预算。$N_c=\lfloor p_c b/c_c\rfloor$，$N_r=\lfloor(1-p_c)b/c_r\rfloor$。</li>
+<li>第一阶段。随机选 $N_r$ 个实体采集评分，只用评分跑一次 SCoRa-MAP，得到粗估 $\tilde{\theta}$。</li>
+<li>主动选对。每一对 (a,b) 以正比于 $\exp(\tilde{\theta}_a+\tilde{\theta}_b)$ 的概率被选中，高分实体因此更常进入比较。</li>
+<li>采集比较与评分。按 (1)(2) 采样 r 与 t。</li>
+<li>第二阶段。在全部数据上重跑 SCoRa-MAP，用 LBFGS 最小化 (5)。</li>
+<li>评价。$\hat{\theta}=x^\top\hat{\beta}$，与 $\theta^\dagger$ 计算加权相关 (15)，权重 $w_i=\exp(\theta_i^\dagger)$。</li>
+</ol>
+<p>这个例子里，嵌入、预算、两种查询、主动学习和评价指标全部出现，是论文完整方法的一次端到端实例。图 2 和图 3 是同一 pipeline 在无嵌入（$x=I_A$）下的版本，区别只在嵌入和根律参数。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2602.08033-The-Benefits-of-Diversity-Combining-Comparisons-__crop-p8-fig-4.png" alt="Figure 4"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 4（第 8 页）：Figure 4. Weighted Correlation for cc = 8, cr = 1, kc = kr = 2. and b ∈{104, 2.104, 105}. We use one-hot-encoded embeddings.</span></figcaption></figure><h3 class="q-heading">核心数学推导</h3><p>这一节从零重建论文的核心推导。只需要三件工具：指数族、强凸性、隐函数定理。</p>
+<ol>
+<li>根律与指数族。给定根律 f，模型说在分数差 $\Delta=x_{bc}^\top\beta$ 下，判断 r 的密度是把 f 沿 r 方向做指数倾斜：</li>
+</ol>
+<p>$$p(r\mid\beta)=f(r)\exp(\Delta r-\Phi_f(\Delta)),\qquad \Phi_f(\Delta)=\log\int e^{\Delta r}\,dF(r).$$</p>
+<p>这就是指数族：r 是充分统计量，Δ 是自然参数，$\Phi_f$ 是对数配分函数，也叫累积量生成函数。二值判断且根律对称时，$\log[p(1)/p(0)]$ 正好等于 Δ，退化成经典 Bradley–Terry。</p>
+<ol>
+<li>为什么 Φ 会出现在损失里，为什么损失是凸的。$\Phi_f$ 是 log-sum-exp 的连续版本，二阶导数 $\Phi_f&#x27;&#x27;\ge 0$，所以凸。似然项 $\Phi_f(\Delta)-r\Delta$ 对 β 是凸函数复合线性映射，仍然凸；评分类似，自然参数是 $x_a^\top\beta-\theta_0$。先验是二次的，给出强凸性。合起来 L 是 $\sigma_{\max}^{-2}$-强凸，$\sigma_{\max}^2=\max\{\sigma_\beta^2,\sigma_0^2\}$。强凸的意思是损失像一个开口固定的二次函数：梯度变化 $\Delta g$ 时，参数最多移动 $\|\Delta\beta\|\le\|\Delta g\|/\sigma_{\max}^{-2}$。强凸蕴含凸，保证极小点存在且唯一，这就是论文说的 MAP 唯一。</li>
+</ol>
+<ol>
+<li>θ0 的作用与可识别性。比较似然只依赖分数差，所有 θ 同时加常数 c 不改变似然。先验负责定原点。无嵌入时（$x=I_A$），对整体平移方向求一阶条件，比较项不变，只剩先验项，得到</li>
+</ol>
+<p>$$\theta_0^*=-\frac{\sigma_0^2}{\sigma_\beta^2}\sum_{a\in[A]}\theta_a^*.$$</p>
+<p>也就是说，阈值是分数均值的缩放负值，比例由两个先验方差决定。有嵌入时没有这个闭式解，但同样的机制在起作用：θ0 和 β 由先验联合定原点。</p>
+<ol>
+<li>条件矩。给定 β，判断 r 的条件累积量生成函数是</li>
+</ol>
+<p>$$K_r(\lambda)=\log\mathbb{E}[e^{\lambda r}\mid\beta]=\Phi_f(\lambda+\Delta)-\Phi_f(\Delta).$$</p>
+<p>指数族的性质给出 $K_r&#x27;(0)=\mathbb{E}[r\mid\beta]=\Phi_f&#x27;(\Delta)$，$K_r&#x27;&#x27;(0)=\mathrm{Var}[r\mid\beta]=\Phi_f&#x27;&#x27;(\Delta)$。评分同理，$\Delta=x_a^\top\beta-\theta_0$。解释：$\Phi_f&#x27;(\Delta)$ 是模型在当前分数下的预期判断，$r-\Phi_f&#x27;(\Delta)$ 是这次观测的惊讶程度。</p>
+<ol>
+<li>成对单调性。固定其他数据，只让某次比较的结果从 r 变成 r + δ。损失里只有一项变化：$-\delta\,x_{bc}^\top\beta$。这是一个线性倾斜，把最优解往 $x_{bc}^\top\beta$ 增大的方向推。严格地，设 $\beta^*(r)$ 是最优解，一阶条件 $\nabla L_r(\beta^*)=0$ 对 r 求导：$\nabla^2L_r(\beta^*)\,(d\beta^*/dr)-x_{bc}=0$，所以 $d\beta^*/dr=H^{-1}x_{bc}$，$H=\nabla^2L_r\succ0$。于是</li>
+</ol>
+<p>$$\frac{d}{dr}\left(x_{bc}^\top\beta^*\right)=x_{bc}^\top H^{-1}x_{bc}&gt;0.$$</p>
+<p>这就是 Proposition 3.4：观测值越大，对应的分数差越大。</p>
+<ol>
+<li>方向性更新。设当前数据 D 的 MAP 是 $\theta^*(D)$，新增一条比较 (b,c,r)。如果 $r=\Phi_f&#x27;(\theta_{bc}^*(D))$，新观测恰好等于模型预期，这一项的梯度贡献为零，$\beta^*(D)$ 仍然满足新问题的一阶条件；由强凸性它仍是唯一最优解，分数不动。结合单调性，r 高于预期则分数差上升，低于预期则下降：</li>
+</ol>
+<p>$$\mathrm{SIGN}\left(\theta_{bc}^*(D&#x27;)-\theta_{bc}^*(D)\right)=\mathrm{SIGN}\left(r-\Phi_f&#x27;(\theta_{bc}^*(D))\right).$$</p>
+<p>评分版本把 Δ 换成 $\theta_{a0}^*=\theta_a^*-\theta_0^*$。这条性质把估计器解释成一个解方程的过程：观测等于预期时不动，残差决定方向。</p>
+<ol>
+<li>Lipschitz 韧性。一次编辑最多让梯度改变多少？比较项的梯度是 $(\Phi_f&#x27;(\Delta)-r)x_{bc}$。若判断值在 $[-R_{\max},R_{\max}]$ 内，则 $|\Phi_f&#x27;|\le R_{\max}$，$|r|\le R_{\max}$，且 $\|x_{bc}\|\le2\|x\|_{2,\infty}$，一次编辑造成的梯度扰动不超过 $4R_{\max}\|x\|_{2,\infty}$。评分同理，用 $T_{\max}$。Δ 次编辑最多累计 $4\Delta\max\{R_{\max},T_{\max}\}\|x\|_{2,\infty}$。强凸性把梯度扰动换成参数扰动：$\|\beta^*(D)-\beta^*(D&#x27;)\|\le\sigma_{\max}^2\cdot4\Delta\max\{R_{\max},T_{\max}\}\|x\|_{2,\infty}$。再乘 $\|x\|_2$ 得到分数的界</li>
+</ol>
+<p>$$\|\theta^*(D)-\theta^*(D&#x27;)\|_2\le L\|x\|_2\Delta,\qquad L=4\sigma_{\max}^2\max\{R_{\max},T_{\max}\}\max\{1,\|x\|_{2,\infty}\},$$</p>
+<p>其中的 1 来自虚拟实体的单位嵌入。直观上这是一条有界影响保证：任何单条标注都不能把分数推到任意远；正则化越强（σ 越小）越稳，但拟合越弱。</p>
+<ol>
+<li>化归为 flexible GBT。把 θ0 塞进参数向量：$\tilde{\beta}=(\beta,\theta_0)\in\mathbb{R}^{D+1}$，先验协方差是 $\mathrm{diag}(\sigma_\beta^2,\dots,\sigma_\beta^2,\sigma_0^2)$。给每个实体加一维零，$\tilde{x}_a=(x_a,0)$；再增加一个虚拟实体 A+1，$\tilde{x}_{A+1}=(0_D,1)$。于是 $\tilde{x}_a^\top\tilde{\beta}=x_a^\top\beta$，$\tilde{x}_{A+1}^\top\tilde{\beta}=\theta_0$，评分 (a,t) 变成比较 (a,A+1,t)，分数差正好是 $x_a^\top\beta-\theta_0$。逐项对照负对数后验，两边的损失完全一致。所以 SCoRa 是 flexible GBT 的特例，比较模型的所有定理自动适用于评分。这个化归是论文理论部分的枢纽：它让评分不需要单独证明，只要证明更一般的比较模型。</li>
+</ol>
+<ol>
+<li>评价指标。加权相关</li>
+</ol>
+<p>$$\mathrm{CORR}_{\mathrm{EXP}}(\hat{\theta},\theta^\dagger)=\frac{\sum_i w_i\hat{\theta}_i\theta_i^\dagger}{\sqrt{\sum_i w_i\hat{\theta}_i^2}\sqrt{\sum_i w_i(\theta_i^\dagger)^2}},\qquad w_i=\exp(\theta_i^\dagger).$$</p>
+<p>它是对分数做指数加权后的 Pearson 相关，权重只由真值决定，因此对预测的仿射变换不变，但把误差预算集中到高分实体。</p>
+<p>这九步就是论文的全部核心数学。没有更深的渐近理论，也没有 minimax 下界；论文的贡献是精确的有限样本结构性质，而不是收敛率。</p><h3 class="q-heading">实验：Question → Experiment → Answer</h3><p>实验全部是合成数据，真值已知，论文脚注提供了匿名代码仓库。每组实验重复多次并画 95% 置信区间。核心实验可以归成六条。</p>
+<ol>
+<li>问题：不管预算怎么在两种模态间分配，SCoRa 是否都能随预算增加恢复到真分数？实验：合成数据，A = 100，$x=I_A$，均匀根律（$k=\infty$），$c_c=c_r=1$，$p_c\in\{0,0.5,1\}$，b 从 10 到 $10^5$，画 $\mathrm{CORR}(\hat{\theta},\theta^\dagger)$（图 1a）。答案：三条曲线都趋近 1；纯比较略微高一点。这个中性设定下混合没有额外收益。</li>
+</ol>
+<ol>
+<li>问题：生成用均匀根律、推断用高斯根律，估计器是否还稳？实验：图 1b 的模型错配版本。答案：两条曲线几乎重合，错配只带来很小损失。指数族结构对根律的具体形状不敏感。</li>
+</ol>
+<ol>
+<li>问题：在什么现实设定下混合严格优于单一模态？实验：加权相关（权重 $\exp(\theta^\dagger)$）+ β 从 Cauchy 采样（重尾）+ 两阶段主动学习 + 比较更贵。图 2 用 $c_c=3$、$k=\infty$、$b\in\{500,1000,1500\}$；图 3 用 $c_c=8$、$k=2$、$b\in\{5000,10000,20000\}$；图 4 用 one-hot 嵌入、$c_c=8$、$k=2$、$b\in\{10^4,2\times10^4,10^5\}$。答案：固定预算下最优 $p_c$ 总在内部；图 4 在 $b=10^5$ 时加权相关从单模态的约 0.6 升到 0.9 以上；$p_c$ 在 0.1 到 0.9 之间是一个长平台，只要每种模态至少拿到 10% 预算，性能基本不变。</li>
+</ol>
+<ol>
+<li>问题：二元判断和连续判断差多少？实验：对比图 2（$k=\infty$，预算 500–1500）与图 3（$k=2$，预算 5000–20000）。答案：连续（uniform）输入在低得多的预算下达到相近性能，与 Fageot et al. (2024) 的观察一致；论文提醒连续输入对噪声可能更敏感。</li>
+</ol>
+<ol>
+<li>问题：主动学习的第一阶段该用评分还是比较？实验：附录 C、图 5，$b=10^4$，$k_r=5$、$k_c=2$、$c_r=1$、$c_c=3$，比较评分先行与比较先行。答案：评分先行在 $p_c\approx0.5$ 时最好，也优于比较先行；平台效应仍在，但比图 4 弱。</li>
+</ol>
+<ol>
+<li>问题：MAP 是否单调、是否对数据编辑稳健？实验：命题 3.1–3.6 的证明，核心是把 SCoRa 化为 flexible GBT（附录 A、B）。答案：成对单调、方向性更新、Lipschitz 韧性都成立。这是证明而不是实验；韧性常数依赖 $R_{\max}$、$T_{\max}$，对无界根律会退化（见 fragile_assumption）。</li>
+</ol><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2602.08033-The-Benefits-of-Diversity-Combining-Comparisons-__crop-p2-tab-1.png" alt="Table 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 1（第 2 页）：Table 1. A comparison between comparisons and ratings.</span></figcaption></figure><h3 class="q-heading">Takeaways</h3><ul>
+<li>评分可以严格地重写成与虚拟实体的比较，代价只是多一个可学习的阈值 θ0。换来的是一个统一的凸损失，以及一整套可以从比较学习直接继承的理论。</li>
+<li>混合不是无条件更好。图 1 里纯比较略胜；收益只在顶部加权指标、主动分配、成本不对称三者同时成立时出现。标题里的 benefits of diversity 是有条件的。</li>
+<li>10% 是有效下限。只要两种模态各拿到一成预算，性能就接近最优平台，这意味着系统设计不需要精确调 $p_c$，只需要保证两种查询都有一个最低配额。</li>
+<li>根律错配的代价很小。均匀生成、高斯推断的曲线几乎重合，说明鲁棒性来自指数族的结构，而不是对噪声分布的精确假设。</li>
+<li>单调性和 Lipschitz 韧性是可证明的，常数显式依赖先验方差和嵌入范数。这类保证在神经打分模型里通常没有。</li>
+<li>评分饱和是论文自己承认的现实问题。模拟里靠同一实体可以被独立评很多次绕过，真实标注不成立。这既是局限，也是后续工作的入口。</li>
+<li>重尾真值分布（Cauchy）是让顶部差异 meaningful 的关键设定。如果真值分数是轻尾的，顶部的额外分辨率可能不值这个成本。</li>
+</ul><h3 class="q-heading">最脆弱的假设</h3><p>最脆弱的是让主结论成立的那个工作量假设：同一个实体可以被独立地评很多次，而且所有评分共享同一个 θ0。</p>
+<p>论文在 5.3 节自己承认，让同一个用户对同一物品重复独立评分在现实中不现实；但模拟正是靠这一点，评分才能通过平均把顶部饱和的噪声压下去。真实评分数据通常是一个用户对一个物品一次，不同用户的阈值和尺度不同（论文引用的 Wang &amp; Shah 2019 正是在研究这个问题），条件独立假设 $p(t_1,\dots,t_n\mid\beta,\theta_0)=\prod_i p(t_i\mid\beta,\theta_0)$ 随之失效。如果评分只有一次且阈值异质，第一阶段的 $\tilde{\theta}$ 会有偏，主动学习会把比较预算花在错误的高分实体上，混合的优势可能消失。这个假设之所以最关键，是因为它同时支撑了论文的两个环节：评分的去噪和主动学习的排序。</p>
+<p>第二个脆弱点是评价指标。主结论用 $w_i=\exp(\theta_i^\dagger)$ 的加权相关，把绝大部分权重放在最高的几个实体上。换成普通相关或均匀采样，图 1 已经显示纯比较略好。所以标题里的 benefits of diversity 实际上是 benefits of diversity under a top-weighted metric and adaptive allocation，摘要和标题没有把这个条件说全。</p>
+<p>第三个是线性分数 $x^\top\beta$ 和固定嵌入。所有理论保证（凸性、唯一性、单调性、韧性）都依赖这个结构；换成神经打分函数，凸性和唯一性不再成立，单调性也只能在受限网络族里谈。论文的定理不能直接搬到深度模型上。</p><h3 class="q-heading">一周最小复现实验</h3><p>一周时间，用真实的 IQA MOS 分布检验主结论，重点回答两个问题：顶部加权、主动分配、成本不对称三条件同时成立时，混合是否真的更好；评分只采一次时，结论是否翻转。</p>
+<p>数据与设置：取 SPAQ 或 KonIQ 的一个子集，A = 500–2000 张图，把 MOS 标准化成 $\theta^\dagger$。用真实分数分布而不是论文的 Gaussian/Cauchy 合成分布，是这次复现里信息量最大的变化。</p>
+<p>模拟两种查询。比较：随机或按第一阶段估计主动选对，用 Bradley–Terry 生成二值结果，噪声强度对齐论文的 $k=2$ 设定。评分：把 $\theta^\dagger$ 量化成 5 或 10 档，并在顶部截断，模拟饱和；这是论文动机的核心现象。</p>
+<p>预算与拟合：b 个单位，$c_c=3$、$c_r=1$，$p_c$ 从 0 到 1 扫 11 个点。直接最小化论文的损失 (5)，$x=I_A$ 起步，LBFGS 几十行代码即可；如果时间允许，再用 DINOv2 或 CLIP 特征作为嵌入，D = 768，A = 2000 时 Hessian 是 768×768，CPU 可跑。</p>
+<p>评价：整体 SRCC，以及 top-10% 子集的 SRCC 或 $w_i=\exp(\theta_i^\dagger)$ 的加权相关。两个都报，才能看出指标选择对结论的影响。</p>
+<p>三个对照。标准版：评分可重复采样，每次独立加噪，复现论文的主结果，预期看到内部最优和平台。现实版：每张图只评一次，阈值按模拟标注者加随机偏移，预期混合收益缩小甚至消失。成本扫描：$c_c/c_r$ 从 1 到 10，找出混合开始占优的临界成本比。论文只测了 3 和 8，这个扫描能把多样性收益翻译成可操作的标注预算规则。</p>
+<p>一周排期：数据与模拟器 1 天，拟合与主曲线 2 天，三个对照 2 天，分析与画图 1 天。全部 CPU 可完成。</p>
+<p>与研究方向的联系：这直接对应 R1 里评分与比较两种监督信号如何影响细粒度质量判断的问题。IQA 的 MOS 在高质量端同样饱和，top-10% SRCC 正是顶部排序是否重要的 IQA 版本。如果混合在真实 MOS 分布上仍然有效，它可以作为分布打分之外的一条数据侧改进路线，也可以和现有 BT 读出、pairwise 偏好监督结合。局限：标签是模拟的，实验检验的是估计器在真实分数分布下的行为，不是真人标注行为；要检验后者需要真实的成对偏好数据。</p><h3 class="q-heading">反例</h3><p>如果我要推翻它，会攻击条件独立假设和评分可重复这两个前提，因为主结论完全建立在它们上面。</p>
+<p>反例 1：共享标注者偏差。让同一个标注者的评分误差和比较误差共享一个潜在偏差 $u_k$：评分 $t=\theta_a-\theta_0+u_k+\epsilon$，比较的 logit 也加上 $u_k$ 的线性项。这样两种信号在给定 β 下不再条件独立，SCoRa 会把同一份证据算两遍，后验被过度锐化，固定预算下的排序反而可能变差。实验设计：$u_k$ 的方差从 0 扫到和 θ 同量级，画混合与纯比较的 top 加权相关。预测：相关性上升时混合优势单调缩小，最后被纯比较反超。这个反例直接违反论文的 Assumption 1，而论文没有讨论违反它的后果。</p>
+<p>反例 2：一次评分加顶部饱和。让每个实体只被评一次，评分量化为 5 档并在最高档截断，θ0 在每个标注者之间随机偏移。这对应论文 5.3 节自己承认的现实情况。第一阶段的 $\tilde{\theta}$ 主要由噪声和阈值偏差决定，主动学习选出的高分对其实接近随机对，比较预算被浪费。预测：$c_c=3$ 时混合的加权相关低于纯比较，差距随标注者异质性增大。这个反例不攻击模型，只攻击论文用来证明混合优越性的实验设定，杀伤力更大。</p>
+<p>反例 3：成本比接近 1。把 $c_c/c_r$ 从 3 降到 1，其他不变。论文的机制解释是比较贵，所以要用评分铺量。推断：如果单位成本相同，预算应该尽量给比较，因为评分的信息要先经过一个共享锚点才能转成实体间的差，锚点本身还要消耗预算去估。预测：最优 $p_c$ 单调推向 1，混合收益消失。这个不算严格反驳，因为它落在论文声明的成本不对称条件之外，但它说明多样性本身没有价值，价值来自成本套利。</p>
+<p>三个反例里，前两个是真正的证伪尝试：它们保持论文声称的现实设定，只破坏论文没有检验的隐含前提。判断标准很直接：如果反例 1 或 2 的结果显示混合不再优于纯比较，论文的主结论就需要加上条件独立和单阈值这两个额外前提。</p><h3 class="q-heading">Novel follow-up idea</h3><p>论文的估计对象是一个点分数 $\theta_a$。但它的动机恰恰在顶部：顶部实体之间的差别很小，而评分饱和、标注者异质、真值分布重尾，本质上是分数本身有分布这件事的不同侧面。自然的下一步是把 SCoRa 从点估计扩展成分布估计。</p>
+<p>设定：每个实体 a 有一个潜在质量分布 $P_a$，例如 $\mathcal{N}(\mu_a,\sigma_a^2)$，代表人群对该实体的评价分布。评分 t 是标注者从 $P_a$ 抽一个值 s 后与阈值 θ0 的带噪比较；比较 (b,c) 是从 $P_b$ 和 $P_c$ 各抽一个值后做的带噪比较。在 probit 噪声下，比较概率有闭式：</p>
+<p>$$P(b\succ c)=\Phi\left(\frac{\mu_b-\mu_c}{\sqrt{\sigma_b^2+\sigma_c^2+2\tau^2}}\right),$$</p>
+<p>这是允许异方差和额外噪声 τ 的 Thurstone 模型；评分的边际是 $P(t&gt;0)=\Phi\left((\mu_a-\theta_0)/\sqrt{\sigma_a^2+\tau^2}\right)$。</p>
+<p>这样，评分只识别每个分布在一个点上的 CDF，比较识别两两之间的排序概率。核心理论问题是可识别性：仅凭评分，$\mu_a$ 和 $\sigma_a$ 不可分；加入比较后，排序概率同时依赖均值差和方差和，能否把两者分开？在参数族下，我的猜测是评分定位置、比较定尺度，联合后验可识别，但需要比较图连通性这类条件，类似 GBT 里的比较图假设。这是一个干净、可证明的问题。估计上，可以先从高斯变分或直接 MLE 起步；负对数似然在 $(\mu,\log\sigma)$ 上是否凸并不自动成立，这本身就是一个值得回答的问题。</p>
+<p>与 IQA 的关系：这正好对应分布打分（NIMA、DeQA）遇到的问题。MOS 是人群分布的样本，单点回归把分布压成一个均值，丢掉分歧信息；成对偏好只告诉你两个分布谁更可能赢，不告诉你分布形状。联合建模可以让评分提供分布的绝对位置，比较提供顶部实体之间的尾部排序，顶部分辨率变成尾部概率的分辨率。它也能回答论文没有回答的问题：混合两种信号，改善的是均值估计还是分布形状？如果比较主要改善尾部排序而不是均值，论文的 top 加权相关结论就有了机制层面的解释。</p>
+<p>为什么这不是增量改进：论文的估计量是 $\mathbb{R}^A$ 里的一个分数向量，这里的估计量是 A 个分布的参数；评价目标从分数排序变成分布排序与尾部概率；理论问题从 MAP 单调性变成混合信号下的可识别性与尾部估计的收敛率。三处都换了对象，不是给 SCoRa 加一个正则项。</p>
+<p>与研究方向的联系：R1 关注分布打分与细粒度质量判断，这个 follow-up 把评分与比较的混合问题从分辨顶部实体推进到分辨每个实体分布的尾部，正好落在分布监督和成对偏好监督的交界处。它也能直接复用现有 SPAQ/KonIQ 的 MOS 分布和 BT 读出流程，作为下一步的理论与实验入口。</p></div><script type="application/json" id="md-paper-2">"# The Benefits of Diversity: Combining Comparisons and Ratings for Efficient Scoring\n\n- 原文：https://arxiv.org/html/2602.08033\n- 版本：2602.08033v1\n\n## 📌 一句话速览\n\n提出 SCoRa 联合建模评分与比较，合成实验显示高分加权指标下混合预算优于单一反馈。\n\n## 研究问题与价值\n\n论文要回答的是偏好获取（preference elicitation）里的一个设计问题：在标注预算固定时，应该让人对实体逐个打绝对分数（rating），还是让人在两个实体之间做比较（comparison）？文献里长期存在两派观点，论文提出第三种答案：两种信号都采集，并在一个统一的概率模型里联合估计，模型叫 SCoRa（Scoring from Comparisons and Ratings）。\n\n这个问题重要，是因为两类信号的成本与偏差结构互补。评分便宜、容易规模化，但尺度因人而异，顶部容易饱和，难以区分最好的那批实体；比较更贴近人的判断方式，能给出细粒度的相对信息，但一次要同时看两个实体，认知成本高，数据量少。推荐系统、LLM 对齐、内容治理都同时依赖这两种数据，而现实中评分数据的存量远大于比较数据。整体丢掉评分是浪费，整体换成评分又会损失顶部分辨率。论文的价值主张是：把两者放进同一个可解释、有理论保证的估计框架，就能在同样预算下把昂贵的比较花在真正需要分辨的地方，用廉价的评分覆盖全局。\n\n论文实际证明的结论比标题窄。在顶部实体排序最重要、比较的单位成本高于评分、并且用主动学习把比较集中到高分实体的设定下，混合两种信号在固定预算下优于任一单一模态（Section 5，图 2–4）。论文的第二个贡献是估计器的理论性质：负对数后验凸、MAP 唯一、成对单调、对数据编辑 Lipschitz 稳健（Section 3）。第三个贡献是模型对根律错配的鲁棒性（图 1b）。\n\n## 前人工作及不足\n\n论文最相关的五项前人工作，按与本文的关系排列。\n\n1. Shah et al. (2016)，Estimation from pairwise comparisons: sharp minimax bounds with topology dependence。论文把它列为“比较优于评分”的代表，给出了成对比较估计的 minimax 界。不足：只处理比较数据，估计器不接收评分；它回答的是“只有比较时怎么估”，没有回答“已经存在大量评分时该怎么用”，也没有预算如何在两种查询之间分配的问题。\n\n2. Villemaud et al. (2025)，Ranking items from discrete ratings: the cost of unknown user thresholds。论文把它列为从理论上支持比较的工作。不足：它把用户阈值未知视为评分的固有代价，结论偏向比较；没有分析把评分和比较放进同一个模型后，这个代价会如何被比较信号抵消或重新定价。文献：从标题看，它研究的是离散评分下未知阈值对排序的影响。\n\n3. Wang & Shah (2019)，Your 2 is my 1, your 3 is my 9: handling arbitrary miscalibrations in ratings。论文指出这是它知道的唯一主张评分一方的工作。文献：从标题和论文的引用语境看，该文主张评分经过校准处理后仍然可用。不足：它仍然只使用评分一种信号，需要足够的重复标注来识别每个评分者的校准；没有和比较联合，也没有给出混合预算下的估计器。\n\n4. Ye & Doermann (2014) 与 Perez-Ortiz et al. (2019)。论文明确说这两项工作提出了基于噪声评分和 Bradley–Terry 比较的算法，而 SCoRa 本质上推广了它们：它们大致对应“评分用高斯根律、比较用二值根律”的特例。不足：根律固定，没有单调性、Lipschitz 韧性这类理论保证，也没有把预算分配和主动学习纳入分析。这两项是 SCoRa 最直接的前身，论文的增量主要在于把根律一般化、补上理论、并系统研究混合的收益。\n\n5. Fageot et al. (2024, 2025)，广义 Bradley–Terry（GBT）与保持单调性的推广。论文的方法直接建立在这条线上：比较似然、根律、凸负对数后验、MAP 单调性都来自这里。不足：只处理比较，不接收评分；因此无法利用存量评分数据，也没有回答“混合是否比单一模态更好”。SCoRa 的核心技巧，即把评分写成与虚拟实体的比较，正是为了把评分塞进这套已有的比较学习机器。\n\n补充一条：Xu et al. (2023) 提出混合形式的反馈（perceptual adjustment queries），论文用它说明“评分 vs 比较”的二元辩论本身可能不成立。文献：它研究的是另一类查询方式。不足：它不是把评分和比较写进同一个打分模型，也没有给出估计器的理论性质。\n\n## 推断：作者可能的思考路径\n\n推断：以下是根据论文的背景、相关工作和方法结构重建的思考路径，不是论文原文的陈述。\n\n作者团队同时站在两条线上。一条是 GBT 比较学习（Fageot et al. 2024, 2025），这套工作已经把“比较结果服从某个根律、负对数后验凸、MAP 单调且对数据编辑 Lipschitz 稳健”的机器打磨完整。另一条是 Tournesol 这类以成对比较为核心的真实平台（作者所属机构）。他们手里有一座针对比较信号的凸优化工厂，缺的是评分这一路数据。最自然的动机是：现有的评分数据能不能直接喂进这台机器。\n\n关键的一步推断是：评分可以被改写成比较。一个人给实体打 7 分，本质上是在说这个实体比某个内在的中性参照高出若干，也就是与一个虚拟实体做了一次带噪声的比较。把虚拟实体的分数记成 θ0，评分的似然就与比较的似然同构，只是比较对象从真实实体换成了一个共享锚点。一旦看出这一点，GBT 的全部理论工具就能原样搬运，不需要为评分另起一套模型。这也解释了论文为什么反复强调 θ0 是学出来的：它是把评分尺度对齐到比较尺度的唯一桥梁。\n\n第二步推断是：为什么要混合？因为两种信号的误差结构互补。所有评分共享同一个 θ0，所以它们擅长把实体放到全局尺度的粗略位置上，却不擅长分辨共享同一参照点附近的细微差别；比较直接测量实体之间的差，分辨率高，但每次都要更多认知成本。如果下游真正关心的是顶部排序，一次顶部实体之间的比较，其边际价值高于一次随机评分。这个论证不需要新的统计理论，只需要一个预算约束和一个正确的评价指标。\n\n第三步推断是实验设计。要证明混合更好，必须同时凑齐三个条件：评价指标对顶部加权、比较通过主动学习集中到高分实体、比较的单位成本高于评分。作者很可能先跑过均匀随机采样加普通相关的版本（图 1），发现纯比较略好，于是转向构造一个顶部重要、成本不对称、主动分配的现实场景（Section 5.1）。图 1 与图 2–4 的对比本身就说明作者清楚结论的适用边界。这个从“中性设定下没有收益”到“特定设定下有收益”的转折，是论文最诚实也最容易被读者忽略的部分。\n\n## 核心 intuition\n\n把评分看成实体与一个共享虚拟基准的比较，两种信号就落进同一个指数族：观测值 r 通过 $\\exp(r\\times\\text{分数差})$ 倾斜一个基准分布（根律）。于是打分变成一件事：在同一根潜在分数轴上，用廉价的评分把 A 个实体粗略铺开，用昂贵的比较在顶部做精细分辨。要优化的不是“评分还是比较”，而是“给定预算，把多少次查询分配给哪种模态、分配给哪些实体”。\n\n这个视角的副产品是：θ0 是评分与比较共享同一根分数轴的接口。没有它，评分只是一个尺度任意的独立分数；有了它，评分才成为关于同一潜在变量的观测。\n\n## 方法与真实例子的 pipeline\n\n模型定义（Section 2）。有 A 个实体，每个实体有特征 $x_a\\in\\mathbb{R}^D$，潜在分数 $\\theta_a=x_a^\\top\\beta$。\n\n比较：实体 b 与 c 的比较结果 r 服从广义 Bradley–Terry（GBT）模型，$p(r\\mid\\beta)\\propto f(r)\\exp(r\\,x_{bc}^\\top\\beta)$，其中 $x_{bc}=x_b-x_c$。f 叫根律，是分数差为零时判断结果的基准分布；分数差越大，分布越向 r 的正方向倾斜。\n\n评分：实体 a 的评分 t 被建模为 a 与一个虚拟实体的比较，虚拟实体的分数是 θ0：$p(t\\mid\\beta,\\theta_0)\\propto g(t)\\exp(t(x_a^\\top\\beta-\\theta_0))$。g 是评分的根律。θ0 是全局阈值，解释为中性水平，t > 0 表示评价偏正面。\n\n先验：$\\beta\\sim\\mathcal{N}(0,\\sigma_\\beta^2 I)$，$\\theta_0\\sim\\mathcal{N}(0,\\sigma_0^2)$，相互独立。\n\nMAP：最小化负对数后验\n\n$$L(\\beta,\\theta_0)=\\frac{\\|\\beta\\|_2^2}{2\\sigma_\\beta^2}+\\frac{\\theta_0^2}{2\\sigma_0^2}+\\sum_{(b,c,r)\\in\\mathcal{C}}\\left[\\Phi_f(x_{bc}^\\top\\beta)-r\\,x_{bc}^\\top\\beta\\right]+\\sum_{(a,t)\\in\\mathcal{A}}\\left[\\Phi_g(x_a^\\top\\beta-\\theta_0)-t(x_a^\\top\\beta-\\theta_0)\\right],$$\n\n其中 $\\Phi$ 是根律的累积量生成函数。输出 $\\theta^*=x^\\top\\beta^*$。\n\n真实例子：Figure 4 的 one-hot 嵌入实验。参数是 A = 100，$b\\in\\{10^4,2\\times10^4,10^5\\}$，$c_c=8$，$c_r=1$，$k_c=k_r=2$（二元判断），β 的坐标从 Cauchy(0,1) 采样以制造重尾分数。完整 pipeline 如下。\n\n1. 构造嵌入。x 的形状是 $A\\times(A+5)$：单位阵给每个实体独立的分数自由度，再拼接 5 列 one-hot，表示 5 个聚簇，每个实体以 0.2 的概率独立归入一类。同一聚簇的实体共享同一列，嵌入让不同实体的分数可以互相借力。\n2. 生成真值。$\\beta^\\dagger,\\theta_0^\\dagger\\sim\\mathcal{N}(0,1)$，$\\theta^\\dagger=x^\\top\\beta^\\dagger$。\n3. 分配预算。$N_c=\\lfloor p_c b/c_c\\rfloor$，$N_r=\\lfloor(1-p_c)b/c_r\\rfloor$。\n4. 第一阶段。随机选 $N_r$ 个实体采集评分，只用评分跑一次 SCoRa-MAP，得到粗估 $\\tilde{\\theta}$。\n5. 主动选对。每一对 (a,b) 以正比于 $\\exp(\\tilde{\\theta}_a+\\tilde{\\theta}_b)$ 的概率被选中，高分实体因此更常进入比较。\n6. 采集比较与评分。按 (1)(2) 采样 r 与 t。\n7. 第二阶段。在全部数据上重跑 SCoRa-MAP，用 LBFGS 最小化 (5)。\n8. 评价。$\\hat{\\theta}=x^\\top\\hat{\\beta}$，与 $\\theta^\\dagger$ 计算加权相关 (15)，权重 $w_i=\\exp(\\theta_i^\\dagger)$。\n\n这个例子里，嵌入、预算、两种查询、主动学习和评价指标全部出现，是论文完整方法的一次端到端实例。图 2 和图 3 是同一 pipeline 在无嵌入（$x=I_A$）下的版本，区别只在嵌入和根律参数。\n\n## 核心数学推导\n\n这一节从零重建论文的核心推导。只需要三件工具：指数族、强凸性、隐函数定理。\n\n1. 根律与指数族。给定根律 f，模型说在分数差 $\\Delta=x_{bc}^\\top\\beta$ 下，判断 r 的密度是把 f 沿 r 方向做指数倾斜：\n\n$$p(r\\mid\\beta)=f(r)\\exp(\\Delta r-\\Phi_f(\\Delta)),\\qquad \\Phi_f(\\Delta)=\\log\\int e^{\\Delta r}\\,dF(r).$$\n\n这就是指数族：r 是充分统计量，Δ 是自然参数，$\\Phi_f$ 是对数配分函数，也叫累积量生成函数。二值判断且根律对称时，$\\log[p(1)/p(0)]$ 正好等于 Δ，退化成经典 Bradley–Terry。\n\n2. 为什么 Φ 会出现在损失里，为什么损失是凸的。$\\Phi_f$ 是 log-sum-exp 的连续版本，二阶导数 $\\Phi_f''\\ge 0$，所以凸。似然项 $\\Phi_f(\\Delta)-r\\Delta$ 对 β 是凸函数复合线性映射，仍然凸；评分类似，自然参数是 $x_a^\\top\\beta-\\theta_0$。先验是二次的，给出强凸性。合起来 L 是 $\\sigma_{\\max}^{-2}$-强凸，$\\sigma_{\\max}^2=\\max\\{\\sigma_\\beta^2,\\sigma_0^2\\}$。强凸的意思是损失像一个开口固定的二次函数：梯度变化 $\\Delta g$ 时，参数最多移动 $\\|\\Delta\\beta\\|\\le\\|\\Delta g\\|/\\sigma_{\\max}^{-2}$。强凸蕴含凸，保证极小点存在且唯一，这就是论文说的 MAP 唯一。\n\n3. θ0 的作用与可识别性。比较似然只依赖分数差，所有 θ 同时加常数 c 不改变似然。先验负责定原点。无嵌入时（$x=I_A$），对整体平移方向求一阶条件，比较项不变，只剩先验项，得到\n\n$$\\theta_0^*=-\\frac{\\sigma_0^2}{\\sigma_\\beta^2}\\sum_{a\\in[A]}\\theta_a^*.$$\n\n也就是说，阈值是分数均值的缩放负值，比例由两个先验方差决定。有嵌入时没有这个闭式解，但同样的机制在起作用：θ0 和 β 由先验联合定原点。\n\n4. 条件矩。给定 β，判断 r 的条件累积量生成函数是\n\n$$K_r(\\lambda)=\\log\\mathbb{E}[e^{\\lambda r}\\mid\\beta]=\\Phi_f(\\lambda+\\Delta)-\\Phi_f(\\Delta).$$\n\n指数族的性质给出 $K_r'(0)=\\mathbb{E}[r\\mid\\beta]=\\Phi_f'(\\Delta)$，$K_r''(0)=\\mathrm{Var}[r\\mid\\beta]=\\Phi_f''(\\Delta)$。评分同理，$\\Delta=x_a^\\top\\beta-\\theta_0$。解释：$\\Phi_f'(\\Delta)$ 是模型在当前分数下的预期判断，$r-\\Phi_f'(\\Delta)$ 是这次观测的惊讶程度。\n\n5. 成对单调性。固定其他数据，只让某次比较的结果从 r 变成 r + δ。损失里只有一项变化：$-\\delta\\,x_{bc}^\\top\\beta$。这是一个线性倾斜，把最优解往 $x_{bc}^\\top\\beta$ 增大的方向推。严格地，设 $\\beta^*(r)$ 是最优解，一阶条件 $\\nabla L_r(\\beta^*)=0$ 对 r 求导：$\\nabla^2L_r(\\beta^*)\\,(d\\beta^*/dr)-x_{bc}=0$，所以 $d\\beta^*/dr=H^{-1}x_{bc}$，$H=\\nabla^2L_r\\succ0$。于是\n\n$$\\frac{d}{dr}\\left(x_{bc}^\\top\\beta^*\\right)=x_{bc}^\\top H^{-1}x_{bc}>0.$$\n\n这就是 Proposition 3.4：观测值越大，对应的分数差越大。\n\n6. 方向性更新。设当前数据 D 的 MAP 是 $\\theta^*(D)$，新增一条比较 (b,c,r)。如果 $r=\\Phi_f'(\\theta_{bc}^*(D))$，新观测恰好等于模型预期，这一项的梯度贡献为零，$\\beta^*(D)$ 仍然满足新问题的一阶条件；由强凸性它仍是唯一最优解，分数不动。结合单调性，r 高于预期则分数差上升，低于预期则下降：\n\n$$\\mathrm{SIGN}\\left(\\theta_{bc}^*(D')-\\theta_{bc}^*(D)\\right)=\\mathrm{SIGN}\\left(r-\\Phi_f'(\\theta_{bc}^*(D))\\right).$$\n\n评分版本把 Δ 换成 $\\theta_{a0}^*=\\theta_a^*-\\theta_0^*$。这条性质把估计器解释成一个解方程的过程：观测等于预期时不动，残差决定方向。\n\n7. Lipschitz 韧性。一次编辑最多让梯度改变多少？比较项的梯度是 $(\\Phi_f'(\\Delta)-r)x_{bc}$。若判断值在 $[-R_{\\max},R_{\\max}]$ 内，则 $|\\Phi_f'|\\le R_{\\max}$，$|r|\\le R_{\\max}$，且 $\\|x_{bc}\\|\\le2\\|x\\|_{2,\\infty}$，一次编辑造成的梯度扰动不超过 $4R_{\\max}\\|x\\|_{2,\\infty}$。评分同理，用 $T_{\\max}$。Δ 次编辑最多累计 $4\\Delta\\max\\{R_{\\max},T_{\\max}\\}\\|x\\|_{2,\\infty}$。强凸性把梯度扰动换成参数扰动：$\\|\\beta^*(D)-\\beta^*(D')\\|\\le\\sigma_{\\max}^2\\cdot4\\Delta\\max\\{R_{\\max},T_{\\max}\\}\\|x\\|_{2,\\infty}$。再乘 $\\|x\\|_2$ 得到分数的界\n\n$$\\|\\theta^*(D)-\\theta^*(D')\\|_2\\le L\\|x\\|_2\\Delta,\\qquad L=4\\sigma_{\\max}^2\\max\\{R_{\\max},T_{\\max}\\}\\max\\{1,\\|x\\|_{2,\\infty}\\},$$\n\n其中的 1 来自虚拟实体的单位嵌入。直观上这是一条有界影响保证：任何单条标注都不能把分数推到任意远；正则化越强（σ 越小）越稳，但拟合越弱。\n\n8. 化归为 flexible GBT。把 θ0 塞进参数向量：$\\tilde{\\beta}=(\\beta,\\theta_0)\\in\\mathbb{R}^{D+1}$，先验协方差是 $\\mathrm{diag}(\\sigma_\\beta^2,\\dots,\\sigma_\\beta^2,\\sigma_0^2)$。给每个实体加一维零，$\\tilde{x}_a=(x_a,0)$；再增加一个虚拟实体 A+1，$\\tilde{x}_{A+1}=(0_D,1)$。于是 $\\tilde{x}_a^\\top\\tilde{\\beta}=x_a^\\top\\beta$，$\\tilde{x}_{A+1}^\\top\\tilde{\\beta}=\\theta_0$，评分 (a,t) 变成比较 (a,A+1,t)，分数差正好是 $x_a^\\top\\beta-\\theta_0$。逐项对照负对数后验，两边的损失完全一致。所以 SCoRa 是 flexible GBT 的特例，比较模型的所有定理自动适用于评分。这个化归是论文理论部分的枢纽：它让评分不需要单独证明，只要证明更一般的比较模型。\n\n9. 评价指标。加权相关\n\n$$\\mathrm{CORR}_{\\mathrm{EXP}}(\\hat{\\theta},\\theta^\\dagger)=\\frac{\\sum_i w_i\\hat{\\theta}_i\\theta_i^\\dagger}{\\sqrt{\\sum_i w_i\\hat{\\theta}_i^2}\\sqrt{\\sum_i w_i(\\theta_i^\\dagger)^2}},\\qquad w_i=\\exp(\\theta_i^\\dagger).$$\n\n它是对分数做指数加权后的 Pearson 相关，权重只由真值决定，因此对预测的仿射变换不变，但把误差预算集中到高分实体。\n\n这九步就是论文的全部核心数学。没有更深的渐近理论，也没有 minimax 下界；论文的贡献是精确的有限样本结构性质，而不是收敛率。\n\n## 实验：Question → Experiment → Answer\n\n实验全部是合成数据，真值已知，论文脚注提供了匿名代码仓库。每组实验重复多次并画 95% 置信区间。核心实验可以归成六条。\n\n1. 问题：不管预算怎么在两种模态间分配，SCoRa 是否都能随预算增加恢复到真分数？实验：合成数据，A = 100，$x=I_A$，均匀根律（$k=\\infty$），$c_c=c_r=1$，$p_c\\in\\{0,0.5,1\\}$，b 从 10 到 $10^5$，画 $\\mathrm{CORR}(\\hat{\\theta},\\theta^\\dagger)$（图 1a）。答案：三条曲线都趋近 1；纯比较略微高一点。这个中性设定下混合没有额外收益。\n\n2. 问题：生成用均匀根律、推断用高斯根律，估计器是否还稳？实验：图 1b 的模型错配版本。答案：两条曲线几乎重合，错配只带来很小损失。指数族结构对根律的具体形状不敏感。\n\n3. 问题：在什么现实设定下混合严格优于单一模态？实验：加权相关（权重 $\\exp(\\theta^\\dagger)$）+ β 从 Cauchy 采样（重尾）+ 两阶段主动学习 + 比较更贵。图 2 用 $c_c=3$、$k=\\infty$、$b\\in\\{500,1000,1500\\}$；图 3 用 $c_c=8$、$k=2$、$b\\in\\{5000,10000,20000\\}$；图 4 用 one-hot 嵌入、$c_c=8$、$k=2$、$b\\in\\{10^4,2\\times10^4,10^5\\}$。答案：固定预算下最优 $p_c$ 总在内部；图 4 在 $b=10^5$ 时加权相关从单模态的约 0.6 升到 0.9 以上；$p_c$ 在 0.1 到 0.9 之间是一个长平台，只要每种模态至少拿到 10% 预算，性能基本不变。\n\n4. 问题：二元判断和连续判断差多少？实验：对比图 2（$k=\\infty$，预算 500–1500）与图 3（$k=2$，预算 5000–20000）。答案：连续（uniform）输入在低得多的预算下达到相近性能，与 Fageot et al. (2024) 的观察一致；论文提醒连续输入对噪声可能更敏感。\n\n5. 问题：主动学习的第一阶段该用评分还是比较？实验：附录 C、图 5，$b=10^4$，$k_r=5$、$k_c=2$、$c_r=1$、$c_c=3$，比较评分先行与比较先行。答案：评分先行在 $p_c\\approx0.5$ 时最好，也优于比较先行；平台效应仍在，但比图 4 弱。\n\n6. 问题：MAP 是否单调、是否对数据编辑稳健？实验：命题 3.1–3.6 的证明，核心是把 SCoRa 化为 flexible GBT（附录 A、B）。答案：成对单调、方向性更新、Lipschitz 韧性都成立。这是证明而不是实验；韧性常数依赖 $R_{\\max}$、$T_{\\max}$，对无界根律会退化（见 fragile_assumption）。\n\n## Takeaways\n\n- 评分可以严格地重写成与虚拟实体的比较，代价只是多一个可学习的阈值 θ0。换来的是一个统一的凸损失，以及一整套可以从比较学习直接继承的理论。\n- 混合不是无条件更好。图 1 里纯比较略胜；收益只在顶部加权指标、主动分配、成本不对称三者同时成立时出现。标题里的 benefits of diversity 是有条件的。\n- 10% 是有效下限。只要两种模态各拿到一成预算，性能就接近最优平台，这意味着系统设计不需要精确调 $p_c$，只需要保证两种查询都有一个最低配额。\n- 根律错配的代价很小。均匀生成、高斯推断的曲线几乎重合，说明鲁棒性来自指数族的结构，而不是对噪声分布的精确假设。\n- 单调性和 Lipschitz 韧性是可证明的，常数显式依赖先验方差和嵌入范数。这类保证在神经打分模型里通常没有。\n- 评分饱和是论文自己承认的现实问题。模拟里靠同一实体可以被独立评很多次绕过，真实标注不成立。这既是局限，也是后续工作的入口。\n- 重尾真值分布（Cauchy）是让顶部差异 meaningful 的关键设定。如果真值分数是轻尾的，顶部的额外分辨率可能不值这个成本。\n\n## 最脆弱的假设\n\n最脆弱的是让主结论成立的那个工作量假设：同一个实体可以被独立地评很多次，而且所有评分共享同一个 θ0。\n\n论文在 5.3 节自己承认，让同一个用户对同一物品重复独立评分在现实中不现实；但模拟正是靠这一点，评分才能通过平均把顶部饱和的噪声压下去。真实评分数据通常是一个用户对一个物品一次，不同用户的阈值和尺度不同（论文引用的 Wang & Shah 2019 正是在研究这个问题），条件独立假设 $p(t_1,\\dots,t_n\\mid\\beta,\\theta_0)=\\prod_i p(t_i\\mid\\beta,\\theta_0)$ 随之失效。如果评分只有一次且阈值异质，第一阶段的 $\\tilde{\\theta}$ 会有偏，主动学习会把比较预算花在错误的高分实体上，混合的优势可能消失。这个假设之所以最关键，是因为它同时支撑了论文的两个环节：评分的去噪和主动学习的排序。\n\n第二个脆弱点是评价指标。主结论用 $w_i=\\exp(\\theta_i^\\dagger)$ 的加权相关，把绝大部分权重放在最高的几个实体上。换成普通相关或均匀采样，图 1 已经显示纯比较略好。所以标题里的 benefits of diversity 实际上是 benefits of diversity under a top-weighted metric and adaptive allocation，摘要和标题没有把这个条件说全。\n\n第三个是线性分数 $x^\\top\\beta$ 和固定嵌入。所有理论保证（凸性、唯一性、单调性、韧性）都依赖这个结构；换成神经打分函数，凸性和唯一性不再成立，单调性也只能在受限网络族里谈。论文的定理不能直接搬到深度模型上。\n\n## 一周最小复现实验\n\n一周时间，用真实的 IQA MOS 分布检验主结论，重点回答两个问题：顶部加权、主动分配、成本不对称三条件同时成立时，混合是否真的更好；评分只采一次时，结论是否翻转。\n\n数据与设置：取 SPAQ 或 KonIQ 的一个子集，A = 500–2000 张图，把 MOS 标准化成 $\\theta^\\dagger$。用真实分数分布而不是论文的 Gaussian/Cauchy 合成分布，是这次复现里信息量最大的变化。\n\n模拟两种查询。比较：随机或按第一阶段估计主动选对，用 Bradley–Terry 生成二值结果，噪声强度对齐论文的 $k=2$ 设定。评分：把 $\\theta^\\dagger$ 量化成 5 或 10 档，并在顶部截断，模拟饱和；这是论文动机的核心现象。\n\n预算与拟合：b 个单位，$c_c=3$、$c_r=1$，$p_c$ 从 0 到 1 扫 11 个点。直接最小化论文的损失 (5)，$x=I_A$ 起步，LBFGS 几十行代码即可；如果时间允许，再用 DINOv2 或 CLIP 特征作为嵌入，D = 768，A = 2000 时 Hessian 是 768×768，CPU 可跑。\n\n评价：整体 SRCC，以及 top-10% 子集的 SRCC 或 $w_i=\\exp(\\theta_i^\\dagger)$ 的加权相关。两个都报，才能看出指标选择对结论的影响。\n\n三个对照。标准版：评分可重复采样，每次独立加噪，复现论文的主结果，预期看到内部最优和平台。现实版：每张图只评一次，阈值按模拟标注者加随机偏移，预期混合收益缩小甚至消失。成本扫描：$c_c/c_r$ 从 1 到 10，找出混合开始占优的临界成本比。论文只测了 3 和 8，这个扫描能把多样性收益翻译成可操作的标注预算规则。\n\n一周排期：数据与模拟器 1 天，拟合与主曲线 2 天，三个对照 2 天，分析与画图 1 天。全部 CPU 可完成。\n\n与研究方向的联系：这直接对应 R1 里评分与比较两种监督信号如何影响细粒度质量判断的问题。IQA 的 MOS 在高质量端同样饱和，top-10% SRCC 正是顶部排序是否重要的 IQA 版本。如果混合在真实 MOS 分布上仍然有效，它可以作为分布打分之外的一条数据侧改进路线，也可以和现有 BT 读出、pairwise 偏好监督结合。局限：标签是模拟的，实验检验的是估计器在真实分数分布下的行为，不是真人标注行为；要检验后者需要真实的成对偏好数据。\n\n## 反例\n\n如果我要推翻它，会攻击条件独立假设和评分可重复这两个前提，因为主结论完全建立在它们上面。\n\n反例 1：共享标注者偏差。让同一个标注者的评分误差和比较误差共享一个潜在偏差 $u_k$：评分 $t=\\theta_a-\\theta_0+u_k+\\epsilon$，比较的 logit 也加上 $u_k$ 的线性项。这样两种信号在给定 β 下不再条件独立，SCoRa 会把同一份证据算两遍，后验被过度锐化，固定预算下的排序反而可能变差。实验设计：$u_k$ 的方差从 0 扫到和 θ 同量级，画混合与纯比较的 top 加权相关。预测：相关性上升时混合优势单调缩小，最后被纯比较反超。这个反例直接违反论文的 Assumption 1，而论文没有讨论违反它的后果。\n\n反例 2：一次评分加顶部饱和。让每个实体只被评一次，评分量化为 5 档并在最高档截断，θ0 在每个标注者之间随机偏移。这对应论文 5.3 节自己承认的现实情况。第一阶段的 $\\tilde{\\theta}$ 主要由噪声和阈值偏差决定，主动学习选出的高分对其实接近随机对，比较预算被浪费。预测：$c_c=3$ 时混合的加权相关低于纯比较，差距随标注者异质性增大。这个反例不攻击模型，只攻击论文用来证明混合优越性的实验设定，杀伤力更大。\n\n反例 3：成本比接近 1。把 $c_c/c_r$ 从 3 降到 1，其他不变。论文的机制解释是比较贵，所以要用评分铺量。推断：如果单位成本相同，预算应该尽量给比较，因为评分的信息要先经过一个共享锚点才能转成实体间的差，锚点本身还要消耗预算去估。预测：最优 $p_c$ 单调推向 1，混合收益消失。这个不算严格反驳，因为它落在论文声明的成本不对称条件之外，但它说明多样性本身没有价值，价值来自成本套利。\n\n三个反例里，前两个是真正的证伪尝试：它们保持论文声称的现实设定，只破坏论文没有检验的隐含前提。判断标准很直接：如果反例 1 或 2 的结果显示混合不再优于纯比较，论文的主结论就需要加上条件独立和单阈值这两个额外前提。\n\n## Novel follow-up idea\n\n论文的估计对象是一个点分数 $\\theta_a$。但它的动机恰恰在顶部：顶部实体之间的差别很小，而评分饱和、标注者异质、真值分布重尾，本质上是分数本身有分布这件事的不同侧面。自然的下一步是把 SCoRa 从点估计扩展成分布估计。\n\n设定：每个实体 a 有一个潜在质量分布 $P_a$，例如 $\\mathcal{N}(\\mu_a,\\sigma_a^2)$，代表人群对该实体的评价分布。评分 t 是标注者从 $P_a$ 抽一个值 s 后与阈值 θ0 的带噪比较；比较 (b,c) 是从 $P_b$ 和 $P_c$ 各抽一个值后做的带噪比较。在 probit 噪声下，比较概率有闭式：\n\n$$P(b\\succ c)=\\Phi\\left(\\frac{\\mu_b-\\mu_c}{\\sqrt{\\sigma_b^2+\\sigma_c^2+2\\tau^2}}\\right),$$\n\n这是允许异方差和额外噪声 τ 的 Thurstone 模型；评分的边际是 $P(t>0)=\\Phi\\left((\\mu_a-\\theta_0)/\\sqrt{\\sigma_a^2+\\tau^2}\\right)$。\n\n这样，评分只识别每个分布在一个点上的 CDF，比较识别两两之间的排序概率。核心理论问题是可识别性：仅凭评分，$\\mu_a$ 和 $\\sigma_a$ 不可分；加入比较后，排序概率同时依赖均值差和方差和，能否把两者分开？在参数族下，我的猜测是评分定位置、比较定尺度，联合后验可识别，但需要比较图连通性这类条件，类似 GBT 里的比较图假设。这是一个干净、可证明的问题。估计上，可以先从高斯变分或直接 MLE 起步；负对数似然在 $(\\mu,\\log\\sigma)$ 上是否凸并不自动成立，这本身就是一个值得回答的问题。\n\n与 IQA 的关系：这正好对应分布打分（NIMA、DeQA）遇到的问题。MOS 是人群分布的样本，单点回归把分布压成一个均值，丢掉分歧信息；成对偏好只告诉你两个分布谁更可能赢，不告诉你分布形状。联合建模可以让评分提供分布的绝对位置，比较提供顶部实体之间的尾部排序，顶部分辨率变成尾部概率的分辨率。它也能回答论文没有回答的问题：混合两种信号，改善的是均值估计还是分布形状？如果比较主要改善尾部排序而不是均值，论文的 top 加权相关结论就有了机制层面的解释。\n\n为什么这不是增量改进：论文的估计量是 $\\mathbb{R}^A$ 里的一个分数向量，这里的估计量是 A 个分布的参数；评价目标从分数排序变成分布排序与尾部概率；理论问题从 MAP 单调性变成混合信号下的可识别性与尾部估计的收敛率。三处都换了对象，不是给 SCoRa 加一个正则项。\n\n与研究方向的联系：R1 关注分布打分与细粒度质量判断，这个 follow-up 把评分与比较的混合问题从分辨顶部实体推进到分辨每个实体分布的尾部，正好落在分布监督和成对偏好监督的交界处。它也能直接复用现有 SPAQ/KonIQ 的 MOS 分布和 BT 读出流程，作为下一步的理论与实验入口。\n"</script></article><article class="paper-card" id="paper-3"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 3/3</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span></div><h3 class="paper-title"><a href="https://arxiv.org/html/2610.09440" target="_blank" rel="noreferrer">Mixture of Layers:Dynamic Layer Routing for Visual Reasoning</a></h3><div class="paper-meta">版本：2610.09440v1 · Affiliation: University of Illinois Urbana-Champaign · Rerank：0.113</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/html/2610.09440" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-3">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-3">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>用文本指令路由视觉编码器中间层并做 top-k 聚合，LLaVA-1.5 上 V*Bench 从 71.43% 升到 84.87%。</div><div class="paper-body" id="body-paper-3"><h3 class="q-heading">研究问题与价值</h3><p>多模态大模型的视觉前端有一个几乎没人改动的默认设置：视觉编码器跑完全部层，只把最后一层或倒数第二层的 patch 特征交给投影器，再送进语言模型。这个选择对所有图像、所有问题都一样。论文要问的是，如果让每个图像块自己决定从哪一层读特征，并且这个决定由当前文本指令来定，细粒度视觉推理能不能变好。</p>
+<p>为什么重要：视觉编码器的不同层编码的东西不一样，浅层保留空间细节、局部纹理和小字，深层聚合语义。固定在一个深度上，等于假设所有问题需要的粒度相同。在小目标、密集文字、细微属性、左右位置这类问题上，这个假设直接失效，而这类问题恰恰是文档与图表理解、辅助视觉、工业检测最常遇到的。</p>
+<p>价值在于代价结构。MOL 不增加视觉 token 数，不提高输入分辨率，不引入第二个编码器，路由器参数不到 13B 模型的 0.02%，语言模型的逐 token 解码完全不变。如果它成立，就等于在堆分辨率、堆 token、堆编码器之外找到第三条提升视觉感知的路径，而且与前两条正交，可以叠加。论文自己的定位也是这个：它是连接器层面的改动，不是新的训练范式。</p><h3 class="q-heading">前人工作及不足</h3><p><strong>Q-Former / Perceiver Resampler 类（BLIP-2、InstructBLIP、Flamingo）</strong>：它们确实用文本去查询视觉特征，但查询的输入是固定的最后一层特征。查询发生在层之后，不在层之间，层间的信息照样进不来。</p>
+<p><strong>跨层融合类（Dense Connector、MLVF、DeepStack、TokenPacker）</strong>：把多层特征做密集连接、固定规则融合或压缩。融合规则是人工定的，与指令无关；DeepStack 和部分 MLVF 配置还会增加注入的 token 数。论文表 2 里 DeepStack-L 在 V* 上只有 65.13，低于 LLaVA 基线的 71.43，说明固定规则的跨层融合并不自动有效。</p>
+<p><strong>TGIF</strong>：用 MLP 从 query 预测各层权重，再对所有层加权平均。它有文本条件，但是稠密加权，没有稀疏选择；权重只由 prompt 语义决定，不看图像里实际有什么证据。表 2 报告 63.87，同样低于基线。</p>
+<p><strong>固定中间层的一系列工作（MMFuser、look shallower、多模态潜空间学习等）</strong>：手工选定某一层或某几层。层号变成超参数，换任务、换编码器都要重调，而且同一张图的不同区域仍然共用同一个层号。</p>
+<p><strong>多编码器拼接（Interleaved-MoF、Eagle、Cambrian-1）</strong>：把多个编码器的最后一层拼起来。代价是更多 token 和显存，而且每个编码器内部依然只用最后一层，层间信息照旧被丢掉。</p>
+<p>共同缺口可以归成三句：已有的层选择要么是静态的（人工定），要么是稠密的（全层加权），要么发生在错误的粒度上（整图一个决定）。</p><h3 class="q-heading">推断：作者可能的思考路径</h3><p>推断：以下是依据论文引用的已有结论和它自己的消融结果重建的路径，不是原文陈述。</p>
+<p>起点是两块已有证据的交叉。一块来自解释性分析，文献表明 CLIP、DINOv2 这类编码器的空间信息与语义信息分布在不同深度，最有用的层随下游任务变化；论文还引用了神经科学的观察，大脑处理场景时是按任务选择性地强调层级中的某一档，不把整条层级平均使用。另一块来自 MoE：把一组表示当成专家、用门控稀疏地选几个，这套工具在语言模型里已经成熟。把两块拼起来，最自然的一步是把视觉编码器的 L 层当成 L 个专家，用一个从文本来的 query 给它们打分。</p>
+<p>第一个版本几乎必然是整图路由，因为只需对每层池化一次，成本可以忽略。但整图路由很快会撞上一个内部矛盾：一张图里同时有要读小字的区域和要判断整体关系的区域时，一个层分布无法同时满足两者。于是有 patch 级路由。</p>
+<p>patch 级路由又带来新问题：单个 patch 在深层可能已经被上下文稀释，逐 patch 独立选择会不稳定，而且它丢掉了整张图在问什么这个先验。于是出现两个补救。把全局分布和局部分布做几何平均，用 β 控制谁说了算；用两者的 KL 分歧来决定什么时候干脆退回原模型本来信任的那一层。reserve 层这个设计很像从 MoE 的专家塌缩经验里借来的：路由选错时至少要有一个不会更差的兜底。</p>
+<p>最后一步是文本条件。他们最初很可能只用图像特征路由，表 5 显示这样在 V* 上只有 77.31，比文本条件的 84.03 低 6.7 个点，在 TextVQA 上甚至比基线低 3.08。这个负数大概促使他们把视觉编码器对齐的文本塔接进来。</p>
+<p>这条路径的每一步都能在他们自己的消融里找到对应的失败模式：MoL_layer 在 V* 上 76.89，比 MoL_patch 的 84.87 低 8 个点；去掉 reserve 掉 3 到 5 个点；k 从 1 加到 4，hybrid 在 V* 上从 84.03 掉到 67.65。设计经历了多轮消融修正。</p><h3 class="q-heading">核心 intuition</h3><p>一句话：不改 token 的数量，改每个 patch 从哪一层读值。</p>
+<p>把视觉编码器的 L 层看成一排专家，每个专家对同一个 patch 各给一个向量。传统做法是永远问最后一个专家。MOL 的做法是让路由器先读一遍问题，再给每个 patch 挑 k 个专家，把它们的回答按权重加权平均。输出 token 数不变，变的是每个 token 的深度坐标。</p>
+<p>推断：这个想法能成立，依赖一个经验事实，中间层和最后一层是同一个残差流的快照，处在同一个表征空间里，所以可以直接线性混合，不需要额外的对齐训练。这也是为什么路由器只需要两个线性投影就能工作，参数量能压到两百万以内。</p><h3 class="q-heading">方法与真实例子的 pipeline</h3><p>以论文图 1 的例子走一遍。输入是一张照片和问题 At which conference did someone get that black mug?，期望输出 SIGGRAPH 2018。</p>
+<ol>
+<li>视觉编码器正常前向，保留全部 L 层 hidden state。CLIP ViT-L/14 是 24 层、576 个 patch、d_v = 1024。这一步与原模型完全相同，区别只在于不丢弃中间层。</li>
+<li>文本塔（与视觉塔对齐的那个，CLIP、SigLIP 或 DINOv2 w/ Txt）编码问题，池化成一个向量 t̄。</li>
+<li>打分：q = W_Q t̄，每个 patch 每一层算一个 key，得分是二者的点积除以 √d_v。query 只来自文本，key 来自图像，所以这是一个单 query 的 cross-attention，只是被注意的维度是层而不是 token。</li>
+<li>两个 softmax 得到两组分布。对每层池化特征做 softmax 得到全局分布 p(g)，对每个 patch 的各层得分做 softmax 得到局部分布 p(p)。温度 τ 在训练中从 2.0 线性退火到 1.0。</li>
+<li>融合：q_{n,ℓ} ∝ (p(g)_ℓ)^{1-β} · (p(p)_{n,ℓ})^{β}，β = σ(w_β^T t̄ + b_β) 由问题决定。</li>
+<li>分歧：d_n = KL(p(p)_n ‖ p(g))，再过一个只有两个标量的 sigmoid 得到 reserve 权重 γ_n = σ(w_d d_n + b_d)。</li>
+<li>在非 reserve 层里取 top-k，重归一化，与 reserve 层做凸组合：h̃_n = (1-γ_n) Σ_{ℓ∈S_n} q̂_{n,ℓ} h_n^ℓ + γ_n h_n^r。</li>
+<li>投影到语言模型维度，与文本 token 一起送进 LLM，自回归生成。</li>
+</ol>
+<p>在这个例子里，期望的行为是：杯子上那行小字所在的 patch 被路由到较浅的层（细节还在），而判断这是哪个会议的场景语义由较深的层和 reserve 层提供。图 3 给出同类的定性证据：问时钟上的卡通人物时选中第 15 层，问头顶红色指示牌指向哪栋楼时选中第 23 层，问蓝色长椅在绿门左侧还是右侧时选中第 14 层，注意力热图都落在被问到的区域上。推断：图 1 是示意图，论文没有给出这个具体例子的逐 patch 路由图。</p>
+<p>三个变体是同一套打分机制的不同用法。MoL_layer 整图一个分布，MoL_patch 每个 patch 一个分布，MoL_hybrid 用上面的几何平均加 reserve 门控。多编码器版本对每个编码器各跑一次 hybrid，把 DINOv2 的 256 个 token 双线性上采样到 CLIP 的 576 格，按特征维拼接后过一个线性投影，输出仍是 576 个 token。</p>
+<p>参数量的核对：CLIP ViT-L 下 W_Q 是 768×1024，W_K 是 1024×1024，加起来约 184 万，加上 w_β 和 w_d 不超过 200 万，占 13B 的 0.015%，与论文声称的 0.02% 以内一致。推断：视觉塔在训练中冻结，因为表 7 只给了 projector 和 router 的学习率，Bunny 系列也只额外用了 LoRA。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.09440-Mixture-of-Layers-Dynamic-Layer-Routing-for-Visu__crop-p4-fig-1.png" alt="Figure 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 1（第 4 页）：Figure 1: Overview of MIXTURE OF LAYERS. This ﬁgure illustrates a ﬁne-grained visual reasoning scenario where the MLLM should ground its reasoning based on visu</span></figcaption></figure><h3 class="q-heading">核心数学推导</h3><p>论文没有定理、证明或泛化界（NeurIPS 清单第 3 项填的是 N/A），所以这里能推的是方法本身的数学结构，以及每个设计选择在优化上意味着什么。</p>
+<p><strong>一、层是什么。</strong> ViT 是一个残差流，第 ℓ 层的输出是 $H_\ell = F_\ell(H_{\ell-1})$，$H_\ell \in \mathbb{R}^{N \times d_v}$，$N$ 是 patch 数。所有层共享同一个维度，这让我们能把不同层的向量直接相加，也是整个方法能成立的前提。</p>
+<p><strong>二、打分。</strong> $q = W_Q \bar{t}$，$k_n^\ell = W_K h_n^\ell$，$s_{n,\ell} = q^\top k_n^\ell / \sqrt{d_v}$。除以 $\sqrt{d_v}$ 是标准做法：若 $q$ 与 $k$ 各维独立、方差为 1，点积的方差是 $d_v$，不除会让 softmax 在大维度下饱和，梯度接近 0。这里的打分本质是单 query 的交叉注意力，query 来自文本，key 与 value 来自视觉层。</p>
+<p><strong>三、softmax 与温度。</strong> $p_\ell = \mathrm{softmax}_\ell(s_\ell / \tau)$。$\tau$ 从 2 退火到 1 是一个连续松弛：高温时分布接近均匀，所有层都能拿到梯度；低温时分布接近 one-hot，逼近推理时的 top-k。需要离散选择又需要梯度的地方常用这一招。</p>
+<p><strong>四、top-k 与重归一化。</strong> 选出得分最高的 $k$ 层集合 $S$，$\hat{p}_\ell = p_\ell / \sum_{j \in S} p_j$。重归一化保持尺度：输出是选中层的凸组合，量级与原始 hidden state 一致，下游投影器不需要重新适配尺度。</p>
+<p><strong>五、几何平均。</strong> $q_{n,\ell} \propto (p^{(g)}_\ell)^{1-\beta} (p^{(p)}_{n,\ell})^{\beta}$。取对数后是 $\log q_{n,\ell} = (1-\beta)\log p^{(g)}_\ell + \beta \log p^{(p)}_{n,\ell} - \log Z_n$，即两个对数分布在 log 空间的线性插值。它的行为值得说清楚：两个分布一致时，乘积比任一者都尖锐，共同偏好被放大；两者分歧时，乘积被拉平，熵变大。这正是想要的效果，全局与局部都同意的层被强化，意见不合时分布变软，交给 reserve 门控处理。$\beta$ 由 prompt 决定，模型因此可以学成这类问题听局部的、那类问题听全局的。</p>
+<p><strong>六、分歧度量。</strong> $d_n = \mathrm{KL}(p^{(p)}_{n,:} \| p^{(g)}) = \sum_{\ell \neq r} p^{(p)}_{n,\ell}\left(\log p^{(p)}_{n,\ell} - \log p^{(g)}_\ell\right)$。KL 恒非负，两个分布相同时为 0。方向也重要：期望在 patch 分布下取，所以只要某个 patch 在某一层放了很大质量、而全局分布在该层几乎不放质量，这一项就会很大。它衡量的是这个 patch 想去的地方，整体图像并不想去。</p>
+<p><strong>七、门控与凸组合。</strong> $\gamma_n = \sigma(w_d d_n + b_d)$ 只有两个标量参数，等于假设分歧越大越退回 reserve 是一个单调关系，模型只需学斜率与阈值。最终 $\tilde{h}_n = (1-\gamma_n)\sum_{\ell \in S_n}\hat{q}_{n,\ell}h_n^\ell + \gamma_n h_n^r$。因为 $\gamma_n \in $ 且 $\sum \hat{q} = 1$，这是凸组合，输出一定落在 reserve 向量与选中层向量的凸包内。这个结构性约束就是论文所说防止塌缩到错误层的数学含义：最坏情况 $\gamma \to 1$，模型退化成原来的基线。</p>
+<p><strong>八、损失。</strong> $L = L_{LM} + \lambda_{lb} L_{lb}$，$\lambda_{lb} = 10^{-2}$，$L_{lb}$ 借用 Switch Transformer 的负载均衡项。动机是 MoE 的经典问题：没有这一项，路由器会塌缩到少数几层，其余层永远不被选中、梯度为 0，形成富者愈富。论文只引用了（Scaling to trillion parameter models with… (2022)），没有写出具体形式（论文未给出），标准形式是 $L_{lb} = \alpha N \sum_i f_i P_i$，$f_i$ 是分派给第 $i$ 个专家的 token 比例，$P_i$ 是该专家的平均门控概率。</p>
+<p><strong>九、一个值得注意的梯度特性。</strong> top-k 不可微，梯度只能经由被选中层的权重与 $\gamma$ 回传。路由器学到的信号因此很弱：它只能通过调整被选中层的混合权重来影响输出，未选中的层在这一步完全收不到梯度，只能靠负载均衡项被推回来。这解释了为什么 $L_{lb}$ 是必需的，也暗示路由质量在很大程度上是被语言模型损失间接塑造的，缺少直接监督。</p>
+<p><strong>十、文本条件的维度损失。</strong> 整个指令被池化成一个 $d_t$ 维向量再做一次线性投影。left of the green door 这样的空间约束必须被压进一个全局向量，token 级结构在进入路由器之前就丢了。这是方法的结构性上限，论文没有讨论。</p><h3 class="q-heading">实验：Question → Experiment → Answer</h3><p><strong>问题一：路由是否在多种主干上都提升细粒度推理？</strong> 实验：表 1，四个主干（LLaVA-v1.5-13B 配 CLIP、Vicuna-13B 配 DINOv2 w/ Txt、Llama-3-8B-V 配 SigLIP、Phi-1.5-1.3B 配 SigLIP），七个细粒度基准。答案：在局部证据主导的类别上一致提升，V* 上 LLaVA 从 71.43 到 84.87，DINOv2 从 65.55 到 84.45，Llama-3 从 54.62 到 63.03，Phi 从 42.01 到 50.84；直接属性、OCR、相对位置都有大幅提升。但在 MMStar 上 Llama-3 反而从 44.00 掉到 42.13，NaturalBench 基本不动（68.93 到 70.45），说明收益集中在需要局部证据的任务上。</p>
+<p><strong>问题二：它是否优于已有的多层特征融合？</strong> 实验：表 2，与 TokenPacker、MLVF、DeepStack-L、Dense Connector、IGVA、TGIF 在同一 LLaVA-v1.5-13B 基线上比。答案：MoL_patch 在 V* 上 84.87，比 Dense Connector 的 81.35 高 3.52。但要看清基线本身：六种已有方法里有三种（DeepStack-L 65.13、TGIF 63.87、IGVA 70.38）在 V* 上低于 LLaVA 基线 71.43，说明这张表比较的是各自复现配方下的成绩，不是原论文的最好成绩。此外 MoL 在 CharXiv 与 RealWorldQA 上并非全面领先。</p>
+<p><strong>问题三：文本条件是否必需？</strong> 实验：表 5，用 MOL_image（仅图像特征路由）对比 MOL_hybrid。答案：V* 上 77.31 对 84.03，差 6.7 个点；TextVQA 上 MOL_image 比基线低 3.08。这是全文最干净的一组消融，直接支持了指令条件这一核心主张。</p>
+<p><strong>问题四：reserve 层是否必需？</strong> 实验：表 6(a) 与表 12，去掉 reserve 层重训。答案：V* 从 82.35 掉到 78.57，HRBench4K 从 43.88 掉到 38.75，POPE 从 86.50 掉到 82.10，MMMU 从 37.00 掉到 34.00。reserve 的作用是明确的。</p>
+<p><strong>问题五：选多少层合适？</strong> 实验：表 6(b) 与表 11，k 取 1、2、4 扫描。答案：小 k 就够，但曲线非单调。hybrid 在 V* 上 k=1 是 84.03，k=2 是 76.89，k=4 是 67.65，跨了 16 个点；patch 在 MMStar 上则相反，k=2 最好。这个大幅度震荡本身就是需要解释的现象，论文只用避免引入无关层表示的噪声一句带过。</p>
+<p><strong>问题六：路由模式是否与局部性假说一致？</strong> 实验：图 2 统计各层被选中的概率，背景叠加热力图表示类别归一化的感受野；图 3、图 5 展示被选中层的自注意力图。答案：MoL_layer 偏向浅层（小感受野），MoL_patch 偏向深层（大感受野），MoL_hybrid 落在中后段，与注意力图落在被问区域的现象一致。这是机制解释而非因果证明，论文在附录的限制部分也承认了这一点。</p>
+<p><strong>问题七：多编码器是否值得？</strong> 实验：表 3，CLIP 加 DINOv2 各跑一次 hybrid，拼接过投影。答案：V* 90.34 对 Interleaved-MoF 的 82.35，但作者自己写明这是完整系统之间的比较，预训练编码器与融合方式都不受控，而且 HRBench4K 与 RealWorldQA 反而更低。19 道题的差异来自 238 道题里的四个 GPT4V-hard、四个 OCR、十一个直接属性。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.09440-Mixture-of-Layers-Dynamic-Layer-Routing-for-Visu__crop-p6-tab-1.png" alt="Table 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 1（第 6 页）：Table 1: Performance across backbones and router types on ﬁne-grained visual reasoning benchmarks. Metrics reported are accuracy. V∗benchmark is broken into its</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-11-29/2610.09440-Mixture-of-Layers-Dynamic-Layer-Routing-for-Visu__crop-p6-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2（第 6 页）：Table 2: Performance comparison against existing state-of-the-art methods on multi-layer visual fea- ture integration. With all the existing baselines providing</span></figcaption></figure><h3 class="q-heading">Takeaways</h3><ol>
+<li>连接器选哪一层是真实存在的自由度。在 V* 这种需要局部证据的基准上，把默认的最后一层换成可路由的中间层，能带来十几个点的提升，而代价只是两百万参数和一次额外的打分。</li>
+</ol>
+<ol>
+<li>但其中大部分收益来自能读到中间层这个事实，不来自路由本身。Dense Connector 用固定规则就拿到了 81.35（基线 71.43，加 9.92），MOL 拿到 84.87（加 13.44）。路由带来的边际贡献约 3.5 个点，而且论文没有做同融合、同训练的无路由对照来把这两部分拆开。</li>
+</ol>
+<ol>
+<li>reserve 层是整个设计里性价比最高的部分。它把最坏情况钉死在基线附近，让路由变成一次有保底的赌博。没有 reserve，所有基准掉 3 到 5 个点。</li>
+</ol>
+<ol>
+<li>指令条件是必需的，而且必须是视觉塔对齐的文本塔。仅图像路由在 V* 上比文本条件低 6.7 个点，在 TextVQA 上跌破基线。</li>
+</ol>
+<ol>
+<li>稀疏是对的。小 k 就够，甚至更好。这与稠密加权（TGIF）形成对照，说明需要的是选择而不是平均。</li>
+</ol>
+<ol>
+<li>收益的分布很有信息量。局部证据类任务大赢，粗粒度 VQA 基本不变或微跌。这既是方法的作用范围，也是它的边界。</li>
+</ol><h3 class="q-heading">最脆弱的假设</h3><p>最脆弱的假设是：观测到的提升主要来自选对了层，而不是来自能读到中间层这件事本身，也不是来自新增参数与负载均衡损失改变了优化轨迹。</p>
+<p>这个假设没有被直接检验。论文没有同融合、同训练预算、无路由的中间层对照；没有随机 top-k 路由的对照；没有固定中间层加 reserve 的对照。表 2 的 Dense Connector 提供了最接近的参照：固定规则融合拿到 81.35，MOL 拿到 84.87，也就是说约 74% 的增益可以由用上中间层来解释，路由本身的边际贡献约 3.5 个点。在这个量级上，随机性或种子波动足以吞掉结论。</p>
+<p>第二个薄弱处是统计证据。NeurIPS 清单第 7 项明确填的是 No，没有误差棒，没有显著性检验，主实验是单次运行。V* 按论文自己的说法是 238 道题，13 个百分点的差距大致等于 31 道题，几个样本的翻转就能移动一两个点。表 6(b) 里 hybrid 在 V* 上 k=1 是 84.03、k=4 是 67.65，同一模型同一数据只改一个超参就差 16 个点，这种震荡幅度超过了很多对比方法之间的差距。</p>
+<p>第三个薄弱处是报告口径。附录 B 说 layer-level 变体报告每个设置下表现更好的那个实现，表 9 的注释说 MOLlayer 是在两种实现中逐指标取优、MOLpatch 和 MOLhybrid 在各自方法族内取可用最好成绩。逐指标在不同变体之间取最大值，会让对比表里的 MOL 数字带上一层选择偏差，而基线方法是单一检查点。</p>
+<p>第四个薄弱处是内部数值不一致。同一 LLaVA-v1.5-13B 基线，RealWorldQA 在表 1 与表 2 是 51.64，在表 9 与表 10 是 55.29；CharXiv 在表 1 是 23.84，在表 9 是 25.20。MoLlayer 的 CharXiv 在表 1 是 26.25，在表 2 与表 9 是 27.85；MoLpatch 的 CharXiv 在表 1 是 29.17，表 2 是 28.65，表 9 是 30.89。摘要声称 HRBench4K 提升 4.5%，但表 1 与表 2 里最好的 HRBench4K 也只有 44.00，相对 43.75 是 0.25 个点。这些不一致不影响方法的价值，但影响对任何一个具体数字的信任。</p>
+<p>第五个薄弱处是机制解释的可替代性。图 2 的曲线是类别层面的平均，按 V*Bench、MMStar、GQA 的子类画。这种粒度只能证明不同类别的 prompt 有不同的层偏好，无法证明同一类别内不同图像得到了不同的路由。而路由器拿到的文本信号是一个池化向量，本来就只承载 prompt 级语义。用类别平均的曲线去论证逐图自适应，证据强度不够。</p><h3 class="q-heading">一周最小复现实验</h3><p>结合你的研究方向，选择能同时服务研究三（哪些 embedding 适合 IQA）和研究一（细粒度训练信号）的最小实验。核心不是复现 MOL 的绝对分数，而是测量它的核心假设是否成立：逐图最优层是否显著优于固定最优层。</p>
+<p>第 1 至 2 天：冻结一个现成 MLLM（LLaVA-1.5-7B 或 Qwen2.5-VL-7B），在 SPAQ 与 KonIQ 上做一次前向，缓存全部 L 层的 patch 特征。每层接一个线性或轻量注意力头做质量分布预测，得到逐层 SRCC。这一步不训练主干，4 张 A100 上一两天可以完成。</p>
+<p>第 3 天：计算逐图 oracle。对每张图取对它最好的那一层，汇总得到 oracle SRCC。oracle 与固定最优层之间的差距，就是逐图路由的理论上限。如果这个差距只有一两个点，MOL 这条线在 IQA 上就不值得做。</p>
+<p>第 4 至 5 天：在同一冻结主干上训练一个复刻 MOL_patch 打分形式（k=1 加 reserve 门控）的文本条件路由器，与四个对照比较：固定最优层、全层平均、随机选层、学到的路由器。判据是路由器相对随机选层的增益，以及 oracle gap 被填上了多少。</p>
+<p>第 6 至 7 天：换到带指令的细粒度任务，比如区域质量问答或图表质量判断，检查路由分布是否随问题改变。若同一张图配不同问题得到几乎相同的路由，指令条件在 IQA 上就只是名义上的。</p>
+<p>一周内可行，因为主干冻结，训练量只有几百万参数。这个实验同时回答了 MOL 的脆弱点和你自己的问题：中间层对质量判断到底有没有用，用途是均值提升还是逐图自适应。</p><h3 class="q-heading">反例</h3><p>我会做三个成本很低但杀伤力直接的对照。</p>
+<p>第一，换问题测试。保持图像与送给 LLM 的问题完全不变，只把路由器的文本输入换成另一张图的问题，或者换成一个无关 prompt。如果 V* 准确率基本不掉，说明路由器并没有真正读取指令，只是学到一个对大多数 prompt 都差不多的层偏置。这是对指令条件这一核心主张最直接的反驳，表 5 的 MOL_image 对照并没有排除这种可能，因为无文本与错文本是两回事。</p>
+<p>第二，随机路由。每个 patch 随机选 k 层，保留 reserve、保留全部权重与训练流程。如果分数与 MOL 打平，说明收益来自能读到中间层，选择机制没有做功。配合固定中间层加 reserve 的对照，就能把层访问、选择、新增参数三者拆开。</p>
+<p>第三，推理时打乱层分配。在同一张图内把各 patch 的层分配随机置换，权重不变。如果准确率不掉，逐 patch 的选择没有携带位置相关的信息，patch 级路由相对整图路由的额外复杂度就缺乏依据。</p>
+<p>最后，在 V* 上跑三个种子报置信区间。如果种子间标准差接近 3 个点，那么 84.87 与 81.35 之间的差距就不再可靠，整张对比表需要重新解读。</p><h3 class="q-heading">Novel follow-up idea</h3><p>把路由从编码前的一次性决定，改成解码过程中的逐步决定。当前 MOL 在生成第一个 token 之前就把所有 patch 的层选择定死了，之后任何一步都不能改。但细粒度推理是一个逐步收缩的过程：先定位物体，再读数，再比较，每一步需要的视觉抽象不同。用一个在问题出现时就固定的层分布去覆盖整个过程，等于假设答案的每一步都需要同一种粒度。</p>
+<p>具体做法：把 L 层的 patch 特征全部缓存成 L 组 KV，语言模型在每个解码步用一个由当前隐藏状态导出的 query 对 L 组 KV 打分，选 top-k 做交叉注意力。视觉编码器只跑一次，路由发生在解码循环里，开销是每步多一次 L 路打分。训练上用直通估计或 REINFORCE 让选择直接面向答案似然，取代当前那种只能经由混合权重间接回传的弱梯度。这样路由变成一个显式的、可被结果奖励监督的离散决策，而不是藏在 LM 损失里的隐变量。</p>
+<p>关键实验是反事实的：给定同一个问题和同一张图，比较一步定死与逐步重路由在需要多跳的证据链上的差别，比如先找杯子再读上面的会议名。如果逐步路由没有优势，说明视觉抽象的选择在问题层面就确定了，当前设计已经足够。</p>
+<p>与你研究方向的联系：这直接落在研究一关心的训练信号问题上，路由从隐变量变成可监督的决策变量，与排序奖励或成对偏好结合是自然的；同时它也贴近研究二的 agent 视角，模型在推理过程中决定下一步看哪个抽象层级，等价于一种廉价的、不需要重新编码的视觉工具调用。对 IQA 还有一个具体含义：不同失真（模糊、噪声、压缩）在不同深度的特征上更明显，逐步路由允许模型先做整体质量判断，再针对可疑区域切换到保留细节的层。</p></div><script type="application/json" id="md-paper-3">"# Mixture of Layers:Dynamic Layer Routing for Visual Reasoning\n\n- 原文：https://arxiv.org/html/2610.09440\n- 版本：2610.09440v1\n\n## 📌 一句话速览\n\n用文本指令路由视觉编码器中间层并做 top-k 聚合，LLaVA-1.5 上 V*Bench 从 71.43% 升到 84.87%。\n\n## 研究问题与价值\n\n多模态大模型的视觉前端有一个几乎没人改动的默认设置：视觉编码器跑完全部层，只把最后一层或倒数第二层的 patch 特征交给投影器，再送进语言模型。这个选择对所有图像、所有问题都一样。论文要问的是，如果让每个图像块自己决定从哪一层读特征，并且这个决定由当前文本指令来定，细粒度视觉推理能不能变好。\n\n为什么重要：视觉编码器的不同层编码的东西不一样，浅层保留空间细节、局部纹理和小字，深层聚合语义。固定在一个深度上，等于假设所有问题需要的粒度相同。在小目标、密集文字、细微属性、左右位置这类问题上，这个假设直接失效，而这类问题恰恰是文档与图表理解、辅助视觉、工业检测最常遇到的。\n\n价值在于代价结构。MOL 不增加视觉 token 数，不提高输入分辨率，不引入第二个编码器，路由器参数不到 13B 模型的 0.02%，语言模型的逐 token 解码完全不变。如果它成立，就等于在堆分辨率、堆 token、堆编码器之外找到第三条提升视觉感知的路径，而且与前两条正交，可以叠加。论文自己的定位也是这个：它是连接器层面的改动，不是新的训练范式。\n\n## 前人工作及不足\n\n**Q-Former / Perceiver Resampler 类（BLIP-2、InstructBLIP、Flamingo）**：它们确实用文本去查询视觉特征，但查询的输入是固定的最后一层特征。查询发生在层之后，不在层之间，层间的信息照样进不来。\n\n**跨层融合类（Dense Connector、MLVF、DeepStack、TokenPacker）**：把多层特征做密集连接、固定规则融合或压缩。融合规则是人工定的，与指令无关；DeepStack 和部分 MLVF 配置还会增加注入的 token 数。论文表 2 里 DeepStack-L 在 V* 上只有 65.13，低于 LLaVA 基线的 71.43，说明固定规则的跨层融合并不自动有效。\n\n**TGIF**：用 MLP 从 query 预测各层权重，再对所有层加权平均。它有文本条件，但是稠密加权，没有稀疏选择；权重只由 prompt 语义决定，不看图像里实际有什么证据。表 2 报告 63.87，同样低于基线。\n\n**固定中间层的一系列工作（MMFuser、look shallower、多模态潜空间学习等）**：手工选定某一层或某几层。层号变成超参数，换任务、换编码器都要重调，而且同一张图的不同区域仍然共用同一个层号。\n\n**多编码器拼接（Interleaved-MoF、Eagle、Cambrian-1）**：把多个编码器的最后一层拼起来。代价是更多 token 和显存，而且每个编码器内部依然只用最后一层，层间信息照旧被丢掉。\n\n共同缺口可以归成三句：已有的层选择要么是静态的（人工定），要么是稠密的（全层加权），要么发生在错误的粒度上（整图一个决定）。\n\n## 推断：作者可能的思考路径\n\n推断：以下是依据论文引用的已有结论和它自己的消融结果重建的路径，不是原文陈述。\n\n起点是两块已有证据的交叉。一块来自解释性分析，文献表明 CLIP、DINOv2 这类编码器的空间信息与语义信息分布在不同深度，最有用的层随下游任务变化；论文还引用了神经科学的观察，大脑处理场景时是按任务选择性地强调层级中的某一档，不把整条层级平均使用。另一块来自 MoE：把一组表示当成专家、用门控稀疏地选几个，这套工具在语言模型里已经成熟。把两块拼起来，最自然的一步是把视觉编码器的 L 层当成 L 个专家，用一个从文本来的 query 给它们打分。\n\n第一个版本几乎必然是整图路由，因为只需对每层池化一次，成本可以忽略。但整图路由很快会撞上一个内部矛盾：一张图里同时有要读小字的区域和要判断整体关系的区域时，一个层分布无法同时满足两者。于是有 patch 级路由。\n\npatch 级路由又带来新问题：单个 patch 在深层可能已经被上下文稀释，逐 patch 独立选择会不稳定，而且它丢掉了整张图在问什么这个先验。于是出现两个补救。把全局分布和局部分布做几何平均，用 β 控制谁说了算；用两者的 KL 分歧来决定什么时候干脆退回原模型本来信任的那一层。reserve 层这个设计很像从 MoE 的专家塌缩经验里借来的：路由选错时至少要有一个不会更差的兜底。\n\n最后一步是文本条件。他们最初很可能只用图像特征路由，表 5 显示这样在 V* 上只有 77.31，比文本条件的 84.03 低 6.7 个点，在 TextVQA 上甚至比基线低 3.08。这个负数大概促使他们把视觉编码器对齐的文本塔接进来。\n\n这条路径的每一步都能在他们自己的消融里找到对应的失败模式：MoL_layer 在 V* 上 76.89，比 MoL_patch 的 84.87 低 8 个点；去掉 reserve 掉 3 到 5 个点；k 从 1 加到 4，hybrid 在 V* 上从 84.03 掉到 67.65。设计经历了多轮消融修正。\n\n## 核心 intuition\n\n一句话：不改 token 的数量，改每个 patch 从哪一层读值。\n\n把视觉编码器的 L 层看成一排专家，每个专家对同一个 patch 各给一个向量。传统做法是永远问最后一个专家。MOL 的做法是让路由器先读一遍问题，再给每个 patch 挑 k 个专家，把它们的回答按权重加权平均。输出 token 数不变，变的是每个 token 的深度坐标。\n\n推断：这个想法能成立，依赖一个经验事实，中间层和最后一层是同一个残差流的快照，处在同一个表征空间里，所以可以直接线性混合，不需要额外的对齐训练。这也是为什么路由器只需要两个线性投影就能工作，参数量能压到两百万以内。\n\n## 方法与真实例子的 pipeline\n\n以论文图 1 的例子走一遍。输入是一张照片和问题 At which conference did someone get that black mug?，期望输出 SIGGRAPH 2018。\n\n1. 视觉编码器正常前向，保留全部 L 层 hidden state。CLIP ViT-L/14 是 24 层、576 个 patch、d_v = 1024。这一步与原模型完全相同，区别只在于不丢弃中间层。\n2. 文本塔（与视觉塔对齐的那个，CLIP、SigLIP 或 DINOv2 w/ Txt）编码问题，池化成一个向量 t̄。\n3. 打分：q = W_Q t̄，每个 patch 每一层算一个 key，得分是二者的点积除以 √d_v。query 只来自文本，key 来自图像，所以这是一个单 query 的 cross-attention，只是被注意的维度是层而不是 token。\n4. 两个 softmax 得到两组分布。对每层池化特征做 softmax 得到全局分布 p(g)，对每个 patch 的各层得分做 softmax 得到局部分布 p(p)。温度 τ 在训练中从 2.0 线性退火到 1.0。\n5. 融合：q_{n,ℓ} ∝ (p(g)_ℓ)^{1-β} · (p(p)_{n,ℓ})^{β}，β = σ(w_β^T t̄ + b_β) 由问题决定。\n6. 分歧：d_n = KL(p(p)_n ‖ p(g))，再过一个只有两个标量的 sigmoid 得到 reserve 权重 γ_n = σ(w_d d_n + b_d)。\n7. 在非 reserve 层里取 top-k，重归一化，与 reserve 层做凸组合：h̃_n = (1-γ_n) Σ_{ℓ∈S_n} q̂_{n,ℓ} h_n^ℓ + γ_n h_n^r。\n8. 投影到语言模型维度，与文本 token 一起送进 LLM，自回归生成。\n\n在这个例子里，期望的行为是：杯子上那行小字所在的 patch 被路由到较浅的层（细节还在），而判断这是哪个会议的场景语义由较深的层和 reserve 层提供。图 3 给出同类的定性证据：问时钟上的卡通人物时选中第 15 层，问头顶红色指示牌指向哪栋楼时选中第 23 层，问蓝色长椅在绿门左侧还是右侧时选中第 14 层，注意力热图都落在被问到的区域上。推断：图 1 是示意图，论文没有给出这个具体例子的逐 patch 路由图。\n\n三个变体是同一套打分机制的不同用法。MoL_layer 整图一个分布，MoL_patch 每个 patch 一个分布，MoL_hybrid 用上面的几何平均加 reserve 门控。多编码器版本对每个编码器各跑一次 hybrid，把 DINOv2 的 256 个 token 双线性上采样到 CLIP 的 576 格，按特征维拼接后过一个线性投影，输出仍是 576 个 token。\n\n参数量的核对：CLIP ViT-L 下 W_Q 是 768×1024，W_K 是 1024×1024，加起来约 184 万，加上 w_β 和 w_d 不超过 200 万，占 13B 的 0.015%，与论文声称的 0.02% 以内一致。推断：视觉塔在训练中冻结，因为表 7 只给了 projector 和 router 的学习率，Bunny 系列也只额外用了 LoRA。\n\n## 核心数学推导\n\n论文没有定理、证明或泛化界（NeurIPS 清单第 3 项填的是 N/A），所以这里能推的是方法本身的数学结构，以及每个设计选择在优化上意味着什么。\n\n**一、层是什么。** ViT 是一个残差流，第 ℓ 层的输出是 $H_\\ell = F_\\ell(H_{\\ell-1})$，$H_\\ell \\in \\mathbb{R}^{N \\times d_v}$，$N$ 是 patch 数。所有层共享同一个维度，这让我们能把不同层的向量直接相加，也是整个方法能成立的前提。\n\n**二、打分。** $q = W_Q \\bar{t}$，$k_n^\\ell = W_K h_n^\\ell$，$s_{n,\\ell} = q^\\top k_n^\\ell / \\sqrt{d_v}$。除以 $\\sqrt{d_v}$ 是标准做法：若 $q$ 与 $k$ 各维独立、方差为 1，点积的方差是 $d_v$，不除会让 softmax 在大维度下饱和，梯度接近 0。这里的打分本质是单 query 的交叉注意力，query 来自文本，key 与 value 来自视觉层。\n\n**三、softmax 与温度。** $p_\\ell = \\mathrm{softmax}_\\ell(s_\\ell / \\tau)$。$\\tau$ 从 2 退火到 1 是一个连续松弛：高温时分布接近均匀，所有层都能拿到梯度；低温时分布接近 one-hot，逼近推理时的 top-k。需要离散选择又需要梯度的地方常用这一招。\n\n**四、top-k 与重归一化。** 选出得分最高的 $k$ 层集合 $S$，$\\hat{p}_\\ell = p_\\ell / \\sum_{j \\in S} p_j$。重归一化保持尺度：输出是选中层的凸组合，量级与原始 hidden state 一致，下游投影器不需要重新适配尺度。\n\n**五、几何平均。** $q_{n,\\ell} \\propto (p^{(g)}_\\ell)^{1-\\beta} (p^{(p)}_{n,\\ell})^{\\beta}$。取对数后是 $\\log q_{n,\\ell} = (1-\\beta)\\log p^{(g)}_\\ell + \\beta \\log p^{(p)}_{n,\\ell} - \\log Z_n$，即两个对数分布在 log 空间的线性插值。它的行为值得说清楚：两个分布一致时，乘积比任一者都尖锐，共同偏好被放大；两者分歧时，乘积被拉平，熵变大。这正是想要的效果，全局与局部都同意的层被强化，意见不合时分布变软，交给 reserve 门控处理。$\\beta$ 由 prompt 决定，模型因此可以学成这类问题听局部的、那类问题听全局的。\n\n**六、分歧度量。** $d_n = \\mathrm{KL}(p^{(p)}_{n,:} \\| p^{(g)}) = \\sum_{\\ell \\neq r} p^{(p)}_{n,\\ell}\\left(\\log p^{(p)}_{n,\\ell} - \\log p^{(g)}_\\ell\\right)$。KL 恒非负，两个分布相同时为 0。方向也重要：期望在 patch 分布下取，所以只要某个 patch 在某一层放了很大质量、而全局分布在该层几乎不放质量，这一项就会很大。它衡量的是这个 patch 想去的地方，整体图像并不想去。\n\n**七、门控与凸组合。** $\\gamma_n = \\sigma(w_d d_n + b_d)$ 只有两个标量参数，等于假设分歧越大越退回 reserve 是一个单调关系，模型只需学斜率与阈值。最终 $\\tilde{h}_n = (1-\\gamma_n)\\sum_{\\ell \\in S_n}\\hat{q}_{n,\\ell}h_n^\\ell + \\gamma_n h_n^r$。因为 $\\gamma_n \\in $ 且 $\\sum \\hat{q} = 1$，这是凸组合，输出一定落在 reserve 向量与选中层向量的凸包内。这个结构性约束就是论文所说防止塌缩到错误层的数学含义：最坏情况 $\\gamma \\to 1$，模型退化成原来的基线。\n\n**八、损失。** $L = L_{LM} + \\lambda_{lb} L_{lb}$，$\\lambda_{lb} = 10^{-2}$，$L_{lb}$ 借用 Switch Transformer 的负载均衡项。动机是 MoE 的经典问题：没有这一项，路由器会塌缩到少数几层，其余层永远不被选中、梯度为 0，形成富者愈富。论文只引用了（Scaling to trillion parameter models with… (2022)），没有写出具体形式（论文未给出），标准形式是 $L_{lb} = \\alpha N \\sum_i f_i P_i$，$f_i$ 是分派给第 $i$ 个专家的 token 比例，$P_i$ 是该专家的平均门控概率。\n\n**九、一个值得注意的梯度特性。** top-k 不可微，梯度只能经由被选中层的权重与 $\\gamma$ 回传。路由器学到的信号因此很弱：它只能通过调整被选中层的混合权重来影响输出，未选中的层在这一步完全收不到梯度，只能靠负载均衡项被推回来。这解释了为什么 $L_{lb}$ 是必需的，也暗示路由质量在很大程度上是被语言模型损失间接塑造的，缺少直接监督。\n\n**十、文本条件的维度损失。** 整个指令被池化成一个 $d_t$ 维向量再做一次线性投影。left of the green door 这样的空间约束必须被压进一个全局向量，token 级结构在进入路由器之前就丢了。这是方法的结构性上限，论文没有讨论。\n\n## 实验：Question → Experiment → Answer\n\n**问题一：路由是否在多种主干上都提升细粒度推理？** 实验：表 1，四个主干（LLaVA-v1.5-13B 配 CLIP、Vicuna-13B 配 DINOv2 w/ Txt、Llama-3-8B-V 配 SigLIP、Phi-1.5-1.3B 配 SigLIP），七个细粒度基准。答案：在局部证据主导的类别上一致提升，V* 上 LLaVA 从 71.43 到 84.87，DINOv2 从 65.55 到 84.45，Llama-3 从 54.62 到 63.03，Phi 从 42.01 到 50.84；直接属性、OCR、相对位置都有大幅提升。但在 MMStar 上 Llama-3 反而从 44.00 掉到 42.13，NaturalBench 基本不动（68.93 到 70.45），说明收益集中在需要局部证据的任务上。\n\n**问题二：它是否优于已有的多层特征融合？** 实验：表 2，与 TokenPacker、MLVF、DeepStack-L、Dense Connector、IGVA、TGIF 在同一 LLaVA-v1.5-13B 基线上比。答案：MoL_patch 在 V* 上 84.87，比 Dense Connector 的 81.35 高 3.52。但要看清基线本身：六种已有方法里有三种（DeepStack-L 65.13、TGIF 63.87、IGVA 70.38）在 V* 上低于 LLaVA 基线 71.43，说明这张表比较的是各自复现配方下的成绩，不是原论文的最好成绩。此外 MoL 在 CharXiv 与 RealWorldQA 上并非全面领先。\n\n**问题三：文本条件是否必需？** 实验：表 5，用 MOL_image（仅图像特征路由）对比 MOL_hybrid。答案：V* 上 77.31 对 84.03，差 6.7 个点；TextVQA 上 MOL_image 比基线低 3.08。这是全文最干净的一组消融，直接支持了指令条件这一核心主张。\n\n**问题四：reserve 层是否必需？** 实验：表 6(a) 与表 12，去掉 reserve 层重训。答案：V* 从 82.35 掉到 78.57，HRBench4K 从 43.88 掉到 38.75，POPE 从 86.50 掉到 82.10，MMMU 从 37.00 掉到 34.00。reserve 的作用是明确的。\n\n**问题五：选多少层合适？** 实验：表 6(b) 与表 11，k 取 1、2、4 扫描。答案：小 k 就够，但曲线非单调。hybrid 在 V* 上 k=1 是 84.03，k=2 是 76.89，k=4 是 67.65，跨了 16 个点；patch 在 MMStar 上则相反，k=2 最好。这个大幅度震荡本身就是需要解释的现象，论文只用避免引入无关层表示的噪声一句带过。\n\n**问题六：路由模式是否与局部性假说一致？** 实验：图 2 统计各层被选中的概率，背景叠加热力图表示类别归一化的感受野；图 3、图 5 展示被选中层的自注意力图。答案：MoL_layer 偏向浅层（小感受野），MoL_patch 偏向深层（大感受野），MoL_hybrid 落在中后段，与注意力图落在被问区域的现象一致。这是机制解释而非因果证明，论文在附录的限制部分也承认了这一点。\n\n**问题七：多编码器是否值得？** 实验：表 3，CLIP 加 DINOv2 各跑一次 hybrid，拼接过投影。答案：V* 90.34 对 Interleaved-MoF 的 82.35，但作者自己写明这是完整系统之间的比较，预训练编码器与融合方式都不受控，而且 HRBench4K 与 RealWorldQA 反而更低。19 道题的差异来自 238 道题里的四个 GPT4V-hard、四个 OCR、十一个直接属性。\n\n## Takeaways\n\n1. 连接器选哪一层是真实存在的自由度。在 V* 这种需要局部证据的基准上，把默认的最后一层换成可路由的中间层，能带来十几个点的提升，而代价只是两百万参数和一次额外的打分。\n\n2. 但其中大部分收益来自能读到中间层这个事实，不来自路由本身。Dense Connector 用固定规则就拿到了 81.35（基线 71.43，加 9.92），MOL 拿到 84.87（加 13.44）。路由带来的边际贡献约 3.5 个点，而且论文没有做同融合、同训练的无路由对照来把这两部分拆开。\n\n3. reserve 层是整个设计里性价比最高的部分。它把最坏情况钉死在基线附近，让路由变成一次有保底的赌博。没有 reserve，所有基准掉 3 到 5 个点。\n\n4. 指令条件是必需的，而且必须是视觉塔对齐的文本塔。仅图像路由在 V* 上比文本条件低 6.7 个点，在 TextVQA 上跌破基线。\n\n5. 稀疏是对的。小 k 就够，甚至更好。这与稠密加权（TGIF）形成对照，说明需要的是选择而不是平均。\n\n6. 收益的分布很有信息量。局部证据类任务大赢，粗粒度 VQA 基本不变或微跌。这既是方法的作用范围，也是它的边界。\n\n## 最脆弱的假设\n\n最脆弱的假设是：观测到的提升主要来自选对了层，而不是来自能读到中间层这件事本身，也不是来自新增参数与负载均衡损失改变了优化轨迹。\n\n这个假设没有被直接检验。论文没有同融合、同训练预算、无路由的中间层对照；没有随机 top-k 路由的对照；没有固定中间层加 reserve 的对照。表 2 的 Dense Connector 提供了最接近的参照：固定规则融合拿到 81.35，MOL 拿到 84.87，也就是说约 74% 的增益可以由用上中间层来解释，路由本身的边际贡献约 3.5 个点。在这个量级上，随机性或种子波动足以吞掉结论。\n\n第二个薄弱处是统计证据。NeurIPS 清单第 7 项明确填的是 No，没有误差棒，没有显著性检验，主实验是单次运行。V* 按论文自己的说法是 238 道题，13 个百分点的差距大致等于 31 道题，几个样本的翻转就能移动一两个点。表 6(b) 里 hybrid 在 V* 上 k=1 是 84.03、k=4 是 67.65，同一模型同一数据只改一个超参就差 16 个点，这种震荡幅度超过了很多对比方法之间的差距。\n\n第三个薄弱处是报告口径。附录 B 说 layer-level 变体报告每个设置下表现更好的那个实现，表 9 的注释说 MOLlayer 是在两种实现中逐指标取优、MOLpatch 和 MOLhybrid 在各自方法族内取可用最好成绩。逐指标在不同变体之间取最大值，会让对比表里的 MOL 数字带上一层选择偏差，而基线方法是单一检查点。\n\n第四个薄弱处是内部数值不一致。同一 LLaVA-v1.5-13B 基线，RealWorldQA 在表 1 与表 2 是 51.64，在表 9 与表 10 是 55.29；CharXiv 在表 1 是 23.84，在表 9 是 25.20。MoLlayer 的 CharXiv 在表 1 是 26.25，在表 2 与表 9 是 27.85；MoLpatch 的 CharXiv 在表 1 是 29.17，表 2 是 28.65，表 9 是 30.89。摘要声称 HRBench4K 提升 4.5%，但表 1 与表 2 里最好的 HRBench4K 也只有 44.00，相对 43.75 是 0.25 个点。这些不一致不影响方法的价值，但影响对任何一个具体数字的信任。\n\n第五个薄弱处是机制解释的可替代性。图 2 的曲线是类别层面的平均，按 V*Bench、MMStar、GQA 的子类画。这种粒度只能证明不同类别的 prompt 有不同的层偏好，无法证明同一类别内不同图像得到了不同的路由。而路由器拿到的文本信号是一个池化向量，本来就只承载 prompt 级语义。用类别平均的曲线去论证逐图自适应，证据强度不够。\n\n## 一周最小复现实验\n\n结合你的研究方向，选择能同时服务研究三（哪些 embedding 适合 IQA）和研究一（细粒度训练信号）的最小实验。核心不是复现 MOL 的绝对分数，而是测量它的核心假设是否成立：逐图最优层是否显著优于固定最优层。\n\n第 1 至 2 天：冻结一个现成 MLLM（LLaVA-1.5-7B 或 Qwen2.5-VL-7B），在 SPAQ 与 KonIQ 上做一次前向，缓存全部 L 层的 patch 特征。每层接一个线性或轻量注意力头做质量分布预测，得到逐层 SRCC。这一步不训练主干，4 张 A100 上一两天可以完成。\n\n第 3 天：计算逐图 oracle。对每张图取对它最好的那一层，汇总得到 oracle SRCC。oracle 与固定最优层之间的差距，就是逐图路由的理论上限。如果这个差距只有一两个点，MOL 这条线在 IQA 上就不值得做。\n\n第 4 至 5 天：在同一冻结主干上训练一个复刻 MOL_patch 打分形式（k=1 加 reserve 门控）的文本条件路由器，与四个对照比较：固定最优层、全层平均、随机选层、学到的路由器。判据是路由器相对随机选层的增益，以及 oracle gap 被填上了多少。\n\n第 6 至 7 天：换到带指令的细粒度任务，比如区域质量问答或图表质量判断，检查路由分布是否随问题改变。若同一张图配不同问题得到几乎相同的路由，指令条件在 IQA 上就只是名义上的。\n\n一周内可行，因为主干冻结，训练量只有几百万参数。这个实验同时回答了 MOL 的脆弱点和你自己的问题：中间层对质量判断到底有没有用，用途是均值提升还是逐图自适应。\n\n## 反例\n\n我会做三个成本很低但杀伤力直接的对照。\n\n第一，换问题测试。保持图像与送给 LLM 的问题完全不变，只把路由器的文本输入换成另一张图的问题，或者换成一个无关 prompt。如果 V* 准确率基本不掉，说明路由器并没有真正读取指令，只是学到一个对大多数 prompt 都差不多的层偏置。这是对指令条件这一核心主张最直接的反驳，表 5 的 MOL_image 对照并没有排除这种可能，因为无文本与错文本是两回事。\n\n第二，随机路由。每个 patch 随机选 k 层，保留 reserve、保留全部权重与训练流程。如果分数与 MOL 打平，说明收益来自能读到中间层，选择机制没有做功。配合固定中间层加 reserve 的对照，就能把层访问、选择、新增参数三者拆开。\n\n第三，推理时打乱层分配。在同一张图内把各 patch 的层分配随机置换，权重不变。如果准确率不掉，逐 patch 的选择没有携带位置相关的信息，patch 级路由相对整图路由的额外复杂度就缺乏依据。\n\n最后，在 V* 上跑三个种子报置信区间。如果种子间标准差接近 3 个点，那么 84.87 与 81.35 之间的差距就不再可靠，整张对比表需要重新解读。\n\n## Novel follow-up idea\n\n把路由从编码前的一次性决定，改成解码过程中的逐步决定。当前 MOL 在生成第一个 token 之前就把所有 patch 的层选择定死了，之后任何一步都不能改。但细粒度推理是一个逐步收缩的过程：先定位物体，再读数，再比较，每一步需要的视觉抽象不同。用一个在问题出现时就固定的层分布去覆盖整个过程，等于假设答案的每一步都需要同一种粒度。\n\n具体做法：把 L 层的 patch 特征全部缓存成 L 组 KV，语言模型在每个解码步用一个由当前隐藏状态导出的 query 对 L 组 KV 打分，选 top-k 做交叉注意力。视觉编码器只跑一次，路由发生在解码循环里，开销是每步多一次 L 路打分。训练上用直通估计或 REINFORCE 让选择直接面向答案似然，取代当前那种只能经由混合权重间接回传的弱梯度。这样路由变成一个显式的、可被结果奖励监督的离散决策，而不是藏在 LM 损失里的隐变量。\n\n关键实验是反事实的：给定同一个问题和同一张图，比较一步定死与逐步重路由在需要多跳的证据链上的差别，比如先找杯子再读上面的会议名。如果逐步路由没有优势，说明视觉抽象的选择在问题层面就确定了，当前设计已经足够。\n\n与你研究方向的联系：这直接落在研究一关心的训练信号问题上，路由从隐变量变成可监督的决策变量，与排序奖励或成对偏好结合是自然的；同时它也贴近研究二的 agent 视角，模型在推理过程中决定下一步看哪个抽象层级，等价于一种廉价的、不需要重新编码的视觉工具调用。对 IQA 还有一个具体含义：不同失真（模糊、噪声、压缩）在不同深度的特征上更明显，逐步路由允许模型先做整体质量判断，再针对可疑区域切换到保留细节的层。\n"</script></article></section></main><div class="app-bar" role="region" aria-label="阅读工具栏"><input id="kw-input" type="search" placeholder="关键词高亮（空格分隔）"><label><input id="kw-filter" type="checkbox"> 仅看匹配</label><button type="button" id="btn-toggle-all">全部折叠</button><button type="button" id="btn-theme">🌙 深色</button><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div><div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div><div class="toast" id="toast"></div><script src="../../static/katex/katex.min.js"></script><script src="../../static/katex/auto-render.min.js"></script><script>
+(function() {
+  // 1. Theme restore & toggle
+  const savedTheme = localStorage.getItem('digest_theme') || 'light';
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  const themeBtn = document.getElementById('btn-theme');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('digest_theme', next);
+      syncThemeLabel();
+    });
+  }
+
+  // 2. Offline KaTeX math rendering
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false,
+    });
+  }
+
+  // 3. Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  // 4. Copy Markdown buttons
+  document.querySelectorAll('.btn-copy-md').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-md-id');
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      try {
+        const md = JSON.parse(el.textContent || '""');
+        await navigator.clipboard.writeText(md);
+        showToast('已复制完整 Q1–Q6 Markdown ✓');
+      } catch (e) {
+        showToast('复制失败，请手动选择');
+      }
+    });
+  });
+
+  // 5. Fold / unfold single & all papers
+  document.querySelectorAll('.btn-toggle-paper').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-target') || '');
+      if (!target) return;
+      const collapsed = target.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展开深读' : '折叠';
+    });
+  });
+  const toggleAllBtn = document.getElementById('btn-toggle-all');
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const bodies = Array.from(document.querySelectorAll('.paper-body'));
+      const anyOpen = bodies.some((b) => !b.classList.contains('collapsed'));
+      bodies.forEach((b) => {
+        b.classList.toggle('collapsed', anyOpen);
+        const btn = document.querySelector(`.btn-toggle-paper[data-target="${b.id}"]`);
+        if (btn) btn.textContent = anyOpen ? '展开深读' : '折叠';
+      });
+      toggleAllBtn.textContent = anyOpen ? '全部展开' : '全部折叠';
+    });
+  }
+
+  // 6. Image lightbox zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll('.vis-img-wrap img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  }
+
+  // 7. Cool Papers style multi-keyword highlight & filter (skips KaTeX DOM nodes)
+  const kwInput = document.getElementById('kw-input');
+  const kwFilter = document.getElementById('kw-filter');
+  function clearHighlights(root) {
+    root.querySelectorAll('mark.kw-hl').forEach((m) => {
+      m.replaceWith(document.createTextNode(m.textContent || ''));
+    });
+    root.normalize();
+  }
+  function highlightNode(root, regex) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || p.closest('.katex, script, style, code, pre, mark')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(text)) continue;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'kw-hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+        if (!m[0].length) break;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  function applySearch() {
+    const main = document.querySelector('main');
+    if (!main || !kwInput) return;
+    clearHighlights(main);
+    const terms = kwInput.value.trim().split(/\s+/).filter((t) => t.length >= 2);
+    const onlyMatch = kwFilter && kwFilter.checked;
+    const cards = Array.from(document.querySelectorAll('.brief-item, .paper-card'));
+    if (!terms.length) {
+      cards.forEach((c) => c.classList.remove('hidden-by-filter'));
+      return;
+    }
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(escaped.join('|'), 'gi');
+    cards.forEach((card) => {
+      const hay = (card.textContent || '').toLowerCase();
+      const matched = terms.some((t) => hay.includes(t.toLowerCase()));
+      card.classList.toggle('hidden-by-filter', Boolean(onlyMatch && !matched));
+      if (matched) highlightNode(card, re);
+    });
+  }
+  if (kwInput) kwInput.addEventListener('input', applySearch);
+  if (kwFilter) kwFilter.addEventListener('change', applySearch);
+
+  // 8. Date switcher
+  const dateSel = document.getElementById('date-select');
+  if (dateSel) {
+    dateSel.addEventListener('change', () => {
+      window.location.href = '../../digest/' + encodeURIComponent(dateSel.value) + '/index.html';
+    });
+  }
+})();
+</script></body></html>
