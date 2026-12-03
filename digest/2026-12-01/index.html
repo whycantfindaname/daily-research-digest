@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Research Digest · 2026-12-01 论文精读日报</title><link rel="stylesheet" href="../../static/katex/katex.min.css"><style>
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-hover: #f0f7f2;
+  --text: #2c313a;
+  --text-strong: #111827;
+  --muted: #666d78;
+  --border: #e5e7eb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --title: #258540;
+  --q-red: #c62828;
+  --q-border: #f3d4d4;
+  --accent: #e67e00;
+  --table-head: #f3f4f6;
+  --table-stripe: #fafafa;
+  --code-bg: #f1f5f9;
+  --code-fg: #b91c1c;
+  --mark-bg: #fef08a;
+  --mark-fg: #111827;
+  --bar-bg: rgba(255, 255, 255, 0.94);
+}
+[data-theme="dark"] {
+  --bg: #101318;
+  --surface: #181c23;
+  --surface-2: #1f2530;
+  --surface-hover: #222c28;
+  --text: #d8dee9;
+  --text-strong: #f3f4f6;
+  --muted: #9aa3b2;
+  --border: #2c3340;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --title: #4ade80;
+  --q-red: #f87171;
+  --q-border: #4a2a2d;
+  --accent: #fb923c;
+  --table-head: #222833;
+  --table-stripe: #1c212a;
+  --code-bg: #242b38;
+  --code-fg: #fca5a5;
+  --mark-bg: #854d0e;
+  --mark-fg: #fef9c3;
+  --bar-bg: rgba(24, 28, 35, 0.94);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.82 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  padding-bottom: 112px;
+}
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--title); outline-offset: 2px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1020px; margin: auto; padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px; color: var(--title); text-decoration: none;
+}
+.brand-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.date-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date-select {
+  background: var(--surface); color: var(--text-strong); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.nav-pill {
+  font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.nav-pill:hover { color: var(--title); border-color: var(--title); }
+main { max-width: 1020px; margin: 20px auto 0; padding: 0 18px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 24px; color: var(--text-strong); line-height: 1.3; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: #e8f5ec; color: #166534;
+}
+[data-theme="dark"] .status-pill { background: #143624; color: #86efac; }
+.status-pill.partial { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .status-pill.partial { background: #3d2c10; color: #fcd34d; }
+.sec-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.sec-header h2 { margin: 0; font-size: 19px; color: var(--text-strong); }
+.sec-sub { font-size: 13px; color: var(--muted); }
+.topic-legend {
+  margin: -4px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-size: 12.8px; color: var(--muted);
+}
+.topic-legend summary {
+  cursor: pointer; font-weight: 600; color: var(--text); list-style: none;
+  display: inline-flex; align-items: center; gap: 6px; user-select: none;
+}
+.topic-legend summary::-webkit-details-marker { display: none; }
+.topic-legend summary::after { content: "▾"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.topic-legend[open] summary::after { transform: rotate(180deg); }
+.topic-legend-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+}
+.topic-legend-item { display: flex; align-items: baseline; gap: 7px; line-height: 1.5; }
+.topic-legend-item span:last-child { color: var(--text); }
+.brief-list { display: flex; flex-direction: column; gap: 11px; }
+.brief-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.brief-item.is-deep {
+  border-left: 3.5px solid var(--title);
+  background: linear-gradient(90deg, rgba(37, 133, 64, 0.035) 0%, var(--surface) 22%);
+}
+[data-theme="dark"] .brief-item.is-deep {
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.06) 0%, var(--surface) 22%);
+}
+.brief-item:hover { border-color: var(--title); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+.brief-rank { flex-shrink: 0; padding-top: 2px; }
+.brief-main { flex: 1; min-width: 0; }
+.brief-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.brief-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+.btn-brief {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
+  text-decoration: none; line-height: 1.4; transition: border-color .15s, color .15s, background-color .15s;
+}
+.btn-brief:hover { border-color: var(--title); color: var(--title); background: var(--surface-hover); }
+.btn-brief-deep {
+  background: #e8f5ec; border-color: #b7e4c7; color: #166534;
+}
+.btn-brief-deep:hover { background: #dcfce7; border-color: var(--title); color: #14532d; }
+[data-theme="dark"] .btn-brief-deep { background: #143624; border-color: #22543d; color: #86efac; }
+.brief-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.brief-score { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.rank-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+}
+.brief-item.is-deep .rank-num { background: var(--title); color: #fff; border-color: var(--title); }
+.brief-title {
+  font-weight: 650; font-size: 15.5px; color: var(--title); text-decoration: none;
+  line-height: 1.44; overflow-wrap: anywhere;
+}
+.brief-title:hover { text-decoration: underline; }
+.brief-summary { margin: 8px 0 0; font-size: 14px; color: var(--text); line-height: 1.68; max-width: 78ch; }
+.paper-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; vertical-align: middle; white-space: nowrap;
+}
+.badge-deep { background: #dcfce7; color: #166534; }
+.badge-high { background: #fee2e2; color: #991b1b; }
+.badge-mid { background: #fef3c7; color: #92400e; }
+.badge-low { background: #f3f4f6; color: #4b5563; }
+.badge-topic { background: #e0f2fe; color: #075985; }
+.badge-vis-method { background: #dcfce7; color: #166534; }
+.badge-vis-exp { background: #dbeafe; color: #1e40af; }
+[data-theme="dark"] .badge-deep { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-high { background: #451a1a; color: #fca5a5; }
+[data-theme="dark"] .badge-mid { background: #3d2c10; color: #fcd34d; }
+[data-theme="dark"] .badge-low { background: #272d38; color: #9aa3b2; }
+[data-theme="dark"] .badge-topic { background: #172d44; color: #7dd3fc; }
+[data-theme="dark"] .badge-vis-method { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-vis-exp { background: #172554; color: #93c5fd; }
+.act-link {
+  font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+  padding: 1px 6px; border-radius: 5px;
+}
+.act-link:hover { text-decoration: underline; background: rgba(230, 126, 0, 0.08); }
+
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 26px; margin: 18px 0; box-shadow: var(--shadow);
+  scroll-margin-top: 66px;
+}
+.paper-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.paper-title { margin: 4px 0 8px; font-size: 20px; line-height: 1.4; color: var(--title); }
+.paper-title a { color: inherit; text-decoration: none; }
+.paper-title a:hover { text-decoration: underline; }
+.paper-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.paper-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-mini {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-mini:hover { border-color: var(--title); color: var(--title); }
+.one-liner-box {
+  margin: 14px 0 10px; padding: 11px 15px; border-radius: 9px;
+  background: var(--surface-2); border-left: 3.5px solid var(--title);
+  font-size: 14.8px; color: var(--text-strong); line-height: 1.65;
+}
+.paper-body.collapsed { display: none; }
+.q-heading {
+  color: var(--q-red); font-size: 17.5px; font-weight: 700;
+  margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--q-border);
+}
+.paper-body h3, .paper-body h4 {
+  color: var(--text-strong); font-size: 15.5px; margin: 16px 0 8px;
+}
+.paper-body p { margin: 8px 0; }
+.paper-body ul, .paper-body ol { padding-left: 22px; margin: 8px 0; }
+.paper-body li { margin: 6px 0; }
+.paper-body strong { color: var(--text-strong); }
+.paper-body code {
+  background: var(--code-bg); color: var(--code-fg);
+  padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.paper-body pre {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px;
+}
+.paper-body pre code { background: none; color: inherit; padding: 0; }
+.paper-body blockquote {
+  margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--title);
+  background: var(--surface-2); color: var(--muted); border-radius: 0 6px 6px 0;
+}
+.math-block { overflow-x: auto; padding: 6px 0; text-align: center; }
+.tablewrap {
+  overflow-x: auto; margin: 14px 0; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+th { background: var(--table-head); color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: var(--table-stripe); }
+tbody tr:hover { background: var(--surface-hover); }
+
+.vis-figure {
+  margin: 16px 0; padding: 12px; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+[data-theme="dark"] .vis-figure { background: #1d222b; }
+.vis-img-wrap {
+  background: #ffffff; border-radius: 6px; padding: 6px; text-align: center;
+  cursor: zoom-in;
+}
+.vis-img-wrap img {
+  display: block; max-width: 100%; max-height: 620px; width: auto; height: auto;
+  margin: auto; border-radius: 4px;
+}
+.vis-cap {
+  margin-top: 9px; font-size: 13.2px; color: var(--muted); line-height: 1.55;
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+.app-bar {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: var(--bar-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); flex-wrap: nowrap; white-space: nowrap;
+}
+.app-bar input[type="search"] {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; width: 200px; outline: none;
+}
+.app-bar input[type="search"]:focus { border-color: var(--title); }
+.app-bar label { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.app-bar button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.app-bar button:hover { border-color: var(--title); color: var(--title); }
+mark.kw-hl { background: var(--mark-bg); color: var(--mark-fg); padding: 0 2px; border-radius: 3px; }
+.hidden-by-filter { display: none !important; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.85);
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 8px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.toast {
+  position: fixed; top: 64px; right: 20px; z-index: 90;
+  background: var(--title); color: #fff; padding: 8px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0; transform: translateY(-8px); transition: all .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.archive-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.archive-card:hover { border-color: var(--title); transform: translateY(-1px); }
+@media (max-width: 680px) {
+  main { padding: 0 10px; }
+  .hero, .paper-card { padding: 15px 14px; }
+  .paper-title { font-size: 17.5px; }
+  .brief-item { padding: 12px 13px; gap: 10px; }
+  .brief-top { flex-direction: column; gap: 8px; }
+  .paper-card-head { flex-direction: column; gap: 10px; }
+  .brief-summary { max-width: none; }
+  .app-bar { border-radius: 14px; bottom: 8px; padding: 6px 10px; gap: 6px; flex-wrap: wrap; white-space: normal; }
+  .app-bar input[type="search"] { width: 130px; }
+}
+</style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html">📚 Daily Research Digest Digest <span class="brand-sub">Cool Papers 精读版</span></a><div class="date-nav"><select id="date-select" class="date-select" aria-label="切换日报日期"><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01" selected>2026-12-01</option><option value="2026-11-29">2026-11-29</option></select><a class="nav-pill" href="#brief">精简速览</a><a class="nav-pill" href="#deep">精选深读</a><a class="nav-pill" href="../../archive/index.html">全部归档</a></div></div></header><main><section class="hero"><h1>Daily Research Digest · 2026-12-01 论文精读日报</h1><div class="hero-meta"><span class="status-pill partial">部分完成（精选深读 3/3 已全部完成；部分上游候选/源留待续扫）</span><span>扫描候选 2029 篇 · 精简速览 7 篇 · 精选深读 3 篇</span></div></section><section id="brief"><div class="sec-header"><h2>📌 精简速览（Top 7 相关论文）</h2><span class="sec-sub">按相关性从高到低排序 · 标 ★ 项下方附完整 Q1–Q6 图文深读</span></div><details class="topic-legend"><summary>标签说明：当日命中 6 个研究主题（点击展开完整含义）</summary><div class="topic-legend-grid"><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1">细粒度 IQA</span><span>细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2">多任务 IQA 智能代理</span><span>图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2.a">视觉工具与主动感知能力</span><span>围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3">质量概率分布与表征蒸馏</span><span>将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3.a">通用知识蒸馏与教师容量</span><span>特征/关系蒸馏、教师助理、教师规模与学生容量的关系，多教师蒸馏。</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：M.opd">On-Policy Distillation</span><span>On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程…</span></div></div></details><div class="brief-list"><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">1</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.35321v1" target="_blank" rel="noreferrer">Verifying Visual Claims Step by Step for On-Policy Distillation</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.35321v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-1">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="brief-score">Rerank 0.95</span></div><p class="brief-summary">OPD 会把教师误读图像的步骤蒸给学生；VV-OPD 用经验证的纠正步对做门控排序，八基准数学与通用推理平均提升 6.86、4.37 分。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">2</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.36826v1" target="_blank" rel="noreferrer">More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.36826v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-2">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="brief-score">Rerank 0.94</span></div><p class="brief-summary">给教师金标证据反而让RAG在线蒸馏在HotpotQA下降2.05个F1点；作者用可达性、投影、兼容性三步定位监督丢失。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">3</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.36217v1" target="_blank" rel="noreferrer">AgriGym: Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.36217v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-3">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="brief-score">Rerank 0.32</span></div><p class="brief-summary">AgriGym 把农业咨询改成多步取证交互，将答案与过程分开评分；Gemini 3.1 Flash-Lite 总分最高。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">4</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.36134v1" target="_blank" rel="noreferrer">PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.36134v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">将长程 Agent 的工具调用拆成规划、选择、执行并逐个替换弱模型，发现规划是最大瓶颈；补充领域指令可大幅提升成功率。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">5</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.35112v1" target="_blank" rel="noreferrer">L2P-DMD: Latent-Space Supervision for Distilling Few-Step Pixel Diffusion</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.35112v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="badge badge-topic" title="通用知识蒸馏与教师容量：特征/关系蒸馏、教师助理、教师规模与学生容量的关系，多教师蒸馏。（配置键：R3.a）">通用知识蒸馏与教师容量</span></div><p class="brief-summary">冻结编码器把像素学生映射到潜空间，再用在线潜评论器做分布匹配；摘要给出了一步 FID 降低 24%、收敛约 2 倍的对照，但属生成领域，只能为跨空间的分布监督提供线索，不涉及质量评分分布。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">6</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.35165v1" target="_blank" rel="noreferrer">J3PA: A Predictive Approach to Self-Supervised 3D Representation Learning on Point Clouds</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.35165v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="通用知识蒸馏与教师容量：特征/关系蒸馏、教师助理、教师规模与学生容量的关系，多教师蒸馏。（配置键：R3.a）">通用知识蒸馏与教师容量</span></div><p class="brief-summary">从 1B 自监督表征蒸馏到 135M/42M，并按体素大小参数化以适配推理预算；仅提供容量-预算工程线索，点云领域且摘要无教师-容量关系诊断。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">7</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.35306v1" target="_blank" rel="noreferrer">RoboTrack: Point Tracking for Real-World Robotic Manipulation</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.35306v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">真实操作点跟踪基准显示公开基准 AJ 85.5 而真实场景仅 63.9，暴露工具在分布内基准被高估，可作为工具信号质量的反例线索；领域为机器人操作，当前仅有摘要。</p></div></article></div></section><section id="deep"><div class="sec-header"><h2>🔬 精选长版深读（Top 3 篇 · 图文结合）</h2><span class="sec-sub">点击任意图表可高清放大 · 支持实时关键词高亮与 Markdown 复制</span></div><article class="paper-card" id="paper-1"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 1/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.35321v1" target="_blank" rel="noreferrer">Verifying Visual Claims Step by Step for On-Policy Distillation</a></h3><div class="paper-meta">版本：2611.35321v1 · Peizhen Li, Zehong Cao, Yugu Li, Jianglin Qiao, Siyi Hu et al. · Rerank：0.947</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.35321v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-1">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-1">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>OPD 会把教师误读图像的步骤蒸给学生；VV-OPD 用经验证的纠正步对做门控排序，八基准数学与通用推理平均提升 6.86、4.37 分。</div><div class="paper-body" id="body-paper-1"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>视觉语言模型回答图像问题时，需要先从图中读出对象、属性和空间关系，再完成多步推理。On-policy distillation（OPD）把教师放在学生自己生成的推理轨迹上，对每个前缀给出下一词分布，学生在真实会遇到的上下文里接受监督。论文指出，这一过程只对齐分布，不核验教师对图像的描述是否属实：教师把西装读成休闲装，或在几何图上把半径标成直径，学生仍会把错误说法当作正确目标记下来，并在后续步骤继续使用。</p>
+<ol>
+<li><strong>逐 token 匹配没有真假概念。</strong> 前向 KL 对学生 logit 的梯度是学生概率减教师概率；教师给某个延续更高概率，梯度下降就抬高该 token 的 logit。固定前缀下，最优解让学生在“被图像否定的延续”上复制教师的概率质量，top-K 目标只是换了 token 支撑集，错误延续照样得到正训练信号。</li>
+<li><strong>现有视觉 OPD 调整的是信号位置。</strong> Vision-OPD 给教师看证据中心的裁剪图，VA-OPD 提高依赖视觉细节的 token 权重，decomposed OPD 把梯度引向视觉 grounding；它们都默认教师的主张正确，而会看图的教师仍可能读错属性或空间关系。</li>
+<li><strong>最终答案正确会掩盖中间步骤不可信。</strong> 正确答案可以与不忠实的视觉推理共存，只用答案对错做奖励也无法指出哪条中间主张没有得到图像支持。</li>
+</ol>
+<p>论文要解决的就是这个问题：在蒸馏时逐步核验教师的视觉主张，把被图像否定的步骤替换为有图像依据的局部纠正，并让纠正信号只作用于学生确实答错的问题。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 面向 VLM 推理的 on-policy 蒸馏</h4>
+<p>VOLD（Bousselham 等，2026）把 OPD 用到多模态推理，教师是纯文本模型，无法拿图像核对学生的说法。后续工作从视觉监督入手：Vision-OPD（Yuan 等，2026）让教师看以证据为中心的裁剪图，VA-OPD（Liu 等，2026）强调教师打分依赖视觉细节的 token，decomposed OPD（Yoon 等，2026）把优化方向引向视觉 grounding。</p>
+<ul>
+<li><strong>共同局限：</strong> 三者都假定教师的主张是正确的监督目标，只改变视觉信息进入蒸馏的权重或位置。</li>
+<li><strong>本文差异：</strong> 把教师步骤当作待验证对象，用独立验证器筛出与图像矛盾的步骤，再构造同一上下文下的纠正对。</li>
+</ul>
+<h4>2. 视觉监督的粒度</h4>
+<p>一条路线评测物体幻觉（Rohrbach 等，2018；POPE，Li 等，2023）和细粒度视觉事实（FaithScore，Jing 等，2024），另一条用视觉对比解码（Leng 等，2024）、数据清洗（HalluciDoctor，Yu 等，2024a）、对比学习（HALC，Jiang 等，2024）或偏好优化（mDPO，Wang 等，2024）减少幻觉。Uppaal 等（2026）指出正确答案可以与不忠实的中间推理共存，Min 等（2026）用感知中心的过程监督识别感知错误；RLHF-V（Yu 等，2024b）纠正幻觉片段，Step-DPO（Lai 等，2024）学习整步偏好。</p>
+<ul>
+<li><strong>共同局限：</strong> 这些步骤级信号主要用于评测、奖励建模或推理时纠正；面向偏好的方法比较整段回答或整步，不针对蒸馏中教师的具体视觉主张。</li>
+<li><strong>本文差异：</strong> 在 on-policy 蒸馏中构造“教师错误步与经验证纠正步”的局部对比，只对被编辑的 token 计分。</li>
+</ul>
+<h4>3. 参考无关的偏好优化</h4>
+<p>DPO（Rafailov 等，2023）把偏好学习写成策略自身的分类目标，SimPO（Meng 等，2024）用长度归一化的平均对数似然去掉参考模型。</p>
+<ul>
+<li><strong>共同局限：</strong> 依赖离线偏好对，比较对象通常是整条回答，训练信号与蒸馏过程分开。</li>
+<li><strong>本文差异：</strong> VCR 在蒸馏训练中在线施加，不需要参考模型或教师给候选步打分，比较单位是同一推理上下文下的一小段编辑。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>VV-OPD 保留学生模仿教师的主路径，同时找出教师轨迹中读错图的那一步，把它改成图像支持的版本，再要求学生给正确版本更高的似然。完整流程见图 2：先从录制的教师轨迹中标记与图像矛盾的步骤，生成局部纠正并独立验证，然后在 OPD 之外加入奖励门控的排序损失。</p>
+<h4>1. 视觉错误如何随蒸馏传递</h4>
+<p>给定图文输入 x=(I,q)，学生 πθ 生成轨迹 y，教师在每个学生前缀 y_{&lt;t} 上给出下一词分布。标准 OPD 最小化学生与教师在各个前缀上的前向 KL；论文的分析针对全词表 KL，实际训练使用前 64 个 token 的近似。对教师和学生在第 t 个前缀的分布 p_T^t、p_θ^t，前向 KL 对学生 logit ℓ_v^t 的梯度为</p>
+<p>$$\frac{\partial \mathrm{KL}(p_T^t \| p_\theta^t)}{\partial \ell_v^t} = p_\theta^t(v) - p_T^t(v).$$</p>
+<p>教师比学生更倾向某个 token 时，梯度下降会抬高该 token 的 logit。固定前缀下，无约束最优解让学生在“被图像否定的延续”集合 V_I^- 上复制教师的概率质量。top-K 版本只是把匹配限制在选定的 token 支撑集上，目标仍由教师给出，所以与图像矛盾的延续照样获得正训练信号。</p>
+<h4>2. 构造经验证的对比步对</h4>
+<p>论文把教师轨迹写成按步骤切分的 τ_T=(u_1,…,u_m)，找出含有被图像否定的视觉主张的步骤，例如物体属性或空间关系读错。对被判错的步骤 u_j，保留它之前的前缀 h_j=(u_1,…,u_{j−1})，令 z_j^- = u_j。GPT-6-Luna 负责标记矛盾步骤，并在同一 (I,q,h_j) 下生成局部纠正 z_j^+；纠正可以改动多个 token，不要求单 token 替换。GPT-6.1-Sol 作为独立验证器，只在三个条件同时成立时保留这一对：z^- 的视觉主张与图像矛盾，z^+ 得到图像证据支持，纠正保留原步骤的其余推理且没有多余改动。所有对都由录制的教师轨迹离线构造，与学生训练时的 rollout 分开。</p>
+<p>在 Geo3K 上，这条流程审计 2,702 道题，得到 2,011 道题上的 2,530 对，题目覆盖率为 74.4%；纠正类型以空间关系（48%）和几何元素（46%）为主。</p>
+<h4>3. 只在编辑 token 上做奖励门控排序</h4>
+<p>对固定的一对 p=(I,q,h,z^+,z^-)，记 M(z) 为 z 相对另一候选被编辑的 token 位置；插入或删除时还会纳入对齐的边界 token，保证两侧都有可打分位置。打分只平均编辑位置上的对数概率：</p>
+<p>$$s_\theta(z)=\frac{1}{|\mathcal{M}(z)|}\sum_{k\in\mathcal{M}(z)}\log \pi_\theta(z_k\mid I,q,h,z_{&lt;k}).$$</p>
+<p>未编辑的 token 仍留在条件序列里，但不计入分数；除以 |M(z)| 避免编辑长度直接放大分数。令 Δθ(p)=sθ(z^+)−sθ(z^-)，VCR 用 −log σ(βΔθ) 把纠正步排在错误步之上，β 控制排序的锐度。这个目标不需要参考模型，也不需要教师为两个候选步打分。</p>
+<p>门控 g(x,Y_x) 在“该题存在验证对”且“至少一条学生 rollout 答错”时取 1，否则取 0；它只控制辅助排序项，OPD 主损失仍作用于全部 rollout。总目标为</p>
+<p>$$\mathcal{L}_{\text{VV-OPD}}(\theta)=\mathbb{E}_{x,Y_x}\left[\frac{1}{|Y_x|}\sum_{y\in Y_x}\frac{1}{|y|}\sum_{t=1}^{|y|}\mathrm{KL}_K(p_T^t\|p_\theta^t)+\lambda\,g(x,Y_x)\,\ell_{\text{VCR}}(\theta;p_x)\right],$$</p>
+<p>其中 ℓ_VCR=−log σ(β(sθ(z^+)−sθ(z^-)))，x 从训练集采样，Y_x 是学生当前策略的 rollout 集合，λ 是 VCR 权重，每个激活问题每次更新只抽一对。论文报告在线额外开销只是给一对候选打分，不需要额外的教师调用或 rollout。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.35321v1-Verifying-Visual-Claims-Step-by-Step-for-On-Poli__crop-p4-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 4 页｜图 2 给出 VV-OPD 的三段流程：标记与图像矛盾的教师步骤，生成并独立验证局部纠正，再在 OPD 之外加入奖励门控的 VCR。第 3 段只对编辑 token 打分，并仅在至少一条学生 rollout 答错时启用。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>主实验沿用 VA-OPD 的设置：Qwen3-VL-8B-Instruct 做教师，Qwen3-VL-2B-Instruct 做学生，训练数据为 Geo3K，配 2,530 对离线验证对。对比对象包括 SFT、GRPO、标准 OPD、VOLD、Vision-OPD 与 VA-OPD。评测覆盖八个基准：数学推理用 MathVerse、WeMath、MV-MATH、MathVision，通用多模态推理用 LogicVista、MMMU、MMMU-Pro、MMStar；指标为每题采样四个回答的平均最终答案准确率（Avg@4），解码温度 1.0。</p>
+<div class="tablewrap"><table><thead><tr><th>方法</th><th>MathVerse</th><th>WeMath</th><th>数学均值</th><th>MMMU</th><th>MMStar</th><th>通用均值</th></tr></thead><tbody><tr><td>Base 2B</td><td>33.37</td><td>55.09</td><td>31.18</td><td>42.47</td><td>59.23</td><td>43.91</td></tr><tr><td>OPD</td><td>34.59</td><td>58.94</td><td>33.62</td><td>41.67</td><td>58.72</td><td>44.60</td></tr><tr><td>VA-OPD</td><td>37.35</td><td>63.15</td><td>36.88</td><td>47.50</td><td>60.33</td><td>46.50</td></tr><tr><td>VV-OPD</td><td><strong>42.96</strong></td><td><strong>69.97</strong></td><td><strong>40.48</strong></td><td><strong>48.50</strong></td><td><strong>62.17</strong></td><td><strong>48.97</strong></td></tr></tbody></table></div>
+<p>表 1 显示 VV-OPD 在八个基准中七个取得最高分。数学组平均从 OPD 的 33.62 升到 40.48（+6.86），通用组从 44.60 升到 48.97（+4.37）；相对未蒸馏的 2B 学生，两个平均分别提升 9.30 和 5.06。增幅最大的 WeMath（+11.03）、MathVerse（+8.37）和 MathVision（+7.51）都要求先读对图中的几何元素或标注。MV-MATH 是例外，VV-OPD 的 20.31 仍低于 VA-OPD 的 20.78；论文把原因归于多图推理需要跨图对应，而验证对只纠正单一上下文中的局部主张，这一解释尚未用多图对比对验证。相较 GRPO，VV-OPD 在两个平均上高 5.74 和 3.77 分，而答案对错在 VV-OPD 中只用于门控，不作为策略梯度奖励。</p>
+<h4>2. 步骤级视觉忠实度与教师规模</h4>
+<p>最终答案准确率无法说明推理是否读对了图，论文因此另设两个步骤级错误率：VER-chain 统计与图像矛盾的步骤占全部步骤的比例，VER-perc 只在包含感知主张的步骤中统计，后者避免模型通过少说视觉主张来压低前者。每条回答按 <code>&lt;step&gt;</code> 标签切分，缺失时由 GPT-5-mini 切分；GPT-6.1-Terra 对照原图、问题和编号步骤，把每条直接感知主张标为支持、矛盾或不确定。每个基准评 1,000 条回答（LogicVista 只有 447 题，取 894 条）。</p>
+<p>表 2 中 VV-OPD 的两组错误率都最低：数学组 VER-chain 15.73、VER-perc 42.42，通用组 16.49、36.77；相对 OPD 分别下降 3.34/2.34（chain）和 3.24/5.24（perc）。VA-OPD 提供了反例：它的数学平均从 33.62 升到 36.88，VER-chain 却从 19.07 升到 22.88，VER-perc 从 45.66 升到 48.19；通用组同样出现准确率升、错误率升。增强视觉监督的权重并不等于保证视觉主张正确。</p>
+<p>教师规模实验固定 2B 学生和 Geo3K。4B、8B、32B 教师下，VV-OPD 相对同规模 OPD 的数学增益为 6.58、6.86、3.99，通用增益为 3.73、4.37、3.43；4B 教师的 VV-OPD 已比 8B 教师的 OPD 高 5.17 和 3.24 分。32B 时增益收窄，说明更强的教师既提供更好的蒸馏目标，也压缩了纠正带来的相对空间。</p>
+<h4>3. 训练分布之外的教师错误</h4>
+<p>为检查纠正是否只是记住了 Geo3K 的训练对，论文在 DVQA 与 M3CoT 组成的 DMC 上做留出分析，共 1,000 对，57% 是数值读取错误，而这类错误在 Geo3K 训练对中小于 5%。用学生整步对数概率计算排序 margin Δ，比较同一步数下 VV-OPD 与 OPD 的差值 ΔΔ：从第 15 步接近 0 增长到第 310 步的 +0.016，95% 置信区间从第 30 步起高于零；改善的对子比例从 49.1% 升到 72.8%，五种纠正类型都超过 50%。在生成层面，教师步骤被验证为错误的 DMC 题上，OPD 有 7.2% 的回答逐字重复教师错误主张，VV-OPD 为 3.6%；正确答案比例从 50.9% 升到 52.7%，其他错误从 41.9% 升到 43.7%。论文说明逐字匹配只是表面形式代理，不能等同于语义层面的错误继承率。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>完整模型的两个组件都不可少。</strong> 去掉门控（保留 VCR 和编辑 token 掩码）时数学/通用平均为 36.21/46.72，去掉掩码（保留 VCR 和门控）为 35.12/45.74，完整模型为 40.48/48.97。即使没有门控，VCR 仍比 OPD 高 2.59/2.12，说明验证对本身提供了纠正信号；门控进一步把监督集中到学生答错的问题上。</li>
+<li><strong>增益来自排序目标，而非多看到验证对。</strong> 把验证对直接写进训练提示、但不优化排序目标的对照只改变 +0.37/−0.85 分，VER 变化没有一致方向（附录 C.1）。</li>
+<li><strong>超参数不敏感。</strong> VCR 的 λ 在 0.5–5×10^-3、β 在 1–4 范围内，四个基准子集上的所有设置都优于 OPD，默认 λ=10^-3、β=2 的两组平均最高，说明结果不依赖精细调参。</li>
+<li><strong>边界主要在多图和教师规模。</strong> MV-MATH 需要跨图整合，局部纠正覆盖不到；32B 教师下增益收窄。训练开销按 ±10% token 匹配为每步多 2.90 秒（约 1.07 倍），推理没有额外模块。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.35321v1-Verifying-Visual-Claims-Step-by-Step-for-On-Poli__crop-p8-tab-1.png" alt="Table 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 1 · 第 8 页｜表 1 的 8B→2B 主结果：VV-OPD 在八个基准中七个最高，数学与通用两组平均为 40.48 和 48.97，较 OPD 提升 6.86 和 4.37 分，较未蒸馏的 2B 学生提升 9.30 和 5.06 分。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.35321v1-Verifying-Visual-Claims-Step-by-Step-for-On-Poli__crop-p9-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 9 页｜表 2 的步骤级视觉错误率：VV-OPD 在数学与通用两组的 VER-chain 和 VER-perc 都最低；与 OPD 相比，两组 VER-chain 分别下降 3.34 和 2.34 分，说明准确率提升伴随更少的图文矛盾步骤。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>多图与跨图对应仍是空白。</strong> MV-MATH 上 VV-OPD 低于 VA-OPD，论文的解释是验证对只纠正共享上下文中的局部视觉主张，没有直接监督跨图对应和信息整合；作者把多模态、多媒体输入列为后续方向。</li>
+<li><strong>验证器的可靠性没有单独量化。</strong> 配对构造依赖 GPT-6-Luna 与 GPT-6.1-Sol，论文只说明纠正类型经过人工复核，没有报告验证器精度、误接收率或人工审计比例；一旦把图像不支持的说法误判为支持，错误纠正本身会成为监督目标。</li>
+<li><strong>门控会漏掉“答案对但推理不忠实”的样本。</strong> 题目要求至少一条 rollout 答错才启用 VCR；全部答对但中间视觉主张与图像矛盾的样本不进入排序监督，而 Uppaal 等（2026）已经指出这种共存现象。</li>
+<li><strong>证据范围有限。</strong> 实验集中在 Qwen3-VL 系列、Geo3K 训练集和单次训练，论文没有报告多随机种子的方差；教师错误继承用逐字匹配衡量，语义层面的继承仍未知。</li>
+<li><strong>推断 · 最脆弱假设</strong>：论文假设教师错误是局部的，且错误步骤之前的前缀 h 是干净的。如果错误主张污染了前缀，或同一错误跨多个步骤纠缠，保留 h 的纠正对会在一条整体错误的推理过程中奖励局部修正，VCR 可能把学生推向“局部正确、整体仍错”的步骤。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：把这套“独立验证、局部纠正、门控排序”移到 IQA 教师的质量描述上：先验证教师对失真类型、区域和严重程度的描述是否与图像一致，再用学生评分误差而非答案对错做门控，构造编辑片段上的成对排序。需要先人工审计验证器在质量主张上的精度，并界定哪些质量判断属于可核验的感知事实。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文把 OPD 的一个具体失败模式说清楚：逐 token 对齐教师分布会把教师读错图的步骤变成监督目标，而现有视觉 OPD 只调整视觉信号的权重和位置，不检查主张本身。VV-OPD 从录制的教师轨迹中筛出与图像矛盾的步骤，用独立验证器保留“原步骤错、纠正步有图像支持、前缀不变”的局部对，再用编辑 token 上的参考无关排序损失和 rollout 级奖励门控，把纠正步排到错误步之上。八个基准上，数学与通用推理平均比 OPD 高 6.86 和 4.37 分，步骤级视觉错误率同时下降，说明准确率和视觉忠实度可以一起改善。</p>
+<p><strong>研究关联：</strong> 这篇论文属于研究三（教师表征蒸馏与轻量 IQA）中 OPD 教师信号可靠性的直接参考。可借用的是三个模块：独立验证器筛选教师主张的流程、只在编辑片段上打分的参考无关成对排序、以及用学生失败样本控制辅助损失的门控。它们可以迁移到 IQA 的教师蒸馏：把教师对失真类型、区域和严重程度的描述当作待验证主张，用学生评分或排序错误替代答案对错做门控。不能直接搬的是 token 级生成假设：IQA 学生如果是视觉编码器加分布头，不产生可切分的推理步骤；同时“图像支持某条质量主张”比“图像支持物体属性”更难客观判定，需要单独的质量主张分类和验证规范。</p></div><script type="application/json" id="md-paper-1">"# Verifying Visual Claims Step by Step for On-Policy Distillation\n\n- 原文：https://arxiv.org/abs/2611.35321v1\n- 版本：2611.35321v1\n\n## 📌 一句话速览\n\nOPD 会把教师误读图像的步骤蒸给学生；VV-OPD 用经验证的纠正步对做门控排序，八基准数学与通用推理平均提升 6.86、4.37 分。\n\n## Q1. 这篇论文试图解决什么问题？\n\n视觉语言模型回答图像问题时，需要先从图中读出对象、属性和空间关系，再完成多步推理。On-policy distillation（OPD）把教师放在学生自己生成的推理轨迹上，对每个前缀给出下一词分布，学生在真实会遇到的上下文里接受监督。论文指出，这一过程只对齐分布，不核验教师对图像的描述是否属实：教师把西装读成休闲装，或在几何图上把半径标成直径，学生仍会把错误说法当作正确目标记下来，并在后续步骤继续使用。\n\n1. **逐 token 匹配没有真假概念。** 前向 KL 对学生 logit 的梯度是学生概率减教师概率；教师给某个延续更高概率，梯度下降就抬高该 token 的 logit。固定前缀下，最优解让学生在“被图像否定的延续”上复制教师的概率质量，top-K 目标只是换了 token 支撑集，错误延续照样得到正训练信号。\n2. **现有视觉 OPD 调整的是信号位置。** Vision-OPD 给教师看证据中心的裁剪图，VA-OPD 提高依赖视觉细节的 token 权重，decomposed OPD 把梯度引向视觉 grounding；它们都默认教师的主张正确，而会看图的教师仍可能读错属性或空间关系。\n3. **最终答案正确会掩盖中间步骤不可信。** 正确答案可以与不忠实的视觉推理共存，只用答案对错做奖励也无法指出哪条中间主张没有得到图像支持。\n\n论文要解决的就是这个问题：在蒸馏时逐步核验教师的视觉主张，把被图像否定的步骤替换为有图像依据的局部纠正，并让纠正信号只作用于学生确实答错的问题。\n\n## Q2. 有哪些相关研究？\n\n### 1. 面向 VLM 推理的 on-policy 蒸馏\nVOLD（Bousselham 等，2026）把 OPD 用到多模态推理，教师是纯文本模型，无法拿图像核对学生的说法。后续工作从视觉监督入手：Vision-OPD（Yuan 等，2026）让教师看以证据为中心的裁剪图，VA-OPD（Liu 等，2026）强调教师打分依赖视觉细节的 token，decomposed OPD（Yoon 等，2026）把优化方向引向视觉 grounding。\n- **共同局限：** 三者都假定教师的主张是正确的监督目标，只改变视觉信息进入蒸馏的权重或位置。\n- **本文差异：** 把教师步骤当作待验证对象，用独立验证器筛出与图像矛盾的步骤，再构造同一上下文下的纠正对。\n\n### 2. 视觉监督的粒度\n一条路线评测物体幻觉（Rohrbach 等，2018；POPE，Li 等，2023）和细粒度视觉事实（FaithScore，Jing 等，2024），另一条用视觉对比解码（Leng 等，2024）、数据清洗（HalluciDoctor，Yu 等，2024a）、对比学习（HALC，Jiang 等，2024）或偏好优化（mDPO，Wang 等，2024）减少幻觉。Uppaal 等（2026）指出正确答案可以与不忠实的中间推理共存，Min 等（2026）用感知中心的过程监督识别感知错误；RLHF-V（Yu 等，2024b）纠正幻觉片段，Step-DPO（Lai 等，2024）学习整步偏好。\n- **共同局限：** 这些步骤级信号主要用于评测、奖励建模或推理时纠正；面向偏好的方法比较整段回答或整步，不针对蒸馏中教师的具体视觉主张。\n- **本文差异：** 在 on-policy 蒸馏中构造“教师错误步与经验证纠正步”的局部对比，只对被编辑的 token 计分。\n\n### 3. 参考无关的偏好优化\nDPO（Rafailov 等，2023）把偏好学习写成策略自身的分类目标，SimPO（Meng 等，2024）用长度归一化的平均对数似然去掉参考模型。\n- **共同局限：** 依赖离线偏好对，比较对象通常是整条回答，训练信号与蒸馏过程分开。\n- **本文差异：** VCR 在蒸馏训练中在线施加，不需要参考模型或教师给候选步打分，比较单位是同一推理上下文下的一小段编辑。\n\n## Q3. 论文如何解决这个问题？\n\nVV-OPD 保留学生模仿教师的主路径，同时找出教师轨迹中读错图的那一步，把它改成图像支持的版本，再要求学生给正确版本更高的似然。完整流程见图 2：先从录制的教师轨迹中标记与图像矛盾的步骤，生成局部纠正并独立验证，然后在 OPD 之外加入奖励门控的排序损失。\n\n### 1. 视觉错误如何随蒸馏传递\n给定图文输入 x=(I,q)，学生 πθ 生成轨迹 y，教师在每个学生前缀 y_{<t} 上给出下一词分布。标准 OPD 最小化学生与教师在各个前缀上的前向 KL；论文的分析针对全词表 KL，实际训练使用前 64 个 token 的近似。对教师和学生在第 t 个前缀的分布 p_T^t、p_θ^t，前向 KL 对学生 logit ℓ_v^t 的梯度为\n\n$$\\frac{\\partial \\mathrm{KL}(p_T^t \\| p_\\theta^t)}{\\partial \\ell_v^t} = p_\\theta^t(v) - p_T^t(v).$$\n\n教师比学生更倾向某个 token 时，梯度下降会抬高该 token 的 logit。固定前缀下，无约束最优解让学生在“被图像否定的延续”集合 V_I^- 上复制教师的概率质量。top-K 版本只是把匹配限制在选定的 token 支撑集上，目标仍由教师给出，所以与图像矛盾的延续照样获得正训练信号。\n\n### 2. 构造经验证的对比步对\n论文把教师轨迹写成按步骤切分的 τ_T=(u_1,…,u_m)，找出含有被图像否定的视觉主张的步骤，例如物体属性或空间关系读错。对被判错的步骤 u_j，保留它之前的前缀 h_j=(u_1,…,u_{j−1})，令 z_j^- = u_j。GPT-6-Luna 负责标记矛盾步骤，并在同一 (I,q,h_j) 下生成局部纠正 z_j^+；纠正可以改动多个 token，不要求单 token 替换。GPT-6.1-Sol 作为独立验证器，只在三个条件同时成立时保留这一对：z^- 的视觉主张与图像矛盾，z^+ 得到图像证据支持，纠正保留原步骤的其余推理且没有多余改动。所有对都由录制的教师轨迹离线构造，与学生训练时的 rollout 分开。\n\n在 Geo3K 上，这条流程审计 2,702 道题，得到 2,011 道题上的 2,530 对，题目覆盖率为 74.4%；纠正类型以空间关系（48%）和几何元素（46%）为主。\n\n### 3. 只在编辑 token 上做奖励门控排序\n对固定的一对 p=(I,q,h,z^+,z^-)，记 M(z) 为 z 相对另一候选被编辑的 token 位置；插入或删除时还会纳入对齐的边界 token，保证两侧都有可打分位置。打分只平均编辑位置上的对数概率：\n\n$$s_\\theta(z)=\\frac{1}{|\\mathcal{M}(z)|}\\sum_{k\\in\\mathcal{M}(z)}\\log \\pi_\\theta(z_k\\mid I,q,h,z_{<k}).$$\n\n未编辑的 token 仍留在条件序列里，但不计入分数；除以 |M(z)| 避免编辑长度直接放大分数。令 Δθ(p)=sθ(z^+)−sθ(z^-)，VCR 用 −log σ(βΔθ) 把纠正步排在错误步之上，β 控制排序的锐度。这个目标不需要参考模型，也不需要教师为两个候选步打分。\n\n门控 g(x,Y_x) 在“该题存在验证对”且“至少一条学生 rollout 答错”时取 1，否则取 0；它只控制辅助排序项，OPD 主损失仍作用于全部 rollout。总目标为\n\n$$\\mathcal{L}_{\\text{VV-OPD}}(\\theta)=\\mathbb{E}_{x,Y_x}\\left[\\frac{1}{|Y_x|}\\sum_{y\\in Y_x}\\frac{1}{|y|}\\sum_{t=1}^{|y|}\\mathrm{KL}_K(p_T^t\\|p_\\theta^t)+\\lambda\\,g(x,Y_x)\\,\\ell_{\\text{VCR}}(\\theta;p_x)\\right],$$\n\n其中 ℓ_VCR=−log σ(β(sθ(z^+)−sθ(z^-)))，x 从训练集采样，Y_x 是学生当前策略的 rollout 集合，λ 是 VCR 权重，每个激活问题每次更新只抽一对。论文报告在线额外开销只是给一对候选打分，不需要额外的教师调用或 rollout。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n主实验沿用 VA-OPD 的设置：Qwen3-VL-8B-Instruct 做教师，Qwen3-VL-2B-Instruct 做学生，训练数据为 Geo3K，配 2,530 对离线验证对。对比对象包括 SFT、GRPO、标准 OPD、VOLD、Vision-OPD 与 VA-OPD。评测覆盖八个基准：数学推理用 MathVerse、WeMath、MV-MATH、MathVision，通用多模态推理用 LogicVista、MMMU、MMMU-Pro、MMStar；指标为每题采样四个回答的平均最终答案准确率（Avg@4），解码温度 1.0。\n\n| 方法 | MathVerse | WeMath | 数学均值 | MMMU | MMStar | 通用均值 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Base 2B | 33.37 | 55.09 | 31.18 | 42.47 | 59.23 | 43.91 |\n| OPD | 34.59 | 58.94 | 33.62 | 41.67 | 58.72 | 44.60 |\n| VA-OPD | 37.35 | 63.15 | 36.88 | 47.50 | 60.33 | 46.50 |\n| VV-OPD | **42.96** | **69.97** | **40.48** | **48.50** | **62.17** | **48.97** |\n\n表 1 显示 VV-OPD 在八个基准中七个取得最高分。数学组平均从 OPD 的 33.62 升到 40.48（+6.86），通用组从 44.60 升到 48.97（+4.37）；相对未蒸馏的 2B 学生，两个平均分别提升 9.30 和 5.06。增幅最大的 WeMath（+11.03）、MathVerse（+8.37）和 MathVision（+7.51）都要求先读对图中的几何元素或标注。MV-MATH 是例外，VV-OPD 的 20.31 仍低于 VA-OPD 的 20.78；论文把原因归于多图推理需要跨图对应，而验证对只纠正单一上下文中的局部主张，这一解释尚未用多图对比对验证。相较 GRPO，VV-OPD 在两个平均上高 5.74 和 3.77 分，而答案对错在 VV-OPD 中只用于门控，不作为策略梯度奖励。\n\n### 2. 步骤级视觉忠实度与教师规模\n最终答案准确率无法说明推理是否读对了图，论文因此另设两个步骤级错误率：VER-chain 统计与图像矛盾的步骤占全部步骤的比例，VER-perc 只在包含感知主张的步骤中统计，后者避免模型通过少说视觉主张来压低前者。每条回答按 `<step>` 标签切分，缺失时由 GPT-5-mini 切分；GPT-6.1-Terra 对照原图、问题和编号步骤，把每条直接感知主张标为支持、矛盾或不确定。每个基准评 1,000 条回答（LogicVista 只有 447 题，取 894 条）。\n\n表 2 中 VV-OPD 的两组错误率都最低：数学组 VER-chain 15.73、VER-perc 42.42，通用组 16.49、36.77；相对 OPD 分别下降 3.34/2.34（chain）和 3.24/5.24（perc）。VA-OPD 提供了反例：它的数学平均从 33.62 升到 36.88，VER-chain 却从 19.07 升到 22.88，VER-perc 从 45.66 升到 48.19；通用组同样出现准确率升、错误率升。增强视觉监督的权重并不等于保证视觉主张正确。\n\n教师规模实验固定 2B 学生和 Geo3K。4B、8B、32B 教师下，VV-OPD 相对同规模 OPD 的数学增益为 6.58、6.86、3.99，通用增益为 3.73、4.37、3.43；4B 教师的 VV-OPD 已比 8B 教师的 OPD 高 5.17 和 3.24 分。32B 时增益收窄，说明更强的教师既提供更好的蒸馏目标，也压缩了纠正带来的相对空间。\n\n### 3. 训练分布之外的教师错误\n为检查纠正是否只是记住了 Geo3K 的训练对，论文在 DVQA 与 M3CoT 组成的 DMC 上做留出分析，共 1,000 对，57% 是数值读取错误，而这类错误在 Geo3K 训练对中小于 5%。用学生整步对数概率计算排序 margin Δ，比较同一步数下 VV-OPD 与 OPD 的差值 ΔΔ：从第 15 步接近 0 增长到第 310 步的 +0.016，95% 置信区间从第 30 步起高于零；改善的对子比例从 49.1% 升到 72.8%，五种纠正类型都超过 50%。在生成层面，教师步骤被验证为错误的 DMC 题上，OPD 有 7.2% 的回答逐字重复教师错误主张，VV-OPD 为 3.6%；正确答案比例从 50.9% 升到 52.7%，其他错误从 41.9% 升到 43.7%。论文说明逐字匹配只是表面形式代理，不能等同于语义层面的错误继承率。\n\n### 关键消融与边界分析\n- **完整模型的两个组件都不可少。** 去掉门控（保留 VCR 和编辑 token 掩码）时数学/通用平均为 36.21/46.72，去掉掩码（保留 VCR 和门控）为 35.12/45.74，完整模型为 40.48/48.97。即使没有门控，VCR 仍比 OPD 高 2.59/2.12，说明验证对本身提供了纠正信号；门控进一步把监督集中到学生答错的问题上。\n- **增益来自排序目标，而非多看到验证对。** 把验证对直接写进训练提示、但不优化排序目标的对照只改变 +0.37/−0.85 分，VER 变化没有一致方向（附录 C.1）。\n- **超参数不敏感。** VCR 的 λ 在 0.5–5×10^-3、β 在 1–4 范围内，四个基准子集上的所有设置都优于 OPD，默认 λ=10^-3、β=2 的两组平均最高，说明结果不依赖精细调参。\n- **边界主要在多图和教师规模。** MV-MATH 需要跨图整合，局部纠正覆盖不到；32B 教师下增益收窄。训练开销按 ±10% token 匹配为每步多 2.90 秒（约 1.07 倍），推理没有额外模块。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **多图与跨图对应仍是空白。** MV-MATH 上 VV-OPD 低于 VA-OPD，论文的解释是验证对只纠正共享上下文中的局部视觉主张，没有直接监督跨图对应和信息整合；作者把多模态、多媒体输入列为后续方向。\n- **验证器的可靠性没有单独量化。** 配对构造依赖 GPT-6-Luna 与 GPT-6.1-Sol，论文只说明纠正类型经过人工复核，没有报告验证器精度、误接收率或人工审计比例；一旦把图像不支持的说法误判为支持，错误纠正本身会成为监督目标。\n- **门控会漏掉“答案对但推理不忠实”的样本。** 题目要求至少一条 rollout 答错才启用 VCR；全部答对但中间视觉主张与图像矛盾的样本不进入排序监督，而 Uppaal 等（2026）已经指出这种共存现象。\n- **证据范围有限。** 实验集中在 Qwen3-VL 系列、Geo3K 训练集和单次训练，论文没有报告多随机种子的方差；教师错误继承用逐字匹配衡量，语义层面的继承仍未知。\n- **推断 · 最脆弱假设**：论文假设教师错误是局部的，且错误步骤之前的前缀 h 是干净的。如果错误主张污染了前缀，或同一错误跨多个步骤纠缠，保留 h 的纠正对会在一条整体错误的推理过程中奖励局部修正，VCR 可能把学生推向“局部正确、整体仍错”的步骤。\n- **推断 · 可验证延伸方向**：把这套“独立验证、局部纠正、门控排序”移到 IQA 教师的质量描述上：先验证教师对失真类型、区域和严重程度的描述是否与图像一致，再用学生评分误差而非答案对错做门控，构造编辑片段上的成对排序。需要先人工审计验证器在质量主张上的精度，并界定哪些质量判断属于可核验的感知事实。\n\n## Q6. 总结一下论文的主要内容\n\n论文把 OPD 的一个具体失败模式说清楚：逐 token 对齐教师分布会把教师读错图的步骤变成监督目标，而现有视觉 OPD 只调整视觉信号的权重和位置，不检查主张本身。VV-OPD 从录制的教师轨迹中筛出与图像矛盾的步骤，用独立验证器保留“原步骤错、纠正步有图像支持、前缀不变”的局部对，再用编辑 token 上的参考无关排序损失和 rollout 级奖励门控，把纠正步排到错误步之上。八个基准上，数学与通用推理平均比 OPD 高 6.86 和 4.37 分，步骤级视觉错误率同时下降，说明准确率和视觉忠实度可以一起改善。\n\n**研究关联：** 这篇论文属于研究三（教师表征蒸馏与轻量 IQA）中 OPD 教师信号可靠性的直接参考。可借用的是三个模块：独立验证器筛选教师主张的流程、只在编辑片段上打分的参考无关成对排序、以及用学生失败样本控制辅助损失的门控。它们可以迁移到 IQA 的教师蒸馏：把教师对失真类型、区域和严重程度的描述当作待验证主张，用学生评分或排序错误替代答案对错做门控。不能直接搬的是 token 级生成假设：IQA 学生如果是视觉编码器加分布头，不产生可切分的推理步骤；同时“图像支持某条质量主张”比“图像支持物体属性”更难客观判定，需要单独的质量主张分类和验证规范。\n"</script></article><article class="paper-card" id="paper-2"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 2/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="badge badge-topic" title="通用知识蒸馏与教师容量：特征/关系蒸馏、教师助理、教师规模与学生容量的关系，多教师蒸馏。（配置键：R3.a）">通用知识蒸馏与教师容量</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.36826v1" target="_blank" rel="noreferrer">More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation</a></h3><div class="paper-meta">版本：2611.36826v1 · Shaoping Huang, Chenhui Hu, Zhuoran Jin, Jiachun Li, Chenhao Yuan et al. · Rerank：0.940</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.36826v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-2">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-2">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>给教师金标证据反而让RAG在线蒸馏在HotpotQA下降2.05个F1点；作者用可达性、投影、兼容性三步定位监督丢失。</div><div class="paper-body" id="body-paper-2"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>多跳检索增强生成（RAG）要求模型根据若干篇检索文档回答一个短答案问题。在线蒸馏（OPD）让学生先自行采样回答，再由教师对这段学生自己生成的 token 序列逐位置打分，因此监督集中在学生真实会走到的状态上。特权在线蒸馏进一步把金标答案或标注的支撑证据只放进教师提示，直觉是教师掌握的信息越多，打分越可靠，学生应当学得更好。论文在固定学生模型、检索文档、训练样本和更新预算的条件下比较“仅答案教师”与“证据+答案教师”，发现后者在 HotpotQA 上使学生 F1 下降 2.05 个点、在 MuSiQue 上下降 2.72 个点，在 2Wiki 上仅提高 0.13 个点；HotpotQA 的三个种子全部支持这一方向。这与“更多信息带来更好监督”的预期相反，根源在于 OPD 只更新学生采样出的 token：教师判断某个回答正确，并不等于它会给表达答案的那些 token 有利的权重。</p>
+<p>三个依次发生的瓶颈：</p>
+<ol>
+<li><strong>可达性</strong>：学生采样出的自由回答里必须至少出现一次可用的答案。32 token 的回答长度限制使一部分正确答案根本没有被生成，后续监督无从谈起。</li>
+</ol>
+<ol>
+<li><strong>投影</strong>：即使回答里含有正确答案，抽取器也必须把它还原成与任务答案空间一致的短候选。答案藏在解释性文字中，或抽取结果与金标答案只是语义相近而字面不同，都会让训练目标偏离。</li>
+</ol>
+<ol>
+<li><strong>兼容性</strong>：教师必须给答案 token 正的净权重。证据特权会改变教师对整个回答的条件分布，解释性 token 与证据复述可能获得更大的奖励或惩罚，从而压过答案 span 本身。</li>
+</ol>
+<p>论文因此把目标定为定位有用监督在哪一步丢失，并用匹配干预逐一检验每个环节是否为真正的瓶颈。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 检索增强与多跳问答</h4>
+<p>检索增强生成把外部文档作为生成条件，代表工作包括 RAG（Lewis 等，2020）、Self-RAG（Asai 等，2024）与 RankRAG（Yu 等，2024）；多跳问答一侧有 HotpotQA（Yang 等，2018）、2WikiMultiHopQA（Ho 等，2020）和 MuSiQue（Trivedi 等，2022），文档排序则由 ColBERT（Khattab 与 Zaharia，2020）等方法改进。这些工作主要提升检索质量、证据组织或生成时的上下文利用。</p>
+<ul>
+<li><strong>共同局限</strong>：默认更好的检索与更完整的证据进入学生上下文就会改善生成，没有回答“教师仅在训练时可见的信息如何变成 token 级监督”这个问题。</li>
+<li><strong>本文差异</strong>：固定学生的检索状态、文档、训练样本和更新预算，只改变教师看到的内容，从而把检索质量从解释中排除。</li>
+</ul>
+<h4>2. 特权信息蒸馏与在线蒸馏</h4>
+<p>特权信息学习最早用于在训练时向教师提供额外特征（Vapnik 与 Vashist，2009），序列级蒸馏（Kim 与 Rush，2016）与在线蒸馏则把监督转到学生访问到的状态：GKD（Agarwal 等，2024）在学生采样序列上使用教师反馈，MiniLLM（Gu 等，2024）使用反向 KL，DistiLLM（Ko 等，2024）改进其稳定性。近期工作继续研究完整 rollout 是否必要（Zhang 等，2026）、对比式在线自蒸馏（Pan 等，2026）、目标与 token 选择（Li 等，2026），以及把答案、理由或上下文作为训练时特权（Zhao 等，2026；Penaloza 等，2026；Ye 等，2026；Lazaridis 等，2026）。</p>
+<ul>
+<li><strong>共同局限</strong>：这些方法大多默认教师信息越多越有益，或只报告端到端指标，没有区分监督在可达、投影和加权哪一步失效。</li>
+<li><strong>本文差异</strong>：用匹配的学生状态和三个完整开发集建立反转现象，再把 OPD–SFT 差距分解到训练序列与教师权重，并用三类干预定位瓶颈。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>论文的分析对象是一次 OPD 更新：学生从检索状态 $x=(q,D)$ 采样一段回答 $\hat{y}$，教师在额外特权 $z$ 下为这段回答的每个 token 给出对数概率比，学生按该比值加权更新。完整流程见图 2：先比较不同特权教师如何给同一段学生回答分配 token 奖励；再用可达性、投影、兼容性三个必要条件追踪有用监督在哪一步丢失；最后用三类匹配干预分别验证对应环节。</p>
+<h4>1. 特权教师与加权似然目标</h4>
+<p>问题 $q$、检索文档 $D$ 与参考答案 $a$ 共同定义学生状态。三种教师只在训练时可见的特权上不同：仅答案教师看到 $a$；证据+答案教师看到全部标注支撑证据与 $a$；可见证据教师只看到已出现在 $D$ 中的支撑句与 $a$。学生在三种条件下看到完全相同的检索上下文，因此差异只能来自教师对同一段学生回答的打分。教师在位置 $t$ 的权重是特权条件下的对数概率比：</p>
+<p>$$A_t(z)=\log \pi_T(\hat{y}_t \mid x,z,\hat{y}_{&lt;t})-\log \pi_S(\hat{y}_t \mid x,\hat{y}_{&lt;t})$$</p>
+<p>其中 $\pi_T$ 与 $\pi_S$ 分别是教师和学生在给定前缀下对采样 token 的概率。整段回答的更新写成加权似然：</p>
+<p>$$\mathcal{L}(u,w)=-\sum_t \mathrm{sg}(w_t)\log \pi_S(u_t \mid x,u_{&lt;t})$$</p>
+<p>$\mathrm{sg}$ 表示停止梯度。SFT 对应 $(u,w)=(a,1)$，即训练金标答案并给所有 token 正权重；OPD 对应 $(u,w)=(\hat{y},\mathrm{clip}(A(z)))$，监督序列来自学生采样，权重带正负号。这一形式说明 OPD 要同时解决两件事：从采样回答里找到可用答案，以及让教师给这个答案兼容的权重。</p>
+<h4>2. 可达性、投影与兼容性</h4>
+<p>作者把有用监督拆成三个依次成立的条件。可达性要求学生采样的回答里至少出现一次归一化后的金标答案；投影要求答案抽取器能从自由回答中还原出一个合法的短答案候选，并与金标答案精确匹配；兼容性要求教师在答案 token 上的净权重为正。三者是串联关系，任何一步失败，更新都无法作用到任务答案上。图 3 给出两个真实训练轨迹：HotpotQA 的回答里出现了正确候选，但两位教师只共同支持四个 token 中的一个；2Wiki 的八条采样回答都不含参考答案，投影只能返回错误候选，最终没有 token 被保留。这个框架也解释了为什么教师判断更准与学生更新更好可以分离。</p>
+<h4>3. 匹配序列的梯度诊断与三类干预</h4>
+<p>为了把兼容性失败与 SFT 对照，作者让两个目标在受控序列上比较梯度。梯度一致性定义为 $\mathrm{GA}=\cos(\nabla\mathcal{L}_{\mathrm{OPD}},\nabla\mathcal{L}_{\mathrm{SFT}})$，逐层 token 梯度一致性则衡量同一层内各 token 梯度是相互加强还是相互抵消。若 OPD 与 SFT 在完全相同的答案序列上仍有很大的梯度差距，差异来自教师权重；若差距大幅收缩，差异主要来自训练序列的选择。三类干预分别改动更新的不同部分：奖励重标定只改变权重量纲，投影只把评分序列换成抽取出的短答案，ASA-OPD 在投影后只保留两位教师都给出正优势的答案 token：</p>
+<p>$$m_t=\mathbf{1}\{A^{u}_{\mathrm{evid}}(t)&gt;0 \wedge A^{u}_{\mathrm{ans}}(t)&gt;0\}$$</p>
+<p>$$\mathcal{L}_{\mathrm{ASA}}=-\sum_t \mathrm{sg}(m_t A^{u}_{\mathrm{evid}}(t))\log \pi_S(u_t \mid x,u_{&lt;t})$$</p>
+<p>抽取失败时用归一化参考答案作为训练时的候选，评估阶段不使用参考答案或抽取器。ASA 因此是由在线采样派生的投影蒸馏目标，不能当作原始采样 token 目标的无偏估计。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36826v1-More-Informed-Teachers-Less-Reliable-Supervision__crop-p3-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 3 页｜图 2 是全文分析框架：同一段学生回答在两种教师下获得不同的 token 奖励；有用监督需依次通过可达性、投影与兼容性；三类干预分别对应其中一个环节。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>实验使用 Qwen3-14B 作为答案生成器，LoRA rank 8、alpha 16，训练池 5k 条、200 次更新，采样温度 1.0、top-p 0.95、top-k 20，回答上限 32 个新 token，指标为归一化 F1 与精确匹配（EM），主对照跑三个随机种子。HotpotQA 诊断集上仅答案教师达到 63.18±0.28 F1，证据+答案教师为 61.26±0.37；完整开发集上仅答案教师 69.33±0.33，证据+答案教师 67.28±0.29，三个种子全部胜出。2Wiki 上两者相差 +0.13 个点，MuSiQue 上证据+答案教师落后 2.72 个点。</p>
+<div class="tablewrap"><table><thead><tr><th>评测集</th><th>证据+答案 F1</th><th>仅答案 F1</th><th>差值（仅答案−证据+答案）</th></tr></thead><tbody><tr><td>HotpotQA 诊断集</td><td>61.26</td><td><strong>63.18</strong></td><td>+1.92</td></tr><tr><td>HotpotQA 完整开发集</td><td>67.28</td><td><strong>69.33</strong></td><td>+2.05</td></tr><tr><td>2Wiki 完整开发集</td><td><strong>51.43</strong></td><td>51.30</td><td>−0.13</td></tr><tr><td>MuSiQue 完整开发集</td><td>35.72</td><td><strong>38.44</strong></td><td>+2.72</td></tr></tbody></table></div>
+<p>表中 HotpotQA 数据来自表 1，2Wiki 与 MuSiQue 来自图 1b，均为三 seed 均值。教师自身答得更准也不能解释这一反转：附录提示控制中，一个证据教师在自己的冻结输出上达到 93.1% F1，用它的打分训练出的学生只有 40.9% F1，教师答对与它是否提供好的 token 级监督是两件不同的事。换用 Llama-3.2-3B 的跨模型族对照得到相同格局：证据+答案相对仅答案在 HotpotQA 为 +0.05、2Wiki 为 +0.63、MuSiQue 为 −5.88 个点，直接答案监督在三个数据集上始终最强（66.28、47.09、38.00）。</p>
+<h4>2. 机制诊断：监督在哪一步失效</h4>
+<p>可达性与投影的实验直接统计学生八条采样回答。把回答上限从 32 个 token 放宽到 128 个 token，HotpotQA 上金标答案的出现率从 69.3% 升到 81.1%，合法短答案的抽取率从 71.4% 升到 82.6%，但精确抽取率只从 41.1% 升到 47.3%，仍有超过三分之一的样本拿不到与金标完全一致的短答案。QASC 的绝对分数随回答变长明显提高，证据+答案教师相对仅答案教师的优势在 32 和 128 token 两个长度上都保持在 3.76–4.07 个点，说明长度限制只解释绝对水平，不能解释教师排序。</p>
+<p>兼容性的证据来自 782 条精确匹配的训练轨迹。证据+答案教师在 60.36% 的样本中选中了正确答案，随机选择为 56.14%，差值为 4.22 个百分点，bootstrap 95% 置信区间为 [1.79, 6.65]，说明它确实能分辨哪个完整回答更好。但在 472 条选中正确回答的轨迹里，57.63% 的答案 span 获得负的净 OPD 权重，78.18% 的完整回答整体为负，89.42% 的负权重落在答案 span 之外。教师挑对了回答，普通 OPD 仍然压制其中大部分内容，惩罚主要来自周围的解释。</p>
+<p>共享答案序列的梯度实验把这一失效与 SFT 连起来。各目标训练自己的序列时，自由回答 OPD 与 SFT 的逐层梯度一致性差距为 35.9–58.0 个一致性点；让三个目标共同打分同一条归一化金标答案后，差距降到 0.4–2.2 个点，在四个数据集上收缩 93.8%–99.3%，每个数据集至少 36/37 层出现收缩（图 5）。等长 rollout 片段能消除 55.4%–82.4% 的标量差距，但其与 SFT 的最佳平均方向余弦只有 0.315/0.046/−0.038/0.088，远低于共享答案的 0.789/0.469/0.769/0.660。序列长度解释幅度，序列内容才决定更新方向。</p>
+<h4>3. 干预实验与边界条件</h4>
+<p>奖励重标定只改变 token 权重的尺度。把权重标准化后，完整证据 OPD 在 HotpotQA 上从 33.28% 升到 38.93% F1，仅答案 OPD 也从 49.91% 升到 53.99%，15.06 个点的教师差距没有消失；2Wiki 的 BM25 检索状态下完整证据 OPD 从 46.49% 升到 48.00%。优化量纲会影响训练，但不能解释教师排序。</p>
+<p>投影只改变被评分的序列。把自由回答替换为抽取出的短答案后，QASC 提升 45.68 个点，HotpotQA 与 2Wiki 分别下降 12.28 与 13.76 个点；当输出空间本来就与短答案匹配良好时，投影会丢掉有用的序列级监督。ASA-OPD 在投影后增加双教师一致性门：只有当证据+答案教师和仅答案教师都给同一答案 token 正优势时，才保留该 token 的证据奖励。在候选数与有效更新数匹配的条件下，答案感知门比随机门在 HotpotQA、2Wiki、MuSiQue 上分别高 14.21、14.62、7.37 个点，在 QASC 上低 1.65 个点。ASA 在 HotpotQA 与 2Wiki 上仍低于自由回答的完整证据 OPD，作者据此把它定位为机制干预，没有当作通用更优方法。</p>
+<p>边界检查提供了另一组对照：当金标证据直接用于训练重排器、由重排器决定学生看到哪些文档时，证据监督在三个完整开发集上都改善了下游问答，例如 2Wiki 的 hit-all@5 从 83.80 升到 97.15、MuSiQue 的 F1 从 43.53 升到 46.58。特权信息在直接确定训练目标时有效，经过采样、投影与 token 加权后则不一定。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>答案空间的 token 选择比奖励尺度更关键</strong>：标准化权重只带来 5–6 个点的局部改善且教师差距不变；ASA 相对随机门在三个开放答案数据集上提升 7.37–14.62 个点，保留哪些 token 比把权重调多大更重要。</li>
+<li><strong>答案覆盖是必要条件而非充分条件</strong>：32→128 token 使合法抽取率提高到 82.6%，HotpotQA 的 Extract-only 只从 58.8% 升到 59.3%，ASA 反而从 65.8% 降到 63.1%，更长的回答没有自动变成更好的训练信号。</li>
+<li><strong>投影收益依赖输出空间</strong>：QASC 的候选集合已经存在于题目中，投影大幅有利；开放答案的 HotpotQA 与 2Wiki 上投影损失 12–14 个点，说明投影规则需要与任务答案形式匹配。</li>
+<li><strong>教师排序并不固定</strong>：换成 Llama-3.2-3B 后，证据+答案在 2Wiki 略优、在 MuSiQue 明显更差；论文的稳定结论是证据特权不可靠、直接答案监督更强，教师之间的排序会随数据集变化。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36826v1-More-Informed-Teachers-Less-Reliable-Supervision__crop-p3-tab-1.png" alt="Table 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 1 · 第 3 页｜表 1 给出 HotpotQA 的教师特权对照：仅答案教师在诊断集与完整开发集上都优于证据+答案教师。差值一栏为仅答案减证据+答案，表中同时列出三 seed 均值与标准差。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36826v1-More-Informed-Teachers-Less-Reliable-Supervision__crop-p6-fig-5.png" alt="Figure 5"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 5 · 第 6 页｜图 5 对比三种目标各自训练原序列与共同打分金标答案时的逐层梯度差距：共享答案后差距收缩 93.8%–99.3%，说明训练序列的内容、而不只是长度，决定了 OPD 与 SFT 的更新方向是否一致。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>长回答与开放输出域存在投影缺口</strong>：抽取器针对短答案设计，32→128 token 时精确抽取率只从 41.1% 升到 47.3%，仍有超过三分之一样本没有精确答案；在长文本生成、开放语料或多语言场景，投影规则需要重新设计，论文没有提供这部分证据。</li>
+<li><strong>干预的适用范围有限</strong>：投影在 QASC 提升 45.68 个点，却在 HotpotQA 与 2Wiki 分别下降 12.28 和 13.76 个点；ASA-OPD 在 QASC 也低于按保留率匹配的随机门。作者明确把 ASA 定位为短答案 RAG 的机制干预，实验集中在 Qwen3 与 Llama-3.2 两个模型族、200 次更新和 LoRA 适配。</li>
+<li><strong>推断 · 最脆弱假设</strong>：整套分析假设“正确答案对应一段可抽取的短 token 序列，教师对这段 token 的正负权重足以代表监督质量”。当答案由长推理链或连续评分 token 表达时，可达性与投影可能不再是最主要的瓶颈，兼容性权重也需要按新的输出结构重新定义。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：在评分分布蒸馏中，可以对数字 token 或分数桶 token 复用同一套三步诊断：先测学生采样轨迹是否覆盖目标分数区间，再测抽取或归一化能否还原候选，最后比较教师在相同分数序列上的 token 级梯度与直接分布监督的一致性，从而判断期望分数监督与完整分布监督的差距来自序列还是权重。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文用一个匹配良好的反例说明：在固定学生状态和训练预算后，给教师金标证据并不会稳定改善 OPD，HotpotQA 与 MuSiQue 上的学生 F1 反而下降。有用监督必须依次通过可达性、投影和兼容性，教师更会判断回答对错，并不保证它会给答案 token 有利的权重。作者用共享答案序列的梯度实验把 93.8%–99.3% 的 SFT–OPD 差距归因于训练序列内容，并用奖励重标定、答案空间投影和答案感知选择三类干预分别定位瓶颈，结论是特权信息只有在落到任务相关答案及其 token 更新时才产生价值。</p>
+<p>研究关联：Daily Research Digest 的研究三把 OPD 列为教师表征蒸馏的候选分支，并计划比较期望分数监督与完整分布监督。这篇论文处理 RAG 短答案，教师特权是金标证据而不是参考图像或 MOS，具体数值结论不能直接迁移到 IQA。可借用的是诊断协议：固定学生、输入和更新预算后，先看学生采样轨迹是否覆盖目标答案，再检查读出或投影能否还原候选，最后用共享目标序列的逐层梯度一致性比较不同教师信号；这套流程可以用来判断分布蒸馏多出的分布信息是否真正进入学生参数，以及教师在分数 token 上的权重是否支持目标分数。论文中“教师判断更准但 token 权重不兼容”的反例，也适合作为设计 IQA 蒸馏教师信号时的检查项。</p></div><script type="application/json" id="md-paper-2">"# More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation\n\n- 原文：https://arxiv.org/abs/2611.36826v1\n- 版本：2611.36826v1\n\n## 📌 一句话速览\n\n给教师金标证据反而让RAG在线蒸馏在HotpotQA下降2.05个F1点；作者用可达性、投影、兼容性三步定位监督丢失。\n\n## Q1. 这篇论文试图解决什么问题？\n\n多跳检索增强生成（RAG）要求模型根据若干篇检索文档回答一个短答案问题。在线蒸馏（OPD）让学生先自行采样回答，再由教师对这段学生自己生成的 token 序列逐位置打分，因此监督集中在学生真实会走到的状态上。特权在线蒸馏进一步把金标答案或标注的支撑证据只放进教师提示，直觉是教师掌握的信息越多，打分越可靠，学生应当学得更好。论文在固定学生模型、检索文档、训练样本和更新预算的条件下比较“仅答案教师”与“证据+答案教师”，发现后者在 HotpotQA 上使学生 F1 下降 2.05 个点、在 MuSiQue 上下降 2.72 个点，在 2Wiki 上仅提高 0.13 个点；HotpotQA 的三个种子全部支持这一方向。这与“更多信息带来更好监督”的预期相反，根源在于 OPD 只更新学生采样出的 token：教师判断某个回答正确，并不等于它会给表达答案的那些 token 有利的权重。\n\n三个依次发生的瓶颈：\n\n1. **可达性**：学生采样出的自由回答里必须至少出现一次可用的答案。32 token 的回答长度限制使一部分正确答案根本没有被生成，后续监督无从谈起。\n\n2. **投影**：即使回答里含有正确答案，抽取器也必须把它还原成与任务答案空间一致的短候选。答案藏在解释性文字中，或抽取结果与金标答案只是语义相近而字面不同，都会让训练目标偏离。\n\n3. **兼容性**：教师必须给答案 token 正的净权重。证据特权会改变教师对整个回答的条件分布，解释性 token 与证据复述可能获得更大的奖励或惩罚，从而压过答案 span 本身。\n\n论文因此把目标定为定位有用监督在哪一步丢失，并用匹配干预逐一检验每个环节是否为真正的瓶颈。\n\n## Q2. 有哪些相关研究？\n\n### 1. 检索增强与多跳问答\n\n检索增强生成把外部文档作为生成条件，代表工作包括 RAG（Lewis 等，2020）、Self-RAG（Asai 等，2024）与 RankRAG（Yu 等，2024）；多跳问答一侧有 HotpotQA（Yang 等，2018）、2WikiMultiHopQA（Ho 等，2020）和 MuSiQue（Trivedi 等，2022），文档排序则由 ColBERT（Khattab 与 Zaharia，2020）等方法改进。这些工作主要提升检索质量、证据组织或生成时的上下文利用。\n\n- **共同局限**：默认更好的检索与更完整的证据进入学生上下文就会改善生成，没有回答“教师仅在训练时可见的信息如何变成 token 级监督”这个问题。\n- **本文差异**：固定学生的检索状态、文档、训练样本和更新预算，只改变教师看到的内容，从而把检索质量从解释中排除。\n\n### 2. 特权信息蒸馏与在线蒸馏\n\n特权信息学习最早用于在训练时向教师提供额外特征（Vapnik 与 Vashist，2009），序列级蒸馏（Kim 与 Rush，2016）与在线蒸馏则把监督转到学生访问到的状态：GKD（Agarwal 等，2024）在学生采样序列上使用教师反馈，MiniLLM（Gu 等，2024）使用反向 KL，DistiLLM（Ko 等，2024）改进其稳定性。近期工作继续研究完整 rollout 是否必要（Zhang 等，2026）、对比式在线自蒸馏（Pan 等，2026）、目标与 token 选择（Li 等，2026），以及把答案、理由或上下文作为训练时特权（Zhao 等，2026；Penaloza 等，2026；Ye 等，2026；Lazaridis 等，2026）。\n\n- **共同局限**：这些方法大多默认教师信息越多越有益，或只报告端到端指标，没有区分监督在可达、投影和加权哪一步失效。\n- **本文差异**：用匹配的学生状态和三个完整开发集建立反转现象，再把 OPD–SFT 差距分解到训练序列与教师权重，并用三类干预定位瓶颈。\n\n## Q3. 论文如何解决这个问题？\n\n论文的分析对象是一次 OPD 更新：学生从检索状态 $x=(q,D)$ 采样一段回答 $\\hat{y}$，教师在额外特权 $z$ 下为这段回答的每个 token 给出对数概率比，学生按该比值加权更新。完整流程见图 2：先比较不同特权教师如何给同一段学生回答分配 token 奖励；再用可达性、投影、兼容性三个必要条件追踪有用监督在哪一步丢失；最后用三类匹配干预分别验证对应环节。\n\n### 1. 特权教师与加权似然目标\n\n问题 $q$、检索文档 $D$ 与参考答案 $a$ 共同定义学生状态。三种教师只在训练时可见的特权上不同：仅答案教师看到 $a$；证据+答案教师看到全部标注支撑证据与 $a$；可见证据教师只看到已出现在 $D$ 中的支撑句与 $a$。学生在三种条件下看到完全相同的检索上下文，因此差异只能来自教师对同一段学生回答的打分。教师在位置 $t$ 的权重是特权条件下的对数概率比：\n\n$$A_t(z)=\\log \\pi_T(\\hat{y}_t \\mid x,z,\\hat{y}_{<t})-\\log \\pi_S(\\hat{y}_t \\mid x,\\hat{y}_{<t})$$\n\n其中 $\\pi_T$ 与 $\\pi_S$ 分别是教师和学生在给定前缀下对采样 token 的概率。整段回答的更新写成加权似然：\n\n$$\\mathcal{L}(u,w)=-\\sum_t \\mathrm{sg}(w_t)\\log \\pi_S(u_t \\mid x,u_{<t})$$\n\n$\\mathrm{sg}$ 表示停止梯度。SFT 对应 $(u,w)=(a,1)$，即训练金标答案并给所有 token 正权重；OPD 对应 $(u,w)=(\\hat{y},\\mathrm{clip}(A(z)))$，监督序列来自学生采样，权重带正负号。这一形式说明 OPD 要同时解决两件事：从采样回答里找到可用答案，以及让教师给这个答案兼容的权重。\n\n### 2. 可达性、投影与兼容性\n\n作者把有用监督拆成三个依次成立的条件。可达性要求学生采样的回答里至少出现一次归一化后的金标答案；投影要求答案抽取器能从自由回答中还原出一个合法的短答案候选，并与金标答案精确匹配；兼容性要求教师在答案 token 上的净权重为正。三者是串联关系，任何一步失败，更新都无法作用到任务答案上。图 3 给出两个真实训练轨迹：HotpotQA 的回答里出现了正确候选，但两位教师只共同支持四个 token 中的一个；2Wiki 的八条采样回答都不含参考答案，投影只能返回错误候选，最终没有 token 被保留。这个框架也解释了为什么教师判断更准与学生更新更好可以分离。\n\n### 3. 匹配序列的梯度诊断与三类干预\n\n为了把兼容性失败与 SFT 对照，作者让两个目标在受控序列上比较梯度。梯度一致性定义为 $\\mathrm{GA}=\\cos(\\nabla\\mathcal{L}_{\\mathrm{OPD}},\\nabla\\mathcal{L}_{\\mathrm{SFT}})$，逐层 token 梯度一致性则衡量同一层内各 token 梯度是相互加强还是相互抵消。若 OPD 与 SFT 在完全相同的答案序列上仍有很大的梯度差距，差异来自教师权重；若差距大幅收缩，差异主要来自训练序列的选择。三类干预分别改动更新的不同部分：奖励重标定只改变权重量纲，投影只把评分序列换成抽取出的短答案，ASA-OPD 在投影后只保留两位教师都给出正优势的答案 token：\n\n$$m_t=\\mathbf{1}\\{A^{u}_{\\mathrm{evid}}(t)>0 \\wedge A^{u}_{\\mathrm{ans}}(t)>0\\}$$\n\n$$\\mathcal{L}_{\\mathrm{ASA}}=-\\sum_t \\mathrm{sg}(m_t A^{u}_{\\mathrm{evid}}(t))\\log \\pi_S(u_t \\mid x,u_{<t})$$\n\n抽取失败时用归一化参考答案作为训练时的候选，评估阶段不使用参考答案或抽取器。ASA 因此是由在线采样派生的投影蒸馏目标，不能当作原始采样 token 目标的无偏估计。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\n实验使用 Qwen3-14B 作为答案生成器，LoRA rank 8、alpha 16，训练池 5k 条、200 次更新，采样温度 1.0、top-p 0.95、top-k 20，回答上限 32 个新 token，指标为归一化 F1 与精确匹配（EM），主对照跑三个随机种子。HotpotQA 诊断集上仅答案教师达到 63.18±0.28 F1，证据+答案教师为 61.26±0.37；完整开发集上仅答案教师 69.33±0.33，证据+答案教师 67.28±0.29，三个种子全部胜出。2Wiki 上两者相差 +0.13 个点，MuSiQue 上证据+答案教师落后 2.72 个点。\n\n| 评测集 | 证据+答案 F1 | 仅答案 F1 | 差值（仅答案−证据+答案） |\n| --- | --- | --- | --- |\n| HotpotQA 诊断集 | 61.26 | **63.18** | +1.92 |\n| HotpotQA 完整开发集 | 67.28 | **69.33** | +2.05 |\n| 2Wiki 完整开发集 | **51.43** | 51.30 | −0.13 |\n| MuSiQue 完整开发集 | 35.72 | **38.44** | +2.72 |\n\n表中 HotpotQA 数据来自表 1，2Wiki 与 MuSiQue 来自图 1b，均为三 seed 均值。教师自身答得更准也不能解释这一反转：附录提示控制中，一个证据教师在自己的冻结输出上达到 93.1% F1，用它的打分训练出的学生只有 40.9% F1，教师答对与它是否提供好的 token 级监督是两件不同的事。换用 Llama-3.2-3B 的跨模型族对照得到相同格局：证据+答案相对仅答案在 HotpotQA 为 +0.05、2Wiki 为 +0.63、MuSiQue 为 −5.88 个点，直接答案监督在三个数据集上始终最强（66.28、47.09、38.00）。\n\n### 2. 机制诊断：监督在哪一步失效\n\n可达性与投影的实验直接统计学生八条采样回答。把回答上限从 32 个 token 放宽到 128 个 token，HotpotQA 上金标答案的出现率从 69.3% 升到 81.1%，合法短答案的抽取率从 71.4% 升到 82.6%，但精确抽取率只从 41.1% 升到 47.3%，仍有超过三分之一的样本拿不到与金标完全一致的短答案。QASC 的绝对分数随回答变长明显提高，证据+答案教师相对仅答案教师的优势在 32 和 128 token 两个长度上都保持在 3.76–4.07 个点，说明长度限制只解释绝对水平，不能解释教师排序。\n\n兼容性的证据来自 782 条精确匹配的训练轨迹。证据+答案教师在 60.36% 的样本中选中了正确答案，随机选择为 56.14%，差值为 4.22 个百分点，bootstrap 95% 置信区间为 [1.79, 6.65]，说明它确实能分辨哪个完整回答更好。但在 472 条选中正确回答的轨迹里，57.63% 的答案 span 获得负的净 OPD 权重，78.18% 的完整回答整体为负，89.42% 的负权重落在答案 span 之外。教师挑对了回答，普通 OPD 仍然压制其中大部分内容，惩罚主要来自周围的解释。\n\n共享答案序列的梯度实验把这一失效与 SFT 连起来。各目标训练自己的序列时，自由回答 OPD 与 SFT 的逐层梯度一致性差距为 35.9–58.0 个一致性点；让三个目标共同打分同一条归一化金标答案后，差距降到 0.4–2.2 个点，在四个数据集上收缩 93.8%–99.3%，每个数据集至少 36/37 层出现收缩（图 5）。等长 rollout 片段能消除 55.4%–82.4% 的标量差距，但其与 SFT 的最佳平均方向余弦只有 0.315/0.046/−0.038/0.088，远低于共享答案的 0.789/0.469/0.769/0.660。序列长度解释幅度，序列内容才决定更新方向。\n\n### 3. 干预实验与边界条件\n\n奖励重标定只改变 token 权重的尺度。把权重标准化后，完整证据 OPD 在 HotpotQA 上从 33.28% 升到 38.93% F1，仅答案 OPD 也从 49.91% 升到 53.99%，15.06 个点的教师差距没有消失；2Wiki 的 BM25 检索状态下完整证据 OPD 从 46.49% 升到 48.00%。优化量纲会影响训练，但不能解释教师排序。\n\n投影只改变被评分的序列。把自由回答替换为抽取出的短答案后，QASC 提升 45.68 个点，HotpotQA 与 2Wiki 分别下降 12.28 与 13.76 个点；当输出空间本来就与短答案匹配良好时，投影会丢掉有用的序列级监督。ASA-OPD 在投影后增加双教师一致性门：只有当证据+答案教师和仅答案教师都给同一答案 token 正优势时，才保留该 token 的证据奖励。在候选数与有效更新数匹配的条件下，答案感知门比随机门在 HotpotQA、2Wiki、MuSiQue 上分别高 14.21、14.62、7.37 个点，在 QASC 上低 1.65 个点。ASA 在 HotpotQA 与 2Wiki 上仍低于自由回答的完整证据 OPD，作者据此把它定位为机制干预，没有当作通用更优方法。\n\n边界检查提供了另一组对照：当金标证据直接用于训练重排器、由重排器决定学生看到哪些文档时，证据监督在三个完整开发集上都改善了下游问答，例如 2Wiki 的 hit-all@5 从 83.80 升到 97.15、MuSiQue 的 F1 从 43.53 升到 46.58。特权信息在直接确定训练目标时有效，经过采样、投影与 token 加权后则不一定。\n\n### 关键消融与边界分析\n\n- **答案空间的 token 选择比奖励尺度更关键**：标准化权重只带来 5–6 个点的局部改善且教师差距不变；ASA 相对随机门在三个开放答案数据集上提升 7.37–14.62 个点，保留哪些 token 比把权重调多大更重要。\n- **答案覆盖是必要条件而非充分条件**：32→128 token 使合法抽取率提高到 82.6%，HotpotQA 的 Extract-only 只从 58.8% 升到 59.3%，ASA 反而从 65.8% 降到 63.1%，更长的回答没有自动变成更好的训练信号。\n- **投影收益依赖输出空间**：QASC 的候选集合已经存在于题目中，投影大幅有利；开放答案的 HotpotQA 与 2Wiki 上投影损失 12–14 个点，说明投影规则需要与任务答案形式匹配。\n- **教师排序并不固定**：换成 Llama-3.2-3B 后，证据+答案在 2Wiki 略优、在 MuSiQue 明显更差；论文的稳定结论是证据特权不可靠、直接答案监督更强，教师之间的排序会随数据集变化。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **长回答与开放输出域存在投影缺口**：抽取器针对短答案设计，32→128 token 时精确抽取率只从 41.1% 升到 47.3%，仍有超过三分之一样本没有精确答案；在长文本生成、开放语料或多语言场景，投影规则需要重新设计，论文没有提供这部分证据。\n- **干预的适用范围有限**：投影在 QASC 提升 45.68 个点，却在 HotpotQA 与 2Wiki 分别下降 12.28 和 13.76 个点；ASA-OPD 在 QASC 也低于按保留率匹配的随机门。作者明确把 ASA 定位为短答案 RAG 的机制干预，实验集中在 Qwen3 与 Llama-3.2 两个模型族、200 次更新和 LoRA 适配。\n- **推断 · 最脆弱假设**：整套分析假设“正确答案对应一段可抽取的短 token 序列，教师对这段 token 的正负权重足以代表监督质量”。当答案由长推理链或连续评分 token 表达时，可达性与投影可能不再是最主要的瓶颈，兼容性权重也需要按新的输出结构重新定义。\n- **推断 · 可验证延伸方向**：在评分分布蒸馏中，可以对数字 token 或分数桶 token 复用同一套三步诊断：先测学生采样轨迹是否覆盖目标分数区间，再测抽取或归一化能否还原候选，最后比较教师在相同分数序列上的 token 级梯度与直接分布监督的一致性，从而判断期望分数监督与完整分布监督的差距来自序列还是权重。\n\n## Q6. 总结一下论文的主要内容\n\n论文用一个匹配良好的反例说明：在固定学生状态和训练预算后，给教师金标证据并不会稳定改善 OPD，HotpotQA 与 MuSiQue 上的学生 F1 反而下降。有用监督必须依次通过可达性、投影和兼容性，教师更会判断回答对错，并不保证它会给答案 token 有利的权重。作者用共享答案序列的梯度实验把 93.8%–99.3% 的 SFT–OPD 差距归因于训练序列内容，并用奖励重标定、答案空间投影和答案感知选择三类干预分别定位瓶颈，结论是特权信息只有在落到任务相关答案及其 token 更新时才产生价值。\n\n研究关联：Daily Research Digest 的研究三把 OPD 列为教师表征蒸馏的候选分支，并计划比较期望分数监督与完整分布监督。这篇论文处理 RAG 短答案，教师特权是金标证据而不是参考图像或 MOS，具体数值结论不能直接迁移到 IQA。可借用的是诊断协议：固定学生、输入和更新预算后，先看学生采样轨迹是否覆盖目标答案，再检查读出或投影能否还原候选，最后用共享目标序列的逐层梯度一致性比较不同教师信号；这套流程可以用来判断分布蒸馏多出的分布信息是否真正进入学生参数，以及教师在分数 token 上的权重是否支持目标分数。论文中“教师判断更准但 token 权重不兼容”的反例，也适合作为设计 IQA 蒸馏教师信号时的检查项。\n"</script></article><article class="paper-card" id="paper-3"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 3/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.36217v1" target="_blank" rel="noreferrer">AgriGym: Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations</a></h3><div class="paper-meta">版本：2611.36217v1 · Boyu.Luo, Yilun.Liu, Yanran.Tang, Ruihong.Qiu, Helen.Huang · Rerank：0.321</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.36217v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-3">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-3">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>AgriGym 把农业咨询改成多步取证交互，将答案与过程分开评分；Gemini 3.1 Flash-Lite 总分最高。</div><div class="paper-body" id="body-paper-3"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>农业咨询的典型场景是种植者上传叶片或果实照片并附一句描述，请专家判断病因并给出处理建议。专家通常先根据可见症状形成初步判断，再补充检查、检索相似病例或农学资料，排除其他可能原因后才下结论；视觉相似的症状可能来自病害、虫害、缺素或环境胁迫，单看一张图很难定论。现有农业基准大多把这件事写成静态问答：给定查询、图像、可选元数据和专家参考答案，模型生成一个回答，评测只看回答与参考是否一致，取证过程被完全隐藏。</p>
+<p>这带来三处瓶颈。单次作答无法区分“知道该看什么”与“碰巧答对”：模型只凭语言先验给出常见病害名，答案接近参考也拿分，但它没有检查图像细节、没有检索外部证据，评审无从判断建议是否站得住。答案正确也不等于过程可靠：农业建议包含诊断、原因解释和管理措施，模型即使认对病，也可能给出参考中明确不推荐的用药方案，只看最终答案会放过这类错误。取证路径还不唯一，按固定动作序列评分会误伤合理策略；不同专家可能先看图再查资料，也可能先检索相似病例再局部放大，这些路径都能得到可信结论，用动作匹配做金标准并不成立。</p>
+<p>论文因此把一次咨询改写为可执行的多步取证任务，并设计一套不依赖唯一动作序列、能把答案质量与过程可靠性分开的评审协议。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 农业多模态理解与咨询基准</h4>
+<p>这条路线把农业视觉语言任务做成静态数据集或问答基准。AgriBench (Zhou 与 Ryo, 2024) 构建分层农业多模态基准与 MM-LUCAS 数据集；AgMMU (Gauba et al., 2025) 从真实种植者与专家的交互中整理理解与推理题目，覆盖症状识别、物种与害虫辨认和管理说明；AgroBench (Shinoda et al., 2025) 用专家标注评估作物与病害类别的视觉问答；Agri-CM3 (Wang et al., 2025) 面向中文农业多级推理。与本文最接近的是 MIRAGE (Dongre et al., 2025)，它提供带用户查询、图像、元数据和专家回复的真实咨询案例；AgriGPT-VL (Yang et al., 2025) 与 AgriEval (Yan et al., 2026) 补充了视觉语言评测套件和开放式知识问答。</p>
+<ul>
+<li><strong>共同局限</strong>：评价对象是识别结果、领域知识或最终回复，缺少外部证据层和可执行动作，模型是否查过资料、看过图像细节无法从分数中看出。</li>
+<li><strong>本文差异</strong>：保留 MIRAGE-MMST 的原始查询、图像、元数据与参考答案，另加可执行环境、工具集、交互预算和提交协议，把同一条案例变成可记录动作与反馈的回合。</li>
+</ul>
+<h4>2. 工具使用与交互式 Agent 基准</h4>
+<p>ReAct (Yao et al., 2023) 让语言模型交替产生推理与动作，为工具型 Agent 提供了基本范式；AgentBench (Liu et al., 2024)、WebArena (Zhou et al., 2024) 和 AppWorld (Trivedi et al., 2024) 把评测放进可执行环境，检查任务是否完成或环境状态是否达到目标；GAIA2 (Froger et al., 2026) 支持异步环境定制，TRAJECT-Bench (He et al., 2026) 专门研究轨迹级评审。这些工作把评价从孤立输出推进到动作序列，但任务多为网页操作、API 调用或应用状态变更。</p>
+<ul>
+<li><strong>共同局限</strong>：工具主要用来改变环境或完成事务，成功标准是任务完成、状态正确或调用无误；工具执行正确并不保证收集到的证据支持最终结论。</li>
+<li><strong>本文差异</strong>：工具被定义为取证手段，评测目标是证据与开放式农业建议之间的一致性，允许多条有效路径，不要求固定动作序列。</li>
+</ul>
+<h4>3. 交互式医疗咨询评测</h4>
+<p>医疗领域已有面向多轮问诊和信息收集的基准。AI Hospital (Fan et al., 2025) 与 3MDBench (Sviridov et al., 2025) 模拟多轮临床交互，MATRIX (Lim et al., 2025) 强调安全导向的对话评估，MedDialogRubrics (Gong et al., 2026) 用细粒度评分表考察信息收集与诊断推理，说明交互过程本身值得单独评价。</p>
+<ul>
+<li><strong>共同局限</strong>：任务、环境和评价目标都在医学场景，重点在问诊安全、信息完整性或对话规范，不涉及农业图像症状与农学知识检索。</li>
+<li><strong>本文差异</strong>：AgriGym 面向农业开放咨询，要求模型在图像、外部知识和候选病因之间取证，并用分解评分区分答案与过程。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>AgriGym 的核心改动是把一次咨询写成有限回合的取证过程。任务 $\tau=(q,I,m,y^\star)$ 中，查询、图像和元数据对 Agent 可见，专家参考答案 $y^\star$ 只留给评审。环境每一步给出观测 $o_t$，Agent 从动作集合中选择 $a_t$；若 $a_t$ 是取证动作，环境执行对应工具并返回结构化反馈 $f_t$，回合继续；若 $a_t$ 是 submit_answer，Agent 输出最终建议并结束。评审拿到完整的“观测—动作—反馈—答案”轨迹，分别给答案质量和过程可靠性打分。整体结构见图 2：左侧对比静态问答与取证过程，中间是 Agent 与环境、工具集、知识库的交互，右侧是轨迹感知评审。</p>
+<p>$$a_t \in \mathcal{A}_{env} \cup \{\texttt{submit\_answer}\}, \qquad \mathcal{A}_{env} = \mathcal{A}_{vis} \cup \mathcal{A}_{ret} \cup \mathcal{A}_{sup}$$</p>
+<p>这里 $\mathcal{A}_{vis}$ 是图像检查与增强工具，$\mathcal{A}_{ret}$ 是外部知识检索工具，$\mathcal{A}_{sup}$ 是领域支持工具，三类动作共同构成取证空间；submit_answer 单独作为终止动作，不参与取证。</p>
+<h4>1. 三组工具构成的取证环境</h4>
+<p>视觉组包括元数据检查、裁剪、放大和画框标注，让 Agent 把注意力放到可疑区域，并能在后续步骤继续使用自己生成的视觉产物。检索组包括知识库搜索、视觉检索、多模态证据检索和按嵌入检索，返回候选证据，不直接给出标准答案。领域支持组包括问题分流、病害识别和管理建议查询，用来缩小候选病因范围、找到管理措施。所有工具输出都是观测，Agent 需要自己判断相关性；每一步还会记录当前假设、证据缺口、选择该工具的理由以及对返回证据的接受或拒绝，这些字段一并进入轨迹供评审检查。</p>
+<h4>2. 知识库与多模态检索</h4>
+<p>知识库由农业事实与多模态案例构成，每条条目 $e_i=(c_i,v_i,m_i)$ 包含文本内容、可选视觉引用和元数据，分别编码为文本与图像嵌入 $z_i^t$、$z_i^v$。给定检索文本 $r_t$ 和图像 $u_t$，检索器计算两类相似度并融合：</p>
+<p>$$s_i^{t}=\cos(\phi_t(r_t), z_i^{t}), \quad s_i^{v}=\cos(\phi_v(u_t), z_i^{v}), \quad s_i^{mm}=\mathrm{Fuse}(s_i^{t}, s_i^{v})$$</p>
+<p>$\phi_t$ 与 $\phi_v$ 分别是文本和图像编码器，$\mathrm{Fuse}$ 按 0.6 与 0.4 的权重加权，按融合分数返回前 K 条，默认 K=5。这些条目只是证据候选，Agent 要自己判断是否采用；知识库可以在不改动环境协议的情况下替换或扩充，论文另做了实体名重合与检索文本重合审计，检查知识库是否直接暴露参考答案。</p>
+<h4>3. 轨迹感知评审</h4>
+<p>评审不匹配动作序列，而是看轨迹是否支持最终建议。答案质量 $S_{ans}\in[0,4]$ 衡量建议与专家参考在主要识别、原因解释和管理决策上的一致程度；过程可靠性由四个子项相加：</p>
+<p>$$S_{proc}=S_{ground}+S_{traj}+S_{tool}+S_{vis}, \qquad S_{total}=S_{ans}+S_{proc}$$</p>
+<p>$S_{ground}\in[0,2]$ 检查最终主张是否由轨迹中的观测、工具输出或检索证据支撑，$S_{traj}\in[0,2]$ 检查动作序列是否有目的、能根据反馈调整，$S_{tool}\in[0,1]$ 惩罚重复、无关或格式错误的调用，$S_{vis}\in[0,1]$ 检查是否使用了与问题相关的图像证据。评审提示明确要求答案分与过程分分开判断：答案错误但取证合理、明确说明不确定性的轨迹仍可获得合理的过程分；答案看似正确但依赖弱证据或无关动作的轨迹会被扣分。运行时编排层只负责把观测、压缩后的历史摘要和可用动作拼成提示，解析并校验结构化动作，不替 Agent 选择工具或组织答案；多个回合可异步执行以提高吞吐。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36217v1-AgriGym-Benchmarking-Evidence-Grounded-Tool-Use-__crop-p4-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 4 页｜图 2 是 AgriGym 的整体结构：左侧对比静态问答与取证过程，中间是 Agent 通过视觉、检索和领域支持工具与环境交互，右侧轨迹感知评审分别给出答案分和过程分。读者可先借这张图建立“环境—轨迹—评审”的三段式流程。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>实验在 MIRAGE-MMST 测试集上进行，共 8,188 条咨询案例，每条包含用户查询、图像、元数据和专家参考答案。十个视觉语言 Agent 使用同一套工具、知识库、最多 5 步的交互预算和同一评分表，评审模型为 GPT-4o。指标包括答案质量 $S_{ans}$、过程可靠性 $S_{proc}$、总分 $S_{total}$ 和平均步数。</p>
+<p>表 2 的结果显示当前模型在两个维度上都还有明显空间。开源模型中 Qwen3-VL-8B-Instruct 表现最好，总分 4.73/10；GPT-4o 为 5.18/10；Gemini 3.1 Flash-Lite 在总分、答案质量和过程可靠性三项上均最高，分别为 7.03、2.63 和 4.41，同时平均只用 2.45 步，说明拿到高分并不需要耗尽交互预算。Gemma-3 与 Qwen3-VL 家族内部，参数量增大通常同时改善答案与过程分数；DeepSeek-VL2-Small 则只有 0.96/10，几乎全部子项接近下限。</p>
+<div class="tablewrap"><table><thead><tr><th>模型</th><th>$S_{total}$</th><th>$S_{ans}$</th><th>$S_{proc}$</th><th>平均步数</th></tr></thead><tbody><tr><td>DeepSeek-VL2-Small</td><td>0.96</td><td>0.15</td><td>0.81</td><td>5.00</td></tr><tr><td>Qwen3-VL-8B-Instruct</td><td>4.73</td><td>1.72</td><td>3.01</td><td>4.73</td></tr><tr><td>GPT-4o</td><td>5.18</td><td>1.70</td><td>3.48</td><td>3.66</td></tr><tr><td>Gemini 3.1 Flash-Lite</td><td><strong>7.03</strong></td><td><strong>2.63</strong></td><td><strong>4.41</strong></td><td><strong>2.45</strong></td></tr></tbody></table></div>
+<h4>2. 评审可靠性与答案-过程关系</h4>
+<p>评审本身经过两类检验。两位农业专家对分层抽取的 40 条轨迹独立打分，专家与 LLM 评审在总分、答案分和过程分上的 Spearman 相关系数分别为 0.871、0.903 和 0.815；两位专家之间的对应相关系数为 0.91、0.92 和 0.88。换用 Qwen3-VL-8B 重评 GPT-4o 与 Qwen3-VL-8B 的轨迹，Agent 排序不变，说明结论不依赖单一评审。在 Qwen3-VL-8B 生成的全部 8,188 条轨迹上，答案分与过程分的 Spearman 相关为 0.62；按 $S_{ans}\ge 3$ 与 $S_{proc}\ge 4$ 划分，18.10% 的轨迹在两个维度上判断不一致，其中 13.84% 是答案达标但过程不可靠，4.26% 是过程合理但答案不达标。8,188 条轨迹共出现 286 种不同的动作序列，说明环境没有把 Agent 逼进单一模式。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>静态检索与交互式取证</strong>：Qwen3-VL-4B-Instruct 上，无工具直接作答的答案分是 1.27，Top-5 静态 RAG 只提高到 1.31；完整 AgriGym 的答案分是 1.44、总分 4.42。只用检索工具时答案分反而最高（1.57），但过程分 2.74、总分 4.31，单看答案会高估“检索一次就作答”的策略。</li>
+<li><strong>工具组的互补性</strong>：只开视觉工具时视觉使用分 0.66，为各消融中最高，但总分只有 4.10；只开领域支持工具总分最低，为 3.41；完整工具集在证据支撑、轨迹质量、工具效率和视觉使用四项上更均衡，分别为 1.02、1.02、0.45、0.48。</li>
+<li><strong>步数预算</strong>：预算从 3 步增至 5 步，过程分从 2.63 升到 2.98、总分从 4.31 升到 4.42；继续增至 7 步只把平均步数拉到 6.04，总分停在 4.41，过程分回落到 2.86。增加交互长度本身不带来稳定收益。</li>
+<li><strong>GRPO 试训练</strong>：用评审各子项分数构造奖励对 Qwen3-VL-4B-Instruct 做 GRPO 微调，总分从 4.42 升到 4.61，答案分从 1.44 升到 1.74，工具效率从 0.45 升到 0.59，过程分却从 2.98 降到 2.87。标量奖励能改善结果导向行为，不一定改善证据支撑。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36217v1-AgriGym-Benchmarking-Evidence-Grounded-Tool-Use-__crop-p6-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 6 页｜表 2 汇总十个 Agent 的主实验结果。重点看 Gemini 3.1 Flash-Lite 一行：总分 7.03、答案分 2.63、过程分 4.41 均为最高，平均步数 2.45 却最少；与 Qwen3-VL-8B 的 4.73 和 DeepSeek-VL2-Small 的 0.96 相比，模型差距主要体现在过程分。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-01/2611.36217v1-AgriGym-Benchmarking-Evidence-Grounded-Tool-Use-__crop-p6-tab-3.png" alt="Table 3"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 3 · 第 6 页｜表 3 是 Qwen3-VL-4B-Instruct 上的静态基线与工具组消融。注意“只用检索”一行答案分 1.57 高于完整 AgriGym 的 1.44，但过程分和总分更低；完整工具集在四项过程子分上更均衡。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><p>论文承认的限制集中在三处。所有实验只在 MIRAGE-MMST 上运行，知识库、工具集和步数预算固定，换到其他作物、地区或证据源后结论是否保持未知，也没有在同一环境下测专家上限，分数缺少人类参照点。评审验证规模有限：两位农业专家评了 40 条分层轨迹，跨评审实验只覆盖两个 Agent 的部分轨迹，评审模型本身会带来分数校准差异。知识库泄漏审计只到实体名和词面重合层面，严格匹配下 35.15% 的测试样本与知识库共享物种或实体名称，Top-5 检索的参考答案词元召回率平均为 14.83%；这能说明知识库没有直接给出完整答案，但尚未排除语义或视觉近重复案例。</p>
+<ul>
+<li><strong>推断 · 最脆弱假设</strong>：假设“轨迹证据是否支持建议”可以由通用 LLM 评审在农业领域稳定判断，并且同一套评分表能跨作物、跨地区复用。区域性管理建议常有多种合理做法，一旦参考建议带地域条件，答案分与证据支撑分可能同时偏离真实质量。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：对轨迹做反事实扰动，例如删掉被引用的那条检索结果或替换成无关条目，观察证据支撑分是否相应下降；若分数不变，说明评审更多依赖答案表面正确性。这个检验成本低，也能迁移到其他 Agent 评测。</li>
+</ul>
+<p>GRPO 试训练还暴露出一个训练问题：当前奖励提高了答案分和工具效率，却没有提高过程分。后续可以尝试按子项分别归一化的多目标奖励，或把“证据缺口是否被填补”作为单独奖励信号，观察过程分能否随答案分一起改善。</p><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>AgriGym 把农业咨询从一次性回答改成可执行的多步取证任务，用三组工具和可替换知识库让 Agent 收集证据，再用轨迹感知评审把答案质量与过程可靠性分开评分。8,188 条 MIRAGE-MMST 案例上的结果显示，现有视觉语言 Agent 的过程分普遍偏低，Gemini 3.1 Flash-Lite 以 7.03/10 领先且平均只用 2.45 步；答案达标但过程不可靠的轨迹占 13.84%，说明结果导向评测会漏掉大量信息。论文的实质贡献是一套可复用的评测思路：不规定唯一动作路径，以证据是否支持最终建议为判断标准，并用分解分数暴露答案与过程的错配。</p>
+<p>与当前研究的关系：这篇论文属于 Agent 评测方法，与图像质量评估（IQA）的任务内容距离较远，但评测协议可以借用。R2 的多任务 IQA Agent harness 可参考三处做法：把工具按视觉检查、外部检索和领域支持分组并分别统计使用率，用于诊断 Agent 是否只会局部放大、却不会检索参考图像或质量知识；把结果分与过程分分开、允许多条合理轨迹，适合评价裁剪、放大、残差图等证据是否支持所给分数；专家一致性、跨评审一致性和答案-过程错配率这套验证流程，可用于检验自建评审的可靠性。需要保留的差异是，IQA 的最终输出是分数或排序，不是开放式建议，$S_{ans}$ 的评分表不能照搬；农业知识库也不适用于 IQA 数据。GRPO 试训练中“标量奖励提高答案却降低过程分”的观察，对 R2 的 Agent RL 奖励设计是一个直接的反例提示。</p></div><script type="application/json" id="md-paper-3">"# AgriGym: Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations\n\n- 原文：https://arxiv.org/abs/2611.36217v1\n- 版本：2611.36217v1\n\n## 📌 一句话速览\n\nAgriGym 把农业咨询改成多步取证交互，将答案与过程分开评分；Gemini 3.1 Flash-Lite 总分最高。\n\n## Q1. 这篇论文试图解决什么问题？\n\n农业咨询的典型场景是种植者上传叶片或果实照片并附一句描述，请专家判断病因并给出处理建议。专家通常先根据可见症状形成初步判断，再补充检查、检索相似病例或农学资料，排除其他可能原因后才下结论；视觉相似的症状可能来自病害、虫害、缺素或环境胁迫，单看一张图很难定论。现有农业基准大多把这件事写成静态问答：给定查询、图像、可选元数据和专家参考答案，模型生成一个回答，评测只看回答与参考是否一致，取证过程被完全隐藏。\n\n这带来三处瓶颈。单次作答无法区分“知道该看什么”与“碰巧答对”：模型只凭语言先验给出常见病害名，答案接近参考也拿分，但它没有检查图像细节、没有检索外部证据，评审无从判断建议是否站得住。答案正确也不等于过程可靠：农业建议包含诊断、原因解释和管理措施，模型即使认对病，也可能给出参考中明确不推荐的用药方案，只看最终答案会放过这类错误。取证路径还不唯一，按固定动作序列评分会误伤合理策略；不同专家可能先看图再查资料，也可能先检索相似病例再局部放大，这些路径都能得到可信结论，用动作匹配做金标准并不成立。\n\n论文因此把一次咨询改写为可执行的多步取证任务，并设计一套不依赖唯一动作序列、能把答案质量与过程可靠性分开的评审协议。\n\n## Q2. 有哪些相关研究？\n\n### 1. 农业多模态理解与咨询基准\n\n这条路线把农业视觉语言任务做成静态数据集或问答基准。AgriBench (Zhou 与 Ryo, 2024) 构建分层农业多模态基准与 MM-LUCAS 数据集；AgMMU (Gauba et al., 2025) 从真实种植者与专家的交互中整理理解与推理题目，覆盖症状识别、物种与害虫辨认和管理说明；AgroBench (Shinoda et al., 2025) 用专家标注评估作物与病害类别的视觉问答；Agri-CM3 (Wang et al., 2025) 面向中文农业多级推理。与本文最接近的是 MIRAGE (Dongre et al., 2025)，它提供带用户查询、图像、元数据和专家回复的真实咨询案例；AgriGPT-VL (Yang et al., 2025) 与 AgriEval (Yan et al., 2026) 补充了视觉语言评测套件和开放式知识问答。\n\n- **共同局限**：评价对象是识别结果、领域知识或最终回复，缺少外部证据层和可执行动作，模型是否查过资料、看过图像细节无法从分数中看出。\n- **本文差异**：保留 MIRAGE-MMST 的原始查询、图像、元数据与参考答案，另加可执行环境、工具集、交互预算和提交协议，把同一条案例变成可记录动作与反馈的回合。\n\n### 2. 工具使用与交互式 Agent 基准\n\nReAct (Yao et al., 2023) 让语言模型交替产生推理与动作，为工具型 Agent 提供了基本范式；AgentBench (Liu et al., 2024)、WebArena (Zhou et al., 2024) 和 AppWorld (Trivedi et al., 2024) 把评测放进可执行环境，检查任务是否完成或环境状态是否达到目标；GAIA2 (Froger et al., 2026) 支持异步环境定制，TRAJECT-Bench (He et al., 2026) 专门研究轨迹级评审。这些工作把评价从孤立输出推进到动作序列，但任务多为网页操作、API 调用或应用状态变更。\n\n- **共同局限**：工具主要用来改变环境或完成事务，成功标准是任务完成、状态正确或调用无误；工具执行正确并不保证收集到的证据支持最终结论。\n- **本文差异**：工具被定义为取证手段，评测目标是证据与开放式农业建议之间的一致性，允许多条有效路径，不要求固定动作序列。\n\n### 3. 交互式医疗咨询评测\n\n医疗领域已有面向多轮问诊和信息收集的基准。AI Hospital (Fan et al., 2025) 与 3MDBench (Sviridov et al., 2025) 模拟多轮临床交互，MATRIX (Lim et al., 2025) 强调安全导向的对话评估，MedDialogRubrics (Gong et al., 2026) 用细粒度评分表考察信息收集与诊断推理，说明交互过程本身值得单独评价。\n\n- **共同局限**：任务、环境和评价目标都在医学场景，重点在问诊安全、信息完整性或对话规范，不涉及农业图像症状与农学知识检索。\n- **本文差异**：AgriGym 面向农业开放咨询，要求模型在图像、外部知识和候选病因之间取证，并用分解评分区分答案与过程。\n\n## Q3. 论文如何解决这个问题？\n\nAgriGym 的核心改动是把一次咨询写成有限回合的取证过程。任务 $\\tau=(q,I,m,y^\\star)$ 中，查询、图像和元数据对 Agent 可见，专家参考答案 $y^\\star$ 只留给评审。环境每一步给出观测 $o_t$，Agent 从动作集合中选择 $a_t$；若 $a_t$ 是取证动作，环境执行对应工具并返回结构化反馈 $f_t$，回合继续；若 $a_t$ 是 submit_answer，Agent 输出最终建议并结束。评审拿到完整的“观测—动作—反馈—答案”轨迹，分别给答案质量和过程可靠性打分。整体结构见图 2：左侧对比静态问答与取证过程，中间是 Agent 与环境、工具集、知识库的交互，右侧是轨迹感知评审。\n\n$$a_t \\in \\mathcal{A}_{env} \\cup \\{\\texttt{submit\\_answer}\\}, \\qquad \\mathcal{A}_{env} = \\mathcal{A}_{vis} \\cup \\mathcal{A}_{ret} \\cup \\mathcal{A}_{sup}$$\n\n这里 $\\mathcal{A}_{vis}$ 是图像检查与增强工具，$\\mathcal{A}_{ret}$ 是外部知识检索工具，$\\mathcal{A}_{sup}$ 是领域支持工具，三类动作共同构成取证空间；submit_answer 单独作为终止动作，不参与取证。\n\n### 1. 三组工具构成的取证环境\n\n视觉组包括元数据检查、裁剪、放大和画框标注，让 Agent 把注意力放到可疑区域，并能在后续步骤继续使用自己生成的视觉产物。检索组包括知识库搜索、视觉检索、多模态证据检索和按嵌入检索，返回候选证据，不直接给出标准答案。领域支持组包括问题分流、病害识别和管理建议查询，用来缩小候选病因范围、找到管理措施。所有工具输出都是观测，Agent 需要自己判断相关性；每一步还会记录当前假设、证据缺口、选择该工具的理由以及对返回证据的接受或拒绝，这些字段一并进入轨迹供评审检查。\n\n### 2. 知识库与多模态检索\n\n知识库由农业事实与多模态案例构成，每条条目 $e_i=(c_i,v_i,m_i)$ 包含文本内容、可选视觉引用和元数据，分别编码为文本与图像嵌入 $z_i^t$、$z_i^v$。给定检索文本 $r_t$ 和图像 $u_t$，检索器计算两类相似度并融合：\n\n$$s_i^{t}=\\cos(\\phi_t(r_t), z_i^{t}), \\quad s_i^{v}=\\cos(\\phi_v(u_t), z_i^{v}), \\quad s_i^{mm}=\\mathrm{Fuse}(s_i^{t}, s_i^{v})$$\n\n$\\phi_t$ 与 $\\phi_v$ 分别是文本和图像编码器，$\\mathrm{Fuse}$ 按 0.6 与 0.4 的权重加权，按融合分数返回前 K 条，默认 K=5。这些条目只是证据候选，Agent 要自己判断是否采用；知识库可以在不改动环境协议的情况下替换或扩充，论文另做了实体名重合与检索文本重合审计，检查知识库是否直接暴露参考答案。\n\n### 3. 轨迹感知评审\n\n评审不匹配动作序列，而是看轨迹是否支持最终建议。答案质量 $S_{ans}\\in[0,4]$ 衡量建议与专家参考在主要识别、原因解释和管理决策上的一致程度；过程可靠性由四个子项相加：\n\n$$S_{proc}=S_{ground}+S_{traj}+S_{tool}+S_{vis}, \\qquad S_{total}=S_{ans}+S_{proc}$$\n\n$S_{ground}\\in[0,2]$ 检查最终主张是否由轨迹中的观测、工具输出或检索证据支撑，$S_{traj}\\in[0,2]$ 检查动作序列是否有目的、能根据反馈调整，$S_{tool}\\in[0,1]$ 惩罚重复、无关或格式错误的调用，$S_{vis}\\in[0,1]$ 检查是否使用了与问题相关的图像证据。评审提示明确要求答案分与过程分分开判断：答案错误但取证合理、明确说明不确定性的轨迹仍可获得合理的过程分；答案看似正确但依赖弱证据或无关动作的轨迹会被扣分。运行时编排层只负责把观测、压缩后的历史摘要和可用动作拼成提示，解析并校验结构化动作，不替 Agent 选择工具或组织答案；多个回合可异步执行以提高吞吐。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\n实验在 MIRAGE-MMST 测试集上进行，共 8,188 条咨询案例，每条包含用户查询、图像、元数据和专家参考答案。十个视觉语言 Agent 使用同一套工具、知识库、最多 5 步的交互预算和同一评分表，评审模型为 GPT-4o。指标包括答案质量 $S_{ans}$、过程可靠性 $S_{proc}$、总分 $S_{total}$ 和平均步数。\n\n表 2 的结果显示当前模型在两个维度上都还有明显空间。开源模型中 Qwen3-VL-8B-Instruct 表现最好，总分 4.73/10；GPT-4o 为 5.18/10；Gemini 3.1 Flash-Lite 在总分、答案质量和过程可靠性三项上均最高，分别为 7.03、2.63 和 4.41，同时平均只用 2.45 步，说明拿到高分并不需要耗尽交互预算。Gemma-3 与 Qwen3-VL 家族内部，参数量增大通常同时改善答案与过程分数；DeepSeek-VL2-Small 则只有 0.96/10，几乎全部子项接近下限。\n\n| 模型 | $S_{total}$ | $S_{ans}$ | $S_{proc}$ | 平均步数 |\n| --- | --- | --- | --- | --- |\n| DeepSeek-VL2-Small | 0.96 | 0.15 | 0.81 | 5.00 |\n| Qwen3-VL-8B-Instruct | 4.73 | 1.72 | 3.01 | 4.73 |\n| GPT-4o | 5.18 | 1.70 | 3.48 | 3.66 |\n| Gemini 3.1 Flash-Lite | **7.03** | **2.63** | **4.41** | **2.45** |\n\n### 2. 评审可靠性与答案-过程关系\n\n评审本身经过两类检验。两位农业专家对分层抽取的 40 条轨迹独立打分，专家与 LLM 评审在总分、答案分和过程分上的 Spearman 相关系数分别为 0.871、0.903 和 0.815；两位专家之间的对应相关系数为 0.91、0.92 和 0.88。换用 Qwen3-VL-8B 重评 GPT-4o 与 Qwen3-VL-8B 的轨迹，Agent 排序不变，说明结论不依赖单一评审。在 Qwen3-VL-8B 生成的全部 8,188 条轨迹上，答案分与过程分的 Spearman 相关为 0.62；按 $S_{ans}\\ge 3$ 与 $S_{proc}\\ge 4$ 划分，18.10% 的轨迹在两个维度上判断不一致，其中 13.84% 是答案达标但过程不可靠，4.26% 是过程合理但答案不达标。8,188 条轨迹共出现 286 种不同的动作序列，说明环境没有把 Agent 逼进单一模式。\n\n### 关键消融与边界分析\n\n- **静态检索与交互式取证**：Qwen3-VL-4B-Instruct 上，无工具直接作答的答案分是 1.27，Top-5 静态 RAG 只提高到 1.31；完整 AgriGym 的答案分是 1.44、总分 4.42。只用检索工具时答案分反而最高（1.57），但过程分 2.74、总分 4.31，单看答案会高估“检索一次就作答”的策略。\n- **工具组的互补性**：只开视觉工具时视觉使用分 0.66，为各消融中最高，但总分只有 4.10；只开领域支持工具总分最低，为 3.41；完整工具集在证据支撑、轨迹质量、工具效率和视觉使用四项上更均衡，分别为 1.02、1.02、0.45、0.48。\n- **步数预算**：预算从 3 步增至 5 步，过程分从 2.63 升到 2.98、总分从 4.31 升到 4.42；继续增至 7 步只把平均步数拉到 6.04，总分停在 4.41，过程分回落到 2.86。增加交互长度本身不带来稳定收益。\n- **GRPO 试训练**：用评审各子项分数构造奖励对 Qwen3-VL-4B-Instruct 做 GRPO 微调，总分从 4.42 升到 4.61，答案分从 1.44 升到 1.74，工具效率从 0.45 升到 0.59，过程分却从 2.98 降到 2.87。标量奖励能改善结果导向行为，不一定改善证据支撑。\n\n## Q5. 有什么可以进一步探索的点？\n\n论文承认的限制集中在三处。所有实验只在 MIRAGE-MMST 上运行，知识库、工具集和步数预算固定，换到其他作物、地区或证据源后结论是否保持未知，也没有在同一环境下测专家上限，分数缺少人类参照点。评审验证规模有限：两位农业专家评了 40 条分层轨迹，跨评审实验只覆盖两个 Agent 的部分轨迹，评审模型本身会带来分数校准差异。知识库泄漏审计只到实体名和词面重合层面，严格匹配下 35.15% 的测试样本与知识库共享物种或实体名称，Top-5 检索的参考答案词元召回率平均为 14.83%；这能说明知识库没有直接给出完整答案，但尚未排除语义或视觉近重复案例。\n\n- **推断 · 最脆弱假设**：假设“轨迹证据是否支持建议”可以由通用 LLM 评审在农业领域稳定判断，并且同一套评分表能跨作物、跨地区复用。区域性管理建议常有多种合理做法，一旦参考建议带地域条件，答案分与证据支撑分可能同时偏离真实质量。\n- **推断 · 可验证延伸方向**：对轨迹做反事实扰动，例如删掉被引用的那条检索结果或替换成无关条目，观察证据支撑分是否相应下降；若分数不变，说明评审更多依赖答案表面正确性。这个检验成本低，也能迁移到其他 Agent 评测。\n\nGRPO 试训练还暴露出一个训练问题：当前奖励提高了答案分和工具效率，却没有提高过程分。后续可以尝试按子项分别归一化的多目标奖励，或把“证据缺口是否被填补”作为单独奖励信号，观察过程分能否随答案分一起改善。\n\n## Q6. 总结一下论文的主要内容\n\nAgriGym 把农业咨询从一次性回答改成可执行的多步取证任务，用三组工具和可替换知识库让 Agent 收集证据，再用轨迹感知评审把答案质量与过程可靠性分开评分。8,188 条 MIRAGE-MMST 案例上的结果显示，现有视觉语言 Agent 的过程分普遍偏低，Gemini 3.1 Flash-Lite 以 7.03/10 领先且平均只用 2.45 步；答案达标但过程不可靠的轨迹占 13.84%，说明结果导向评测会漏掉大量信息。论文的实质贡献是一套可复用的评测思路：不规定唯一动作路径，以证据是否支持最终建议为判断标准，并用分解分数暴露答案与过程的错配。\n\n与当前研究的关系：这篇论文属于 Agent 评测方法，与图像质量评估（IQA）的任务内容距离较远，但评测协议可以借用。R2 的多任务 IQA Agent harness 可参考三处做法：把工具按视觉检查、外部检索和领域支持分组并分别统计使用率，用于诊断 Agent 是否只会局部放大、却不会检索参考图像或质量知识；把结果分与过程分分开、允许多条合理轨迹，适合评价裁剪、放大、残差图等证据是否支持所给分数；专家一致性、跨评审一致性和答案-过程错配率这套验证流程，可用于检验自建评审的可靠性。需要保留的差异是，IQA 的最终输出是分数或排序，不是开放式建议，$S_{ans}$ 的评分表不能照搬；农业知识库也不适用于 IQA 数据。GRPO 试训练中“标量奖励提高答案却降低过程分”的观察，对 R2 的 Agent RL 奖励设计是一个直接的反例提示。\n"</script></article></section></main><div class="app-bar" role="region" aria-label="阅读工具栏"><input id="kw-input" type="search" placeholder="关键词高亮（空格分隔）"><label><input id="kw-filter" type="checkbox"> 仅看匹配</label><button type="button" id="btn-toggle-all">全部折叠</button><button type="button" id="btn-theme">🌙 深色</button><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div><div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div><div class="toast" id="toast"></div><script src="../../static/katex/katex.min.js"></script><script src="../../static/katex/auto-render.min.js"></script><script>
+(function() {
+  // 1. Theme restore & toggle
+  const savedTheme = localStorage.getItem('digest_theme') || 'light';
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  const themeBtn = document.getElementById('btn-theme');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('digest_theme', next);
+      syncThemeLabel();
+    });
+  }
+
+  // 2. Offline KaTeX math rendering
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false,
+    });
+  }
+
+  // 3. Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  // 4. Copy Markdown buttons
+  document.querySelectorAll('.btn-copy-md').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-md-id');
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      try {
+        const md = JSON.parse(el.textContent || '""');
+        await navigator.clipboard.writeText(md);
+        showToast('已复制完整 Q1–Q6 Markdown ✓');
+      } catch (e) {
+        showToast('复制失败，请手动选择');
+      }
+    });
+  });
+
+  // 5. Fold / unfold single & all papers
+  document.querySelectorAll('.btn-toggle-paper').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-target') || '');
+      if (!target) return;
+      const collapsed = target.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展开深读' : '折叠';
+    });
+  });
+  const toggleAllBtn = document.getElementById('btn-toggle-all');
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const bodies = Array.from(document.querySelectorAll('.paper-body'));
+      const anyOpen = bodies.some((b) => !b.classList.contains('collapsed'));
+      bodies.forEach((b) => {
+        b.classList.toggle('collapsed', anyOpen);
+        const btn = document.querySelector(`.btn-toggle-paper[data-target="${b.id}"]`);
+        if (btn) btn.textContent = anyOpen ? '展开深读' : '折叠';
+      });
+      toggleAllBtn.textContent = anyOpen ? '全部展开' : '全部折叠';
+    });
+  }
+
+  // 6. Image lightbox zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll('.vis-img-wrap img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  }
+
+  // 7. Cool Papers style multi-keyword highlight & filter (skips KaTeX DOM nodes)
+  const kwInput = document.getElementById('kw-input');
+  const kwFilter = document.getElementById('kw-filter');
+  function clearHighlights(root) {
+    root.querySelectorAll('mark.kw-hl').forEach((m) => {
+      m.replaceWith(document.createTextNode(m.textContent || ''));
+    });
+    root.normalize();
+  }
+  function highlightNode(root, regex) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || p.closest('.katex, script, style, code, pre, mark')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(text)) continue;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'kw-hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+        if (!m[0].length) break;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  function applySearch() {
+    const main = document.querySelector('main');
+    if (!main || !kwInput) return;
+    clearHighlights(main);
+    const terms = kwInput.value.trim().split(/\s+/).filter((t) => t.length >= 2);
+    const onlyMatch = kwFilter && kwFilter.checked;
+    const cards = Array.from(document.querySelectorAll('.brief-item, .paper-card'));
+    if (!terms.length) {
+      cards.forEach((c) => c.classList.remove('hidden-by-filter'));
+      return;
+    }
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(escaped.join('|'), 'gi');
+    cards.forEach((card) => {
+      const hay = (card.textContent || '').toLowerCase();
+      const matched = terms.some((t) => hay.includes(t.toLowerCase()));
+      card.classList.toggle('hidden-by-filter', Boolean(onlyMatch && !matched));
+      if (matched) highlightNode(card, re);
+    });
+  }
+  if (kwInput) kwInput.addEventListener('input', applySearch);
+  if (kwFilter) kwFilter.addEventListener('change', applySearch);
+
+  // 8. Date switcher
+  const dateSel = document.getElementById('date-select');
+  if (dateSel) {
+    dateSel.addEventListener('change', () => {
+      window.location.href = '../../digest/' + encodeURIComponent(dateSel.value) + '/index.html';
+    });
+  }
+})();
+</script></body></html>

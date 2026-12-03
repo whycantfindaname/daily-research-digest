@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Research Digest · 2026-12-03 论文精读日报</title><link rel="stylesheet" href="static/katex/katex.min.css"><style>
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-hover: #f0f7f2;
+  --text: #2c313a;
+  --text-strong: #111827;
+  --muted: #666d78;
+  --border: #e5e7eb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --title: #258540;
+  --q-red: #c62828;
+  --q-border: #f3d4d4;
+  --accent: #e67e00;
+  --table-head: #f3f4f6;
+  --table-stripe: #fafafa;
+  --code-bg: #f1f5f9;
+  --code-fg: #b91c1c;
+  --mark-bg: #fef08a;
+  --mark-fg: #111827;
+  --bar-bg: rgba(255, 255, 255, 0.94);
+}
+[data-theme="dark"] {
+  --bg: #101318;
+  --surface: #181c23;
+  --surface-2: #1f2530;
+  --surface-hover: #222c28;
+  --text: #d8dee9;
+  --text-strong: #f3f4f6;
+  --muted: #9aa3b2;
+  --border: #2c3340;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --title: #4ade80;
+  --q-red: #f87171;
+  --q-border: #4a2a2d;
+  --accent: #fb923c;
+  --table-head: #222833;
+  --table-stripe: #1c212a;
+  --code-bg: #242b38;
+  --code-fg: #fca5a5;
+  --mark-bg: #854d0e;
+  --mark-fg: #fef9c3;
+  --bar-bg: rgba(24, 28, 35, 0.94);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.82 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  padding-bottom: 112px;
+}
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--title); outline-offset: 2px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1020px; margin: auto; padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px; color: var(--title); text-decoration: none;
+}
+.brand-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.date-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date-select {
+  background: var(--surface); color: var(--text-strong); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.nav-pill {
+  font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.nav-pill:hover { color: var(--title); border-color: var(--title); }
+main { max-width: 1020px; margin: 20px auto 0; padding: 0 18px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 24px; color: var(--text-strong); line-height: 1.3; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: #e8f5ec; color: #166534;
+}
+[data-theme="dark"] .status-pill { background: #143624; color: #86efac; }
+.status-pill.partial { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .status-pill.partial { background: #3d2c10; color: #fcd34d; }
+.sec-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.sec-header h2 { margin: 0; font-size: 19px; color: var(--text-strong); }
+.sec-sub { font-size: 13px; color: var(--muted); }
+.topic-legend {
+  margin: -4px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-size: 12.8px; color: var(--muted);
+}
+.topic-legend summary {
+  cursor: pointer; font-weight: 600; color: var(--text); list-style: none;
+  display: inline-flex; align-items: center; gap: 6px; user-select: none;
+}
+.topic-legend summary::-webkit-details-marker { display: none; }
+.topic-legend summary::after { content: "▾"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.topic-legend[open] summary::after { transform: rotate(180deg); }
+.topic-legend-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+}
+.topic-legend-item { display: flex; align-items: baseline; gap: 7px; line-height: 1.5; }
+.topic-legend-item span:last-child { color: var(--text); }
+.brief-list { display: flex; flex-direction: column; gap: 11px; }
+.brief-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.brief-item.is-deep {
+  border-left: 3.5px solid var(--title);
+  background: linear-gradient(90deg, rgba(37, 133, 64, 0.035) 0%, var(--surface) 22%);
+}
+[data-theme="dark"] .brief-item.is-deep {
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.06) 0%, var(--surface) 22%);
+}
+.brief-item:hover { border-color: var(--title); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+.brief-rank { flex-shrink: 0; padding-top: 2px; }
+.brief-main { flex: 1; min-width: 0; }
+.brief-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.brief-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+.btn-brief {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
+  text-decoration: none; line-height: 1.4; transition: border-color .15s, color .15s, background-color .15s;
+}
+.btn-brief:hover { border-color: var(--title); color: var(--title); background: var(--surface-hover); }
+.btn-brief-deep {
+  background: #e8f5ec; border-color: #b7e4c7; color: #166534;
+}
+.btn-brief-deep:hover { background: #dcfce7; border-color: var(--title); color: #14532d; }
+[data-theme="dark"] .btn-brief-deep { background: #143624; border-color: #22543d; color: #86efac; }
+.brief-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.brief-score { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.rank-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+}
+.brief-item.is-deep .rank-num { background: var(--title); color: #fff; border-color: var(--title); }
+.brief-title {
+  font-weight: 650; font-size: 15.5px; color: var(--title); text-decoration: none;
+  line-height: 1.44; overflow-wrap: anywhere;
+}
+.brief-title:hover { text-decoration: underline; }
+.brief-summary { margin: 8px 0 0; font-size: 14px; color: var(--text); line-height: 1.68; max-width: 78ch; }
+.paper-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; vertical-align: middle; white-space: nowrap;
+}
+.badge-deep { background: #dcfce7; color: #166534; }
+.badge-high { background: #fee2e2; color: #991b1b; }
+.badge-mid { background: #fef3c7; color: #92400e; }
+.badge-low { background: #f3f4f6; color: #4b5563; }
+.badge-topic { background: #e0f2fe; color: #075985; }
+.badge-vis-method { background: #dcfce7; color: #166534; }
+.badge-vis-exp { background: #dbeafe; color: #1e40af; }
+[data-theme="dark"] .badge-deep { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-high { background: #451a1a; color: #fca5a5; }
+[data-theme="dark"] .badge-mid { background: #3d2c10; color: #fcd34d; }
+[data-theme="dark"] .badge-low { background: #272d38; color: #9aa3b2; }
+[data-theme="dark"] .badge-topic { background: #172d44; color: #7dd3fc; }
+[data-theme="dark"] .badge-vis-method { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-vis-exp { background: #172554; color: #93c5fd; }
+.act-link {
+  font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+  padding: 1px 6px; border-radius: 5px;
+}
+.act-link:hover { text-decoration: underline; background: rgba(230, 126, 0, 0.08); }
+
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 26px; margin: 18px 0; box-shadow: var(--shadow);
+  scroll-margin-top: 66px;
+}
+.paper-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.paper-title { margin: 4px 0 8px; font-size: 20px; line-height: 1.4; color: var(--title); }
+.paper-title a { color: inherit; text-decoration: none; }
+.paper-title a:hover { text-decoration: underline; }
+.paper-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.paper-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-mini {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-mini:hover { border-color: var(--title); color: var(--title); }
+.one-liner-box {
+  margin: 14px 0 10px; padding: 11px 15px; border-radius: 9px;
+  background: var(--surface-2); border-left: 3.5px solid var(--title);
+  font-size: 14.8px; color: var(--text-strong); line-height: 1.65;
+}
+.paper-body.collapsed { display: none; }
+.q-heading {
+  color: var(--q-red); font-size: 17.5px; font-weight: 700;
+  margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--q-border);
+}
+.paper-body h3, .paper-body h4 {
+  color: var(--text-strong); font-size: 15.5px; margin: 16px 0 8px;
+}
+.paper-body p { margin: 8px 0; }
+.paper-body ul, .paper-body ol { padding-left: 22px; margin: 8px 0; }
+.paper-body li { margin: 6px 0; }
+.paper-body strong { color: var(--text-strong); }
+.paper-body code {
+  background: var(--code-bg); color: var(--code-fg);
+  padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.paper-body pre {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px;
+}
+.paper-body pre code { background: none; color: inherit; padding: 0; }
+.paper-body blockquote {
+  margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--title);
+  background: var(--surface-2); color: var(--muted); border-radius: 0 6px 6px 0;
+}
+.math-block { overflow-x: auto; padding: 6px 0; text-align: center; }
+.tablewrap {
+  overflow-x: auto; margin: 14px 0; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+th { background: var(--table-head); color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: var(--table-stripe); }
+tbody tr:hover { background: var(--surface-hover); }
+
+.vis-figure {
+  margin: 16px 0; padding: 12px; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+[data-theme="dark"] .vis-figure { background: #1d222b; }
+.vis-img-wrap {
+  background: #ffffff; border-radius: 6px; padding: 6px; text-align: center;
+  cursor: zoom-in;
+}
+.vis-img-wrap img {
+  display: block; max-width: 100%; max-height: 620px; width: auto; height: auto;
+  margin: auto; border-radius: 4px;
+}
+.vis-cap {
+  margin-top: 9px; font-size: 13.2px; color: var(--muted); line-height: 1.55;
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+.app-bar {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: var(--bar-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); flex-wrap: nowrap; white-space: nowrap;
+}
+.app-bar input[type="search"] {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; width: 200px; outline: none;
+}
+.app-bar input[type="search"]:focus { border-color: var(--title); }
+.app-bar label { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.app-bar button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.app-bar button:hover { border-color: var(--title); color: var(--title); }
+mark.kw-hl { background: var(--mark-bg); color: var(--mark-fg); padding: 0 2px; border-radius: 3px; }
+.hidden-by-filter { display: none !important; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.85);
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 8px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.toast {
+  position: fixed; top: 64px; right: 20px; z-index: 90;
+  background: var(--title); color: #fff; padding: 8px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0; transform: translateY(-8px); transition: all .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.archive-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.archive-card:hover { border-color: var(--title); transform: translateY(-1px); }
+@media (max-width: 680px) {
+  main { padding: 0 10px; }
+  .hero, .paper-card { padding: 15px 14px; }
+  .paper-title { font-size: 17.5px; }
+  .brief-item { padding: 12px 13px; gap: 10px; }
+  .brief-top { flex-direction: column; gap: 8px; }
+  .paper-card-head { flex-direction: column; gap: 10px; }
+  .brief-summary { max-width: none; }
+  .app-bar { border-radius: 14px; bottom: 8px; padding: 6px 10px; gap: 6px; flex-wrap: wrap; white-space: normal; }
+  .app-bar input[type="search"] { width: 130px; }
+}
+</style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">📚 Daily Research Digest Digest <span class="brand-sub">Cool Papers 精读版</span></a><div class="date-nav"><select id="date-select" class="date-select" aria-label="切换日报日期"><option value="2026-12-03" selected>2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-29">2026-11-29</option></select><a class="nav-pill" href="#brief">精简速览</a><a class="nav-pill" href="#deep">精选深读</a><a class="nav-pill" href="archive/index.html">全部归档</a></div></div></header><main><section class="hero"><h1>Daily Research Digest · 2026-12-03 论文精读日报</h1><div class="hero-meta"><span class="status-pill partial">部分完成（精选深读 3/3 已全部完成；部分上游候选/源留待续扫）</span><span>扫描候选 1637 篇 · 精简速览 10 篇 · 精选深读 3 篇</span></div></section><section id="brief"><div class="sec-header"><h2>📌 精简速览（Top 10 相关论文）</h2><span class="sec-sub">按相关性从高到低排序 · 标 ★ 项下方附完整 Q1–Q6 图文深读</span></div><details class="topic-legend"><summary>标签说明：当日命中 5 个研究主题（点击展开完整含义）</summary><div class="topic-legend-grid"><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1">细粒度 IQA</span><span>细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1.a">参考、锚点与关系标尺</span><span>图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2">多任务 IQA 智能代理</span><span>图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2.a">视觉工具与主动感知能力</span><span>围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3.b">推理即表征</span><span>推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务…</span></div></div></details><div class="brief-list"><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">1</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00772v1" target="_blank" rel="noreferrer">When the Trace Is the Memory: Revising Stale Visual Reasoning Without Forgetting</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00772v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-1">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务下是否成立。（配置键：R3.b）">推理即表征</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span></div><p class="brief-summary">ReX 用总效应似然对比免训练地淘汰过时推理、保留未变帧记忆，配对准确率较单纯重推高 4.4–4.5 个百分点。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">2</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00451v1" target="_blank" rel="noreferrer">BlurQuery: Blur in Physical Pixels as an Acquisition Test for Vision Models</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00451v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-2">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><p class="brief-summary">从单张图像预测以物理像素为单位的稠密模糊图，零样本跨染色与扫描仪迁移阈值，并把模糊图读成下游模型预测的可信度图。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">3</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00307v1" target="_blank" rel="noreferrer">Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00307v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-3">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><p class="brief-summary">论文提出渲染归因：用一次彩色 id 渲染把每个渲染像素追回绘制它的代码，匹配参考元素并逐元素打分，再以元素级学分改写 GRPO 的优势分配；五个基准的 28 项比较全部提升，VFIG-Bench 的 LPIPS 降低 23%，训练步耗时最多增加 1.3%。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">4</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00848v1" target="_blank" rel="noreferrer">FusionArbiter: Evidence-Constrained Agentic Reasoning for Reliable Remote Sensing Image Fusion</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00848v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="brief-score">Rerank 0.47</span></div><p class="brief-summary">高分不等于结论成立：FusionArbiter 用可验证约束程序与依赖感知重评把关融合实验，程序准确率 92.37%、流程完成率 95%。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">5</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00520v1" target="_blank" rel="noreferrer">LoRATv3: Foveated Search and Low-Cost Relocation in Frame-Wise Causal Trackers</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00520v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-low">低（了解即可）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">凹视搜索区用同样的 token 数覆盖 4 倍面积，独立的 presence 头触发低成本重定位；LoRATv3-B224+ 在 LaSOT 上达到 76.1% SUC，同时保持 576 fps。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">6</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00114v1" target="_blank" rel="noreferrer">LiveSeed: Attention Entropy Knows Which Seeds to Keep</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00114v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><p class="brief-summary">摘要报告以扩散模型早期去噪的注意力熵预测人类质量评分，并指出种子排序需要同 prompt 内校准而非跨 prompt 绝对评分；这种内部信号加同条件校准的思路与 IQA 标尺问题相关，但对象是文生图种子筛选，不涉及 MLLM 评分表达、分布学习或细粒度质量监督，摘要层面已够。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">7</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.01001v1" target="_blank" rel="noreferrer">UniMedMICS: Generalizing Training-free Universal Multimodal In-Context 3D Medical Image Segmentation</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.01001v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><p class="brief-summary">把单示例上下文拆成结构配准、语义对应与解剖先验三类互补分支，并用轻量质量控制筛除不可靠分支后再融合，这种参考信息分解与可靠性门控对锚点设计有迁移价值；但它是医学分割任务，摘要只给出组件级描述，暂无获取正文的必要。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">8</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00937v1" target="_blank" rel="noreferrer">Field-PIC: Point Cloud In-Context Learning via Field Transfer</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00937v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><p class="brief-summary">该工作把示例中的操作表示为逐点位移以及是否保留、标签构成的场，再经学习到的点对应迁移到查询，从而支持由提示定义的新操作与任务组合，并给出组合泛化基准。对 R1.a 的 in-context 关系问题，它提供了一个具体机制：示例提供的是关系变换，迁移依赖点对应而非字面相似；但对象是 3D 点云，没有质量量表实验，因此目前摘要即可，不必读正文。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">9</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00863v1" target="_blank" rel="noreferrer">Structured Multi-Modal Prompting for Vision-Language Reasoning in Complex Retail Scenes: Out-of-Stock Prediction as a Case Study</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00863v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">该工作把检测器输出、结构化版面元数据与场景图拼成统一提示，并做了证据呈现的消融：填充区域掩码优于 bbox 叠加，元数据顺序重要，过期的目录图没有收益；同时它刻画了密集多行布局下的空间推理失效。这对应 R2.a 中工具信号质量与结果使用这条线，可作为视觉证据呈现的对照线索；但它不是 IQA，因此摘要即可。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">10</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2612.00896v1" target="_blank" rel="noreferrer">Recognition Gains, Compositional Gaps: Rethinking Spatial Reasoning in Vision-Language Models</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2612.00896v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><p class="brief-summary">该基准在同一视觉输入上配对属性识别与联合状态判定，并用言语指令和其他物体的示范来指定同一变换，暴露出“属性识别正确但联合答案违反约束”的差距；空间训练只能修正部分组合错误。对 R1 的细粒度可信评测与反例有直接参考：单题准确率会掩盖约束违反，评测应在同一实例上配对相近判断。目前摘要即可。</p></div></article></div></section><section id="deep"><div class="sec-header"><h2>🔬 精选长版深读（Top 3 篇 · 图文结合）</h2><span class="sec-sub">点击任意图表可高清放大 · 支持实时关键词高亮与 Markdown 复制</span></div><article class="paper-card" id="paper-1"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 1/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务下是否成立。（配置键：R3.b）">推理即表征</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2612.00772v1" target="_blank" rel="noreferrer">When the Trace Is the Memory: Revising Stale Visual Reasoning Without Forgetting</a></h3><div class="paper-meta">版本：2612.00772v1 · Zhongxing Zhang, Emily K. Vraga, Jisu Huh, Jaideep Srivastava · Rerank：0.165</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2612.00772v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-1">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-1">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>ReX 用总效应似然对比免训练地淘汰过时推理、保留未变帧记忆，配对准确率较单纯重推高 4.4–4.5 个百分点。</div><div class="paper-body" id="body-paper-1"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>当视觉语言模型按顺序阅读多帧输入（图表、文档页或视频帧）时，它会在每帧之后写下一段推理文本；后续帧到来时，前面的图像往往已被移出上下文，留下的只有这些文字。若此时较早的一帧被更正，这份推理痕迹就同时是“未变帧的唯一记忆”和“旧结论的传播载体”。以论文图 1 为例，第 2 帧从“长椅上的狗”更新为“长椅下的狗”后，后面关于“池塘里两只鸭子”的推理必须保留，而“长椅上没有动物，贡献为 0”的结论必须撤销。</p>
+<p><strong>1. 整段丢弃与整段保留各自只满足一半需求。</strong> 从更新帧重启或截断痕迹（Cut0 一类做法）能清掉旧结论，却把未变帧的信息一起删掉；保留痕迹、追加更正或只重写当前段（Splice 一类做法）能留住记忆，却让旧结论继续影响后续判断。基于删除的掩码（如 FSAF 对整段响应做屏蔽）在单图场景可行，放到多帧序列等于把记忆一并遮掉。</p>
+<p><strong>2. 直接效应对比看不到经由文字传播的影响。</strong> 只把图像从原帧换成更新帧、保持关联推理不变，测到的似然变化只覆盖图像本身的直接影响；实际中旧结论会先被写进后续句子，再以文字先验的形式影响更后面的计算，这条间接路径不在直接效应的测量范围内。</p>
+<p><strong>3. 删除需要句子级的定位依据。</strong> 后续段落里常混着仍然有效的事实与已经过时的结论，同一句“池塘里有两只鸭子，总数是 2”中，前半句要留、后半句要改。按位置或长度粗暴截断无法区分二者，需要一个能逐 token 判断“这个位置是否因视觉更新而失配”的信号。</p>
+<p>论文要达成的目标因此很具体：在不训练、不使用标注和答案解析器的前提下，只凭模型自己的生成与似然，把受更新影响的推理删掉、把未变帧的记忆留下。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 流式视觉输入与外部记忆</h4>
+<p>VideoLLM-online（2024）把在线视频流作为输入来支持连续对话，MA-LMM（2024）用紧凑的视觉表征保存历史帧以支撑长视频理解。这条路线关心的是如何把看过的画面压缩后留在上下文里。</p>
+<ul>
+<li>共同局限：记忆对象是视觉表征或摘要，没有处理“模型自己写下的推理文本在图像被移除后成为唯一记忆”的情形，也没有讨论图像被更正后如何修订这份记忆。</li>
+<li>本文差异：把推理痕迹本身当作记忆载体，问题从“存什么”变成“哪些文字该留、哪些该删”。</li>
+</ul>
+<h4>2. 视觉更新下的陈旧推理</h4>
+<p>VisualSwap（2026）提出 VS-Bench，检验图像被替换后模型是否真的重新查看视觉证据；FSAF（2026）诊断自反思中的文本捷径，并通过屏蔽对先前结果的注意力来削弱其影响。两项工作都说明 VLM 倾向沿用旧推理，即使视觉输入已经改变。</p>
+<ul>
+<li>共同局限：实验基本是单图设置，丢掉先前推理不会损失其他帧的信息，因此“保留记忆”与“撤销旧结论”的冲突没有暴露出来。</li>
+<li>本文差异：在多帧序列中同时要求修订与保留，并用总效应对比把二者分开度量。</li>
+</ul>
+<h4>3. 轨迹改写与推理步骤归因</h4>
+<p>知识编辑修改参数中的事实关联（ROME, 2022；涟漪效应研究, 2024；MQuAKE, 2023）。上下文一侧，有研究让 KV cache 在前缀阶段写成可编辑、可组合的笔记（2026），KVEraser（2026）学习定向擦除局部上下文，Grounded Continuation（2026）用依赖图更新推理输出。提示层面，Self-Refine（2023）让模型迭代修改自身输出，后续分析（2024）则指出语言模型的自我纠错能力有限；Belief-R（2024）研究新证据到来时结论如何修订，Laban 等（2026）在多轮对话中让模型复述已知事实再重算。归因方面，忠实性研究通过截断或改写推理链测量影响（2023），因果中介分析区分直接效应与经由中间变量传播的间接效应（Pearl, 2001；Vig 等, 2020），Thought Anchors（2025）进一步做句子级的反事实干预。</p>
+<ul>
+<li>共同局限：参数编辑不适合单次会话内的临时更正；KV 级方法需要访问缓存内部；自纠正依赖模型自觉；归因方法多数只回答“哪一步重要”，不直接给出“删哪一句”的操作。</li>
+<li>本文差异：ReX 在文本层面完成修订，不改参数、不建依赖图，用总效应似然对比把归因结果直接转成删除决策。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>输入是一串帧、一个问题，以及已经逐帧生成的推理段；更新发生在第 k 帧。整体流程见图 1：先把更新帧与原帧分别重推一遍，得到两条相互对应的推理段；再把后续痕迹放到“新帧＋新推理”与“旧帧＋旧推理”两个上下文下逐 token 计算似然差；最后删除似然显著下降的 token 所在的非结构句，从新帧、新推理与剩余痕迹继续生成。全程不需要训练，也不需要答案标签或任务规则。</p>
+<p>形式上，修订时的前缀记作 $P_k$（问题、此前各帧的标识与推理段），第 k 帧的上下文为 $B_k(F)=P_k\,\|\,\ell_k\,\|\,F$，后续痕迹记作 $L_{&gt;k}$。</p>
+<h4>1. 重推更新帧的推理段</h4>
+<p>把同一前缀分别与原帧 $F_k$、更新帧 $F&#x27;_k$ 拼接，生成 $S^{\circ}_k=G(B_k(F_k))$ 与 $S&#x27;_k=G(B_k(F&#x27;_k))$。最终续写只用 $S&#x27;_k$，$S^{\circ}_k$ 仅作对比参照；两条推理段共享同一前缀与同一生成配置，后续的似然差才能归因于“图像及由它推出的推理”这一整体变化，而不是采样或提示差异。</p>
+<h4>2. 总效应似然对比</h4>
+<p>对后续痕迹中除首个帧标识外的每个 token $x_j$，在两组上下文下计算条件对数概率之差：</p>
+<p>$$\Delta^{\mathrm{TE}}_{j}=\log p\left(x_j \mid B_k(F&#x27;_k), S&#x27;_k, x_{&lt;j}\right)-\log p\left(x_j \mid B_k(F_k), S^{\circ}_k, x_{&lt;j}\right)$$</p>
+<p>其中 $p$ 是模型的下一 token 概率，$x_{&lt;j}$ 是同一段后续推理中位于 $x_j$ 之前的 token。两组上下文评的是同一段文字，差值反映“换图并换掉对应推理”对每个位置的联合影响。与只换图、固定原推理段的直接效应相比，这个量能捕捉旧结论先被写进后面句子、再通过文字先验继续影响后文的路径，例如重复的旧答案或基于旧值算出的中间结果。</p>
+<h4>3. 选择性删除与续写</h4>
+<p>按 $\Delta^{\mathrm{TE}}_{j}&lt;-\tau$ 标记 token，取 $\tau=\ln 10$，即新上下文下的条件似然不到原上下文十分之一的那些位置。删除以句为单位，但保留帧标识、不含字母和数字的结构句，以及首句——首句的首个 token 与前缀合并，无法单独评分。删除后重新计算剩余文本的对比量，最多迭代 $R=8$ 轮，直到文本不再变化。最后从更新帧、新推理段与剩余痕迹续写，对照方法共用同一续写预算。完整过程见原文算法 1。</p>
+<p>当没有任何句子被删时，ReX 退化为 Splice；单帧场景下退化为从更新帧重启。方法要求修订时原帧仍可获得，用来生成 $S^{\circ}_k$ 与计算对比；最终续写只使用新帧。为拆解贡献，论文定义三个变体：ReXT 用原推理段替代 $S^{\circ}_k$ 作参照，ReXD 使用固定原推理段的直接效应对比，SpliceRand 随机删除至少与 ReX 相同数量的 token。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00772v1-When-the-Trace-Is-the-Memory-Revising-Stale-Visu__crop-p2-fig-1.png" alt="Figure 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 1 · 第 2 页｜图 1 展示一次三帧流中的修订：更新第 2 帧后重推“狗在长椅下”，再用总效应似然对比只淘汰承接旧结论的句子，同时保留红背包、两只鸭子等未变帧的信息。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>KeyFrames-Stream 中每帧带一个独立问题。三帧集合 KS-R（54 个 episode × 5 个模型）与 KS-R2c（80 × 5）由 MathVista 题目经 VS-Bench 式编辑构造：初始阶段所有帧图都在上下文中，更新第 2 帧后其余图像被移出，只剩推理段充当记忆。配对准确率要求更新槽与后续槽同时答对，因此同时约束“改对了”和“没忘掉”。模型为 Qwen3.5-4B/9B（thinking）、Qwen3-VL-8B-Thinking/Instruct 与 InternVL3.5-8B，贪心解码，每段推理与续写上限 1,024 token。</p>
+<div class="tablewrap"><table><thead><tr><th>方法</th><th>KS-R</th><th>KS-R2c</th></tr></thead><tbody><tr><td>Cut0（丢弃后续重算）</td><td>.200</td><td>.203</td></tr><tr><td>ExC（直接效应删除）</td><td>.237</td><td>.185</td></tr><tr><td>Splice（重推但保留后续）</td><td>.315</td><td>.312</td></tr><tr><td>ReXD（重推后直接效应删除）</td><td>.319</td><td>.318</td></tr><tr><td>SpliceRand（等量随机删除）</td><td>.322</td><td>.315</td></tr><tr><td><strong>ReX</strong></td><td><strong>.359</strong></td><td><strong>.357</strong></td></tr></tbody></table></div>
+<p>原样保留痕迹（Keep）只得到 .115 与 .102，低于所有修订策略，说明“不改”在这类设置里是最差选项。ReX 相对 ExC 提升 12.2 与 17.2 个百分点，相对 Cut0 提升 15.9 与 15.5 个百分点，相对 Splice 提升 4.4 与 4.5 个百分点，配对区间在两组上均为正。更关键的是 ReX 与 ReXD、SpliceRand 的对照：三者共享重推、图像、权重与续写预算，差别只在删除依据，ReX 仍分别高出 4.1/4.0 与 3.7/4.3 个百分点，说明增益来自总效应打分与定向删除，而非单纯删掉了一些文字。图 2 的逐例统计给出同样的方向：670 个模型–episode 结果中，两槽全对从 Splice 的 210 个升到 240 个，38 例由“只保住记忆”转为“两槽都对”，另有 13 例反而丢掉了被保留帧的答案。</p>
+<h4>2. 更长的推理链与联合跨帧计算</h4>
+<p>KS-L 为五帧、更新第 2 或第 4 帧。更新第 2 帧时 ReX 的更新槽准确率相对 Splice 增益为 +.217，更新第 4 帧时为 +.087，两者之差 +.129，三个模型同号；同时 LATER 为 .633，Cut0 为 .306。七帧的描述性结果中，后续段数为 1、3、5 时旧答案重复率分别从 .250、.383、.404 降到 .100、.163、.208，对应更新增益 +.133、+.212、+.175。KS-LF 用 101 个未见过的更新图（来自 MathVerse、MATH-Vision、MMMU-Pro）在 Qwen3.5-9B 上复现了 +.178 的增益。</p>
+<p>REX-J 基于 FinQA 表：三帧分别提供无关值、待更新的 $P$ 与另一个值 $R$，更新把 $P$ 换成 $0.6$ 至 $1.6$ 倍的 $P&#x27;$，答案要求重算原算式并答对两个未变事实。ReX 的联合正确率 $J$ 为 .356，Splice 为 .243，ReXD 为 .246，SpliceRand 为 .261；旧答案重复率从 .378 降到 .153。配对比较中 ReX 对 Splice 为 +.113（65 胜 15 负），对 SpliceRand 为 +.095，对 ReXD 为 +.110，置信区间按实体聚类。这组结果把证据从“独立问题”推到“答案必须同时使用更新值与保留值”的场景。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li>最大增益来自重推这一步：Cut0 到 Splice 在三帧集合上从 .200/.203 升到 .315/.312，是所有对照中跨度最大的一档；选择性删除在此之上再贡献约 4 个百分点。</li>
+<li>总效应优于直接效应：在重推与续写条件完全一致时，ReX 比 ReXD 高 4.1/4.0 个百分点。下游统计一致，ReX 在 KS-R 与 KS-R2c 上分别删掉了旧答案复述句 49 句中的 29 句、85 句中的 44 句，ReXD 只删掉 3 句与 1 句。</li>
+<li>删除量不是充分条件：随机删除同等数量 token（SpliceRand）只到 .322/.315，接近 Splice 而明显低于 ReX，说明收益取决于删哪几句。</li>
+<li>边界在逐轮输入设置中显现：KS-T 把每帧作为独立对话轮，五个 27–38B 模型里四个的 ReX 与 Splice 结果相同，另一个也未建立正的删除增量；论文据此只把该设置作为对整体修订流程的支持，而不作为删除组件的证据。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00772v1-When-the-Trace-Is-the-Memory-Revising-Stale-Visu__crop-p6-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 6 页｜表 2 汇总五个 VLM 在两个三帧集合上的配对准确率。重点看 ReX 行与 ExC、Splice、ReXD、SpliceRand 各行的差距，以及配对区间是否整体位于零以上。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00772v1-When-the-Trace-Is-the-Memory-Revising-Stale-Visu__crop-p7-tab-4.png" alt="Table 4"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 4 · 第 7 页｜表 4 的联合跨帧任务中，ReX 把联合正确率从 Splice 的 .243 提高到 .356，同时把旧答案重复率从 .378 压到 .153。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>原帧依赖限制了适用范围。</strong> 修订时必须同时持有旧帧与新帧，用于生成参照推理和计算对比；如果更新是原地覆盖、旧图不可恢复，方法无法执行。论文承认这一前提，但没有给出只用新帧的替代路径。</li>
+<li><strong>句子级删除的粒度与计算代价未被评估。</strong> 删除以整句为单位，首句、帧标识与不含字母数字的结构句受保护；当有效事实与过时结论写在同一句，或过时内容正好落在受保护句中，删除要么误伤要么失效。论文未报告每轮似然计算带来的额外前向开销，正文也未给出阈值 $\tau$ 与轮数 $R$ 的敏感性分析。</li>
+<li><strong>证据集中在两类半合成任务。</strong> KeyFrames-Stream 的三帧集合来自 MathVista 的编辑，长链设置复用已评条目；REX-J 是单个算式模板、只改一个数值。真实文档修订、多值联动更新与视频流尚未验证，KS-T 也显示删除增益在逐轮输入下并不稳定。</li>
+<li><strong>推断 · 最脆弱假设</strong>：方法默认受影响的推理能被定位到若干句子，且这些句子在新上下文下的似然会显著下降。若模型把旧结论改写成同义表述、分散到多个句子，使每处似然变化都低于 $\ln 10$ 的阈值，或模型自身的似然校准较差，对比就既可能漏删也可能误删。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：把总效应对比从“删除依据”改造成“诊断量”，用于检测多轮工具调用中模型是否仍在依赖已被新证据推翻的文字先验；工程上可以先用 KV cache 或隐状态缓存替代重复重推，再检验定位精度与开销之间的折中。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>ReX 处理的是流式视觉推理中的一个具体两难：图像被移出上下文后，推理痕迹既是记忆也是污染源。它的做法是先对更新帧重推，再在“新帧＋新推理”与“旧帧＋旧推理”两组上下文下逐 token 比较似然，把显著下降的位置所在的句子删掉，剩下的文本继续充当未变帧的记忆。八个模型、三帧独立槽与联合跨帧两类任务的结果显示，配对准确率相对直接效应删除高 12.2 与 17.2 个百分点，相对截断高 15.9 与 15.5 个百分点，相对单纯重推高 4.4 与 4.5 个百分点，联合计算任务上的增益为 +.113，旧答案重复率从 .378 降到 .153。实质价值在于给出了一套免训练、可解释、直接作用于文本的修订流程，并用直接效应与总效应的对照把“删得准”和“删得多”分开。</p>
+<p>研究关联：这项工作与 Daily Research Digest 当前的 IQA 主线不是同一任务，后者是单图质量分布预测与跨库泛化，ReX 处理的是多帧序列中的文本记忆修订，因此归为可借用模块而非精读对标。可借鉴的有三处。第一，总效应与直接效应的对比框架可以用来检验 IQA 模型在图像被局部替换或工具返回新视图后，推理是否真的跟随新证据，而不是复述旧的文字先验，这与已有对文本捷径和推理忠实性的关注一致。第二，“更新槽与保留槽同时正确”的配对指标，和现有严格配对准确率、覆盖率的统计思路同源，可用于衡量一次修改是否在改善目标的同时破坏其他样本。第三，“痕迹即记忆”的视角对 R2 的 agent harness 有直接参考价值，因为工具输出与历史推理在多轮交互中同样承担记忆角色。不适用的前提也很明确：ReX 需要旧帧与新帧同时在场，需要自由文本推理段和逐 token 似然，单图评分任务与只输出分数的读出流程没有这些结构；若要把似然对比如法迁移到 IQA，需要先确认评分 token 的概率在图像变化下是否有足够信噪比。</p></div><script type="application/json" id="md-paper-1">"# When the Trace Is the Memory: Revising Stale Visual Reasoning Without Forgetting\n\n- 原文：https://arxiv.org/abs/2612.00772v1\n- 版本：2612.00772v1\n\n## 📌 一句话速览\n\nReX 用总效应似然对比免训练地淘汰过时推理、保留未变帧记忆，配对准确率较单纯重推高 4.4–4.5 个百分点。\n\n## Q1. 这篇论文试图解决什么问题？\n\n当视觉语言模型按顺序阅读多帧输入（图表、文档页或视频帧）时，它会在每帧之后写下一段推理文本；后续帧到来时，前面的图像往往已被移出上下文，留下的只有这些文字。若此时较早的一帧被更正，这份推理痕迹就同时是“未变帧的唯一记忆”和“旧结论的传播载体”。以论文图 1 为例，第 2 帧从“长椅上的狗”更新为“长椅下的狗”后，后面关于“池塘里两只鸭子”的推理必须保留，而“长椅上没有动物，贡献为 0”的结论必须撤销。\n\n**1. 整段丢弃与整段保留各自只满足一半需求。** 从更新帧重启或截断痕迹（Cut0 一类做法）能清掉旧结论，却把未变帧的信息一起删掉；保留痕迹、追加更正或只重写当前段（Splice 一类做法）能留住记忆，却让旧结论继续影响后续判断。基于删除的掩码（如 FSAF 对整段响应做屏蔽）在单图场景可行，放到多帧序列等于把记忆一并遮掉。\n\n**2. 直接效应对比看不到经由文字传播的影响。** 只把图像从原帧换成更新帧、保持关联推理不变，测到的似然变化只覆盖图像本身的直接影响；实际中旧结论会先被写进后续句子，再以文字先验的形式影响更后面的计算，这条间接路径不在直接效应的测量范围内。\n\n**3. 删除需要句子级的定位依据。** 后续段落里常混着仍然有效的事实与已经过时的结论，同一句“池塘里有两只鸭子，总数是 2”中，前半句要留、后半句要改。按位置或长度粗暴截断无法区分二者，需要一个能逐 token 判断“这个位置是否因视觉更新而失配”的信号。\n\n论文要达成的目标因此很具体：在不训练、不使用标注和答案解析器的前提下，只凭模型自己的生成与似然，把受更新影响的推理删掉、把未变帧的记忆留下。\n\n## Q2. 有哪些相关研究？\n\n### 1. 流式视觉输入与外部记忆\n\nVideoLLM-online（2024）把在线视频流作为输入来支持连续对话，MA-LMM（2024）用紧凑的视觉表征保存历史帧以支撑长视频理解。这条路线关心的是如何把看过的画面压缩后留在上下文里。\n\n- 共同局限：记忆对象是视觉表征或摘要，没有处理“模型自己写下的推理文本在图像被移除后成为唯一记忆”的情形，也没有讨论图像被更正后如何修订这份记忆。\n- 本文差异：把推理痕迹本身当作记忆载体，问题从“存什么”变成“哪些文字该留、哪些该删”。\n\n### 2. 视觉更新下的陈旧推理\n\nVisualSwap（2026）提出 VS-Bench，检验图像被替换后模型是否真的重新查看视觉证据；FSAF（2026）诊断自反思中的文本捷径，并通过屏蔽对先前结果的注意力来削弱其影响。两项工作都说明 VLM 倾向沿用旧推理，即使视觉输入已经改变。\n\n- 共同局限：实验基本是单图设置，丢掉先前推理不会损失其他帧的信息，因此“保留记忆”与“撤销旧结论”的冲突没有暴露出来。\n- 本文差异：在多帧序列中同时要求修订与保留，并用总效应对比把二者分开度量。\n\n### 3. 轨迹改写与推理步骤归因\n\n知识编辑修改参数中的事实关联（ROME, 2022；涟漪效应研究, 2024；MQuAKE, 2023）。上下文一侧，有研究让 KV cache 在前缀阶段写成可编辑、可组合的笔记（2026），KVEraser（2026）学习定向擦除局部上下文，Grounded Continuation（2026）用依赖图更新推理输出。提示层面，Self-Refine（2023）让模型迭代修改自身输出，后续分析（2024）则指出语言模型的自我纠错能力有限；Belief-R（2024）研究新证据到来时结论如何修订，Laban 等（2026）在多轮对话中让模型复述已知事实再重算。归因方面，忠实性研究通过截断或改写推理链测量影响（2023），因果中介分析区分直接效应与经由中间变量传播的间接效应（Pearl, 2001；Vig 等, 2020），Thought Anchors（2025）进一步做句子级的反事实干预。\n\n- 共同局限：参数编辑不适合单次会话内的临时更正；KV 级方法需要访问缓存内部；自纠正依赖模型自觉；归因方法多数只回答“哪一步重要”，不直接给出“删哪一句”的操作。\n- 本文差异：ReX 在文本层面完成修订，不改参数、不建依赖图，用总效应似然对比把归因结果直接转成删除决策。\n\n## Q3. 论文如何解决这个问题？\n\n输入是一串帧、一个问题，以及已经逐帧生成的推理段；更新发生在第 k 帧。整体流程见图 1：先把更新帧与原帧分别重推一遍，得到两条相互对应的推理段；再把后续痕迹放到“新帧＋新推理”与“旧帧＋旧推理”两个上下文下逐 token 计算似然差；最后删除似然显著下降的 token 所在的非结构句，从新帧、新推理与剩余痕迹继续生成。全程不需要训练，也不需要答案标签或任务规则。\n\n形式上，修订时的前缀记作 $P_k$（问题、此前各帧的标识与推理段），第 k 帧的上下文为 $B_k(F)=P_k\\,\\|\\,\\ell_k\\,\\|\\,F$，后续痕迹记作 $L_{>k}$。\n\n### 1. 重推更新帧的推理段\n\n把同一前缀分别与原帧 $F_k$、更新帧 $F'_k$ 拼接，生成 $S^{\\circ}_k=G(B_k(F_k))$ 与 $S'_k=G(B_k(F'_k))$。最终续写只用 $S'_k$，$S^{\\circ}_k$ 仅作对比参照；两条推理段共享同一前缀与同一生成配置，后续的似然差才能归因于“图像及由它推出的推理”这一整体变化，而不是采样或提示差异。\n\n### 2. 总效应似然对比\n\n对后续痕迹中除首个帧标识外的每个 token $x_j$，在两组上下文下计算条件对数概率之差：\n\n$$\\Delta^{\\mathrm{TE}}_{j}=\\log p\\left(x_j \\mid B_k(F'_k), S'_k, x_{<j}\\right)-\\log p\\left(x_j \\mid B_k(F_k), S^{\\circ}_k, x_{<j}\\right)$$\n\n其中 $p$ 是模型的下一 token 概率，$x_{<j}$ 是同一段后续推理中位于 $x_j$ 之前的 token。两组上下文评的是同一段文字，差值反映“换图并换掉对应推理”对每个位置的联合影响。与只换图、固定原推理段的直接效应相比，这个量能捕捉旧结论先被写进后面句子、再通过文字先验继续影响后文的路径，例如重复的旧答案或基于旧值算出的中间结果。\n\n### 3. 选择性删除与续写\n\n按 $\\Delta^{\\mathrm{TE}}_{j}<-\\tau$ 标记 token，取 $\\tau=\\ln 10$，即新上下文下的条件似然不到原上下文十分之一的那些位置。删除以句为单位，但保留帧标识、不含字母和数字的结构句，以及首句——首句的首个 token 与前缀合并，无法单独评分。删除后重新计算剩余文本的对比量，最多迭代 $R=8$ 轮，直到文本不再变化。最后从更新帧、新推理段与剩余痕迹续写，对照方法共用同一续写预算。完整过程见原文算法 1。\n\n当没有任何句子被删时，ReX 退化为 Splice；单帧场景下退化为从更新帧重启。方法要求修订时原帧仍可获得，用来生成 $S^{\\circ}_k$ 与计算对比；最终续写只使用新帧。为拆解贡献，论文定义三个变体：ReXT 用原推理段替代 $S^{\\circ}_k$ 作参照，ReXD 使用固定原推理段的直接效应对比，SpliceRand 随机删除至少与 ReX 相同数量的 token。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\nKeyFrames-Stream 中每帧带一个独立问题。三帧集合 KS-R（54 个 episode × 5 个模型）与 KS-R2c（80 × 5）由 MathVista 题目经 VS-Bench 式编辑构造：初始阶段所有帧图都在上下文中，更新第 2 帧后其余图像被移出，只剩推理段充当记忆。配对准确率要求更新槽与后续槽同时答对，因此同时约束“改对了”和“没忘掉”。模型为 Qwen3.5-4B/9B（thinking）、Qwen3-VL-8B-Thinking/Instruct 与 InternVL3.5-8B，贪心解码，每段推理与续写上限 1,024 token。\n\n| 方法 | KS-R | KS-R2c |\n| --- | --- | --- |\n| Cut0（丢弃后续重算） | .200 | .203 |\n| ExC（直接效应删除） | .237 | .185 |\n| Splice（重推但保留后续） | .315 | .312 |\n| ReXD（重推后直接效应删除） | .319 | .318 |\n| SpliceRand（等量随机删除） | .322 | .315 |\n| **ReX** | **.359** | **.357** |\n\n原样保留痕迹（Keep）只得到 .115 与 .102，低于所有修订策略，说明“不改”在这类设置里是最差选项。ReX 相对 ExC 提升 12.2 与 17.2 个百分点，相对 Cut0 提升 15.9 与 15.5 个百分点，相对 Splice 提升 4.4 与 4.5 个百分点，配对区间在两组上均为正。更关键的是 ReX 与 ReXD、SpliceRand 的对照：三者共享重推、图像、权重与续写预算，差别只在删除依据，ReX 仍分别高出 4.1/4.0 与 3.7/4.3 个百分点，说明增益来自总效应打分与定向删除，而非单纯删掉了一些文字。图 2 的逐例统计给出同样的方向：670 个模型–episode 结果中，两槽全对从 Splice 的 210 个升到 240 个，38 例由“只保住记忆”转为“两槽都对”，另有 13 例反而丢掉了被保留帧的答案。\n\n### 2. 更长的推理链与联合跨帧计算\n\nKS-L 为五帧、更新第 2 或第 4 帧。更新第 2 帧时 ReX 的更新槽准确率相对 Splice 增益为 +.217，更新第 4 帧时为 +.087，两者之差 +.129，三个模型同号；同时 LATER 为 .633，Cut0 为 .306。七帧的描述性结果中，后续段数为 1、3、5 时旧答案重复率分别从 .250、.383、.404 降到 .100、.163、.208，对应更新增益 +.133、+.212、+.175。KS-LF 用 101 个未见过的更新图（来自 MathVerse、MATH-Vision、MMMU-Pro）在 Qwen3.5-9B 上复现了 +.178 的增益。\n\nREX-J 基于 FinQA 表：三帧分别提供无关值、待更新的 $P$ 与另一个值 $R$，更新把 $P$ 换成 $0.6$ 至 $1.6$ 倍的 $P'$，答案要求重算原算式并答对两个未变事实。ReX 的联合正确率 $J$ 为 .356，Splice 为 .243，ReXD 为 .246，SpliceRand 为 .261；旧答案重复率从 .378 降到 .153。配对比较中 ReX 对 Splice 为 +.113（65 胜 15 负），对 SpliceRand 为 +.095，对 ReXD 为 +.110，置信区间按实体聚类。这组结果把证据从“独立问题”推到“答案必须同时使用更新值与保留值”的场景。\n\n### 关键消融与边界分析\n\n- 最大增益来自重推这一步：Cut0 到 Splice 在三帧集合上从 .200/.203 升到 .315/.312，是所有对照中跨度最大的一档；选择性删除在此之上再贡献约 4 个百分点。\n- 总效应优于直接效应：在重推与续写条件完全一致时，ReX 比 ReXD 高 4.1/4.0 个百分点。下游统计一致，ReX 在 KS-R 与 KS-R2c 上分别删掉了旧答案复述句 49 句中的 29 句、85 句中的 44 句，ReXD 只删掉 3 句与 1 句。\n- 删除量不是充分条件：随机删除同等数量 token（SpliceRand）只到 .322/.315，接近 Splice 而明显低于 ReX，说明收益取决于删哪几句。\n- 边界在逐轮输入设置中显现：KS-T 把每帧作为独立对话轮，五个 27–38B 模型里四个的 ReX 与 Splice 结果相同，另一个也未建立正的删除增量；论文据此只把该设置作为对整体修订流程的支持，而不作为删除组件的证据。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **原帧依赖限制了适用范围。** 修订时必须同时持有旧帧与新帧，用于生成参照推理和计算对比；如果更新是原地覆盖、旧图不可恢复，方法无法执行。论文承认这一前提，但没有给出只用新帧的替代路径。\n- **句子级删除的粒度与计算代价未被评估。** 删除以整句为单位，首句、帧标识与不含字母数字的结构句受保护；当有效事实与过时结论写在同一句，或过时内容正好落在受保护句中，删除要么误伤要么失效。论文未报告每轮似然计算带来的额外前向开销，正文也未给出阈值 $\\tau$ 与轮数 $R$ 的敏感性分析。\n- **证据集中在两类半合成任务。** KeyFrames-Stream 的三帧集合来自 MathVista 的编辑，长链设置复用已评条目；REX-J 是单个算式模板、只改一个数值。真实文档修订、多值联动更新与视频流尚未验证，KS-T 也显示删除增益在逐轮输入下并不稳定。\n- **推断 · 最脆弱假设**：方法默认受影响的推理能被定位到若干句子，且这些句子在新上下文下的似然会显著下降。若模型把旧结论改写成同义表述、分散到多个句子，使每处似然变化都低于 $\\ln 10$ 的阈值，或模型自身的似然校准较差，对比就既可能漏删也可能误删。\n- **推断 · 可验证延伸方向**：把总效应对比从“删除依据”改造成“诊断量”，用于检测多轮工具调用中模型是否仍在依赖已被新证据推翻的文字先验；工程上可以先用 KV cache 或隐状态缓存替代重复重推，再检验定位精度与开销之间的折中。\n\n## Q6. 总结一下论文的主要内容\n\nReX 处理的是流式视觉推理中的一个具体两难：图像被移出上下文后，推理痕迹既是记忆也是污染源。它的做法是先对更新帧重推，再在“新帧＋新推理”与“旧帧＋旧推理”两组上下文下逐 token 比较似然，把显著下降的位置所在的句子删掉，剩下的文本继续充当未变帧的记忆。八个模型、三帧独立槽与联合跨帧两类任务的结果显示，配对准确率相对直接效应删除高 12.2 与 17.2 个百分点，相对截断高 15.9 与 15.5 个百分点，相对单纯重推高 4.4 与 4.5 个百分点，联合计算任务上的增益为 +.113，旧答案重复率从 .378 降到 .153。实质价值在于给出了一套免训练、可解释、直接作用于文本的修订流程，并用直接效应与总效应的对照把“删得准”和“删得多”分开。\n\n研究关联：这项工作与 Daily Research Digest 当前的 IQA 主线不是同一任务，后者是单图质量分布预测与跨库泛化，ReX 处理的是多帧序列中的文本记忆修订，因此归为可借用模块而非精读对标。可借鉴的有三处。第一，总效应与直接效应的对比框架可以用来检验 IQA 模型在图像被局部替换或工具返回新视图后，推理是否真的跟随新证据，而不是复述旧的文字先验，这与已有对文本捷径和推理忠实性的关注一致。第二，“更新槽与保留槽同时正确”的配对指标，和现有严格配对准确率、覆盖率的统计思路同源，可用于衡量一次修改是否在改善目标的同时破坏其他样本。第三，“痕迹即记忆”的视角对 R2 的 agent harness 有直接参考价值，因为工具输出与历史推理在多轮交互中同样承担记忆角色。不适用的前提也很明确：ReX 需要旧帧与新帧同时在场，需要自由文本推理段和逐 token 似然，单图评分任务与只输出分数的读出流程没有这些结构；若要把似然对比如法迁移到 IQA，需要先确认评分 token 的概率在图像变化下是否有足够信噪比。\n"</script></article><article class="paper-card" id="paper-2"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 2/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="参考、锚点与关系标尺：图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先验；关系学习（相对差距、比较图聚合、锚点重排）的标尺与接口条件。（配置键：R1.a）">参考、锚点与关系标尺</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2612.00451v1" target="_blank" rel="noreferrer">BlurQuery: Blur in Physical Pixels as an Acquisition Test for Vision Models</a></h3><div class="paper-meta">版本：2612.00451v1 · Cooper Maira, Brian Summa · Rerank：0.020</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2612.00451v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-2">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-2">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>从单张图像预测以物理像素为单位的稠密模糊图，零样本跨染色与扫描仪迁移阈值，并把模糊图读成下游模型预测的可信度图。</div><div class="paper-body" id="body-paper-2"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>图像越来越多地为模型而非为人采集：切片扫描仪把组织送进病理基础模型，相机把画面送进检测器或向量索引。采集者必须在拍摄当时、没有参考图的条件下判断这帧图像对下游模型是否够用。模糊是最常见的采集缺陷，这个判断包含两个问题：给定模型能容忍多少模糊，以及每个区域是否都落在容忍范围内、哪些部分必须重采。现有工具无法回答其中任何一个。</p>
+<h4>二值掩码把「是否模糊」交给标注者</h4>
+<p>模糊检测器（Shi et al., 2014；Zhao et al., 2018；D-DFFNet, 2023）与病理质控工具（HistoQC, 2019；GrandQC, 2024；SlideInspect, 2026）输出的是「模糊／不模糊」的分割掩码，边界取决于训练集标注者对「多少模糊算模糊」的判断。不同数据集的标注口径不同，同一阈值无法跨数据集使用，掩码本身也无法与具体模型的容忍度对照。</p>
+<h4>对焦度量给出依赖内容的无单位分数</h4>
+<p>经典对焦度量（Tenengrad, 1988；SML, 1994）与学习型对焦评分（FocusLiteNN, 2020）能在同一视野内很好地排序焦平面，但分数值随内容、染色和传感器漂移：同一个数值在不同图像上代表不同的模糊量。内容一变，分数不再可比，固定阈值就失去意义。</p>
+<h4>去焦估计器有物理量纲但受限于训练域</h4>
+<p>DMENet（2019）一类去焦图估计器直接回归物理模糊半径，是与本文最接近的任务，但它们只在照片的某一种模糊上训练。本文在它们自己的 RTF 基准上复算，误差仍高于本文方法，说明跨域精度不足以支撑采集决策。</p>
+<p>论文的目标因此可以写得很具体：让模糊读数本身带有物理量纲，使模型的容忍度只需测一次，就能用于任意一次新的采集。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 对焦度量与病理对焦评分</h4>
+<p>梯度与拉普拉斯类算子（Tenengrad，Krotkov 1988；SML，Nayar &amp; Nakagawa 1994；系统评测见 Pertuz et al., 2013）原本用于在同一内容的多张视图中挑出最清晰的一张，内容依赖在比较中相互抵消。病理领域的 FocusPath（Hosseini et al., 2020）、DeepFocus（2018）与 FocusLiteNN（2020）把对焦质量当作逐块回归或分类任务来学习，输出每块一个无单位分数。</p>
+<ul>
+<li><strong>共同局限</strong>：只保证同一视野内的相对排序，分数随内容、染色与传感器漂移，无法给出跨图像可比的绝对量，自然也无法写成模型可接受的阈值。</li>
+<li><strong>本文差异</strong>：输出以物理像素为单位的绝对模糊量，标定一次后同一阈值可跨切片、染色与扫描仪使用。</li>
+</ul>
+<h4>2. 模糊检测与去焦图估计</h4>
+<p>模糊检测（Shi et al., 2014；Zhao et al., 2018；LBP，Yi &amp; Eramian 2016；D-DFFNet，Jin et al., 2023）分割照片中的模糊区域，监督目标是人画的边界；去焦图估计（Zhuo &amp; Sim, 2011；D&#x27;Andrès et al., 2016；DMENet，Lee et al., 2019）预测逐像素模糊半径，是最接近本文的任务，但现有估计器只在照片去焦上训练。</p>
+<ul>
+<li><strong>共同局限</strong>：检测边界依赖各数据集的标注口径，估计器绑定单一模糊类型与单一域，换域后精度下降。</li>
+<li><strong>本文差异</strong>：用同一标量同时定义运动模糊、去焦及其叠加，加入无标注自校准，并在真实去焦、病理切片与荧光 z 栈上验证跨域行为。</li>
+</ul>
+<h4>3. 病理质控与模型鲁棒性评测</h4>
+<p>HistoQC（2019）、PathProfiler（2022）、GrandQC（2024）与 SlideInspect（2026）用规则或有监督分割器标记包括离焦在内的伪影，Kohlberger et al.（2019）已证明对焦质量会改变癌症检测器的输出。鲁棒性一侧，Dodge &amp; Karam（2016）与 Hendrycks &amp; Dietterich（2019）用已知强度的合成模糊说明识别模型会退化，选择性预测（Geifman &amp; El-Yaniv, 2017）提供了按置信度决定是否采用预测的评测框架。</p>
+<ul>
+<li><strong>共同局限</strong>：质控工具按标注判定「模糊」，不回答给定下游模型能吸收多少模糊；鲁棒性研究注入已知强度的模糊，处理的是正向问题。</li>
+<li><strong>本文差异</strong>：在真实采集、模糊量未知的条件下仅凭图像预测模型特征是否漂移，给出容差曲线与可迁移的操作点。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>整体思路是输入一张图，输出逐像素的模糊量 s。骨干为 DINOv3 ViT-L/16 编码器（Siméoni et al., 2025）加 DPT 解码头（Ranftl et al., 2021；256 通道，取第 5、11、17、23 层特征，Softplus 输出），约 3 亿参数。训练分两段：先用高帧率视频合成带稠密标签的运动模糊做有监督回归，再在没有标注的显微图像上做 500 步自校准，把读数锚定到物理单位；推理时用局部注意力让任意尺寸的图像无缝拼接。图 1 给出直观效果：同一场景在 f/4 与 f/22 下的读数中位数为 9.0 px 与 2.6 px，无需参考图；九层荧光 z 栈按读数排序后，UNI2-h（Chen et al., 2024）特征漂移随读数单调上升。</p>
+<h4>1. 以点扩散函数二阶矩定义的物理单位</h4>
+<p>设 k 为图像像素中的局部点扩散函数，质心为 μ，定义模糊量</p>
+<p>$$s=\sqrt{12}\left(\int \lVert \mathbf{x}-\boldsymbol{\mu}\rVert^{2}\,k(\mathbf{x})\,d\mathbf{x}\right)^{1/2}$$</p>
+<p>即 √12 倍的点扩散函数 RMS 半径。它只取二阶矩，不描述核的形状，也不是轴向对焦误差；常数 12 使得长度为 L 的均匀运动拖影读数为 L，逐轴标准差为 σ 的各向同性高斯读数为 √24σ。二阶矩在卷积下可加，于是相互独立的模糊满足</p>
+<p>$$s(k_1 * k_2)^2 = s(k_1)^2 + s(k_2)^2.$$</p>
+<p>这个标量同时定义运动模糊、去焦及两者的混合，可以精确换算到已有去焦基准的单位（σ = s/√24），而组合规则本身不需要标签就能在训练中施加。规则在核于支撑域内恒定时精确成立，在深度与运动边界处模糊不再是卷积，只能近似满足。</p>
+<h4>2. 合成监督与无标注自校准两阶段训练</h4>
+<p>第一阶段用运动模糊做密集监督。作者录制 6,778 段 2704×1520、240 fps 的动作相机视频，切成 13,870 个片段；ABME（Park et al., 2021）按运动量插入 1、3 或 7 帧中间帧，让相邻帧位移不超过约 2 像素，再在线性光下按模拟曝光做梯形加权平均，SEA-RAFT（Wang et al., 2024）光流沿曝光累积得到逐像素路径长度作为标签。发布的训练集含 194,999 张带密集标签的图像。训练时解冻编码器，编码器学习率 10⁻⁵、头 10⁻⁴，AdamW 加 Huber 损失训练 25 轮。第一阶段结束后模型在同一图像内排序良好，但绝对数值随内容和输入尺寸漂移，且从未见过去焦。</p>
+<p>第二阶段用无标注显微图像校准绝对尺度。每组样本含一个裁片和两份用已知核 K 重新模糊的副本（圆盘、环、高斯、运动及混合核，模糊量 a 最大到 60 px），通过模拟传感器渲染。四个损失中重新模糊一致性是主信号：</p>
+<p>$$s(I*K)^2 - s(I)^2 = a^2,$$</p>
+<p>它直接施加组合规则；一个 1.6 px 的固定锚点（针对下采样 6–8 倍的裁片）钉住绝对水平；另外两项分别保证对亮度、对比度和色彩的光度不变性，以及同像素在不同尺寸裁片中读数一致。阶段顺序比损失形式更重要：联合训练两阶段或跳过第一阶段直接校准，在 SlideInspect 开发子集上只到 F1 0.76–0.77，两段式达到 0.82。</p>
+<h4>3. 局部推理与可信度图</h4>
+<p>全局注意力会让每个读数依赖整个视野，分块推理在瓦片边界不一致。推理时把注意力限制在半径 32 个 token 的邻域，旋转位置编码固定到网格，并把依赖图像的全局状态（类别 token、寄存器 token 与头归一化统计）替换为从 32 张域内无标注参考图一次性计算的常数（照片用 COCO val2017，显微用 32 张无标注 SlideInspect 瓦片）。超出单次处理的图像按 2,048 px 上下文开窗，开窗与单次推理的图平均相差 0.016 px，因此任意尺寸的图都没有接缝。</p>
+<p>当容差曲线在标定切片上测得后，它可以把新的采集直接读成可信度图。曲线 g(s) 是分类器输出的单位：一个 2 mm 区域的中位读数为 s 时，P(cancer) 相对对焦采集的平均绝对变化（8 px 以下 0.05，12 px 处 0.11，20 px 处 0.22）。对新的 z 栈，取每个区域在九个平面上的最佳读数 s* = min_z s_z 查表，得到的就是该区域预期偏离对焦输出的幅度；超过操作点的区域只能重新采集。这张图评价的是与对焦采集的一致程度，而非预测正确性。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00451v1-BlurQuery-Blur-in-Physical-Pixels-as-an-Acquisit__crop-p3-fig-1.png" alt="Figure 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 1 · 第 3 页｜同一场景在 f/4 与 f/22 下的逐像素模糊图共用一条色标，中位读数 9.0 px 与 2.6 px，全程不用参考图；下方九层 z 栈按读数排序后，UNI2-h 特征漂移随模糊量单调上升。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>论文在三个场景验证「量对不对」与「阈值能不能迁移」。RTF 用 22 张带逐像素高斯 σ 真值的真实照片，直接按 σ = s/√24 换算、不做任何拟合；在噪声水平 0、1、1.6 下，BlurQuery 的 MAE 为 0.050、0.065、0.078，DMENet 为 0.077、0.101、0.158，三档的配对 bootstrap 区间都不含零（表 1）。只用第一阶段的模型读数偏低约 35%（MAE 0.106、0.137、0.200），说明把单位迁移到去焦靠的是从未见过照片的校准阶段。</p>
+<p>主结果是 SlideInspect：441 张全片、四种染色（289 H&amp;E、96 IHC、28 PAS、28 张三色）、56 张含模糊，共 79 亿组织像素；阈值在一半切片上选取、应用到另一半。Laplacian 的像素排序 AUC 已接近 BlurQuery（0.970 对 0.993），但单一阈值的 F1 只有 0.429 对 0.783——排序好不等于阈值能固定，这是全文的核心对照。</p>
+<div class="tablewrap"><table><thead><tr><th>方法</th><th>像素 AUC（合并）</th><th>单阈值 F1</th><th>逐片 Dice</th><th>干净片误报</th></tr></thead><tbody><tr><td>BlurQuery（零样本）</td><td><strong>0.993</strong></td><td><strong>0.783</strong></td><td><strong>0.644</strong></td><td><strong>0.12%</strong></td></tr><tr><td>GrandQC</td><td>0.844</td><td>0.390</td><td>0.425</td><td>1.71%</td></tr><tr><td>FocusLiteNN</td><td>0.966</td><td>0.384</td><td>0.377</td><td>0.31%</td></tr><tr><td>Laplacian 能量</td><td>0.970</td><td>0.429</td><td>0.373</td><td>0.20%</td></tr><tr><td>DMENet</td><td>0.925</td><td>0.220</td><td>0.355</td><td>4.46%</td></tr></tbody></table></div>
+<p>数据集作者公开的有监督分割器 Dice 为 0.677，但未说明是按片平均还是合并计算；若是按片平均，BlurQuery 低约 0.03（0.644 对 0.677），若为合并，BlurQuery 反而领先（0.783 对 0.677）。作者只主张较弱的结论：未在该数据上训练过的方法与有监督模型相差不超过 0.03 Dice。</p>
+<p>其余基准各有分工。模糊区域检测在 CUHK 与 DUT 上超过 LBP、落后有监督的 D-DFFNet 0.03 与 0.01，但在 300 张几乎全清晰的 EBD 图像上反转（MAE 0.036 对 0.285）：在永远含模糊的图像上训练的检测器没有「无模糊」概念。FocusPath 上逐片 SRCC 为 0.876，低于已发布模型，但那些模型的划分把测试切片泄漏进了训练；按整片留出重训后 DenseNet-13 降到 0.731、ResNet-50 为 0.829，未见过测试切片的方法中 BlurQuery 最高。TCGA@Focus 上盲审发现 581 个标记类瓦片中有 167 个实为清晰，修正标签后各方法差异不再显著。</p>
+<h4>2. 模糊容差测量与下游预测</h4>
+<p>第二类实验回答「模型能忍多少模糊」。16 张前列腺切片经九层焦面扫描，每个 tile 以 UNI2-h 特征相对最清晰层的 1−cos 距离作为漂移标签，噪声底由读数与参考层相差 1 px 以内的 z 层漂移的第 95 百分位确定，共 762,861 个 tile、610 万个 tile z 层（图 3）。BlurQuery 在 16 张切片上预测漂移的平均 AUC 为 0.847［0.789, 0.885］，最好的替代分数为 0.602；在六张标定切片上为 0.885 对 0.677。容差曲线显示漂移比例在约 9 px 前保持低位、11–12 px 间越过 50%、20–22 px 达到 0.80–0.98；只保留最清晰一半时，漂移比例从基准 51% 降到 20%，FocusLiteNN 为 40%、SML 为 44%、Tenengrad 为 53%（与随机一半无异）。</p>
+<p>操作点可以迁移：20% 预算对应阈值 12.0 px［11.6, 12.4］，保留 52% 的 z 层；逐片留一时，保留部分的实际漂移为 15–26%，在四张高漂移的留出切片上为 10%、10%、11%、14%。漂移会传导到预测：P(cancer) 的平均绝对变化从 8 px 以下的 0.04 升到 12–14 px 的 0.12、20 px 以上的 0.21，跨越 0.5 的翻转调用从 5% 升到 23%；16 张切片合计，良性区域 P(cancer) 从 0.15 升到 0.23，癌症区域从 0.49 降到 0.35，同一模糊区间内的 AUC 从 0.92 降到 0.71，误报与漏诊同时出现。覆盖统计另给出采集端结论：六张对焦占优的切片有 5–31% 的 tile 从未在 10 px 以下被拍到，另外十张为 49–83%。</p>
+<h4>3. 跨显微镜与自然照片</h4>
+<p>在另外两台荧光显微镜上重复漂移协议：B（皮肤）四张切片全部领先，合并 AUC 0.873 对 0.805；C（前列腺，三个平面是三次独立扫描）噪声底是主研究的两倍，四例中三例领先，但按自身噪声底计算与基线差距不显著（0.760 对 0.748）。在 DPDD 的 500 个真实光学去焦场景上，对 ConvNeXt-B、DINOv2 ViT-B/14、CLIP ViT-B/16、ViT-B/16 与 ResNet-50 五个模型，448 px 瓦片合并 AUC 0.879 对 0.765，224 px 为 0.850 对 0.756；场景内排序在 448 px 下五个模型全胜，但在「只有模糊瓦片」的 224 px 设定下对两个模型落后、三个持平，纹理分层后五个模型里四个落后（−0.033 到 −0.060）。原因在内容混淆：经典度量在清晰瓦片上就能以最高 0.66 的 AUC 预测纯 8 px 平移造成的特征变化，这帮助它们排序全模糊的瓦片，也正是它们的分数无法跨内容解释的原因。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li>校准阶段是最大的单项增益：F1 从 0.670 升到 0.824，干净切片误报从 0.43% 降到 0.05%（约八分之一），而片内排序几乎不动（0.952 到 0.959）。提升的是阈值的可迁移性，不是排序能力。</li>
+<li>训练顺序关键，步数很快饱和：单阶段训练任意损失组合停在 F1 0.76 左右，500 步之后加到 1,500 或 3,000 步不再提升；去掉光度不变性配对会下降，更复杂的损失与增强没有额外收益。</li>
+<li>全局状态常数与域绑定：把显微图像的参考常数用在照片上，RTF MAE 升到 0.080，读数偏高 21–26%；照片用 COCO 常数则 DPDD 各 AUC 变化不超过 0.01。</li>
+<li>定位分辨率是硬边界：模糊图在 16 像素网格上，合成区域测试中 24 px 区域 Dice 0.63、384 px 达到 0.95；EBD 的全清晰图像与 224 px 纯模糊瓦片是两个明确的失败场景。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00451v1-BlurQuery-Blur-in-Physical-Pixels-as-an-Acquisit__crop-p4-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 4 页｜重点看 BlurQuery、GrandQC 与 Laplacian 三行：Laplacian 的像素排序 AUC 已接近 BlurQuery（0.970 对 0.993），单阈值 F1 却只有 0.429 对 0.783，说明分数依赖内容时阈值无法跨切片固定。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00451v1-BlurQuery-Blur-in-Physical-Pixels-as-an-Acquisit__crop-p6-fig-3.png" alt="Figure 3"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 3 · 第 6 页｜(a) 漂移比例在约 9 px 前保持低位，11–12 px 间越过 50%；(b) 预测 UNI2-h 特征漂移的 AUC 显著高于各对焦度量；(c) 只保留最清晰一半时，漂移比例从基准 51% 降到 20%。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>原文承认的适用范围</strong>：容差研究只覆盖一台扫描仪、一种组织与 UNI2-h 一个编码器，曲线需按模型与采集协议分别拟合；漂移标签部分依赖 BlurQuery 选择参考层，改用 Tenengrad 选参考后平均 AUC 变化小于 0.005，但这不构成完全独立。方法没有「信号」概念，纯噪声图会被读成清晰，读数需先用信号强度把关；模糊图在 16 像素网格上，小区域定位差；模型约 3 亿参数，偏重。</li>
+<li><strong>跨设备结果暴露的边界</strong>：显微镜 C 的平面是三次独立扫描，噪声底翻倍，固定阈值无法满足任何预算，只有改用自身噪声底才与基线持平；自然照片上，仅排序模糊小瓦片的 224 px 设定落后。</li>
+<li><strong>推断 · 最脆弱假设</strong>：单位定义依赖局部点扩散函数在支撑域内恒定的卷积模型，在深度与运动边界只近似成立；跨域迁移还假设「合成运动模糊监督加无标注校准」足以覆盖真实去焦，C 的结果说明当跨扫描配准噪声抬高噪声底时，绝对阈值会失效。若目标域的主要退化不是模糊（噪声、压缩、染色差异），读数与容差曲线都缺少定义。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：把组合规则扩展到噪声、压缩等多重退化，并与感知型 IQA 的分布读出联合标定，检验模型的容差曲线能否作为服务时的质量门控信号；另一条路径是把 300M 模型蒸馏成轻量前端，在采集端实时给出可信度图。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文要解决的问题是：在采集现场没有参考图的条件下，判断模糊是否超出下游模型的容忍度。做法是先用点扩散函数二阶矩定义一个有卷积可加性的物理像素单位，在合成运动模糊上做密集监督，再用无标注显微图像和重新模糊一致性损失校准绝对尺度，推理时用局部注意力输出无缝的逐像素模糊图。实证上，该方法在 RTF 去焦量上误差低于专门的估计器，在 441 张病理全片上用单一阈值取得逐片 Dice 0.644（最好的已发布工具为 0.425），并能从单张图像预测病理基础模型特征的漂移（AUC 0.847 对 0.602），最终把模糊图读成预测变化与重采区域的可信度图。它的实质价值在于把「质量」写成可跨采集复用的物理量，而不是每批数据重新拟合的分数。</p>
+<p>研究关联：对以 IQA 评分与多模态评分为主的研究，本文可直接借用的是评测协议而非网络结构——用特征漂移定义退化容忍度、用逐片留一验证操作点、用固定预算反推阈值，这套思路可以迁移到「评分模型的输出在何种退化强度下开始不可信」的问题上，补充目前以 SRCC/MAE 为主的评测。两阶段训练中「排序已好、绝对尺度依赖内容」的诊断，与分布式 IQA 读出面临的问题形式相近；无标注自校准加锚点固定尺度，可作为跨库适配与绝对分数校准的参考。可信度图把空间质量图映射到下游输出变化，对可解释质量定位类工作也有启发。不适用的部分同样明确：本文评价对象是采集缺陷与模型特征漂移，不涉及人类感知 MOS；只处理模糊一种失真，没有覆盖噪声、压缩等 IQA 常见维度；300M 的 DINOv3 主干与轻量、端侧 IQA 的目标存在直接冲突，方法部分只宜参考其单位定义与校准损失。</p></div><script type="application/json" id="md-paper-2">"# BlurQuery: Blur in Physical Pixels as an Acquisition Test for Vision Models\n\n- 原文：https://arxiv.org/abs/2612.00451v1\n- 版本：2612.00451v1\n\n## 📌 一句话速览\n\n从单张图像预测以物理像素为单位的稠密模糊图，零样本跨染色与扫描仪迁移阈值，并把模糊图读成下游模型预测的可信度图。\n\n## Q1. 这篇论文试图解决什么问题？\n\n图像越来越多地为模型而非为人采集：切片扫描仪把组织送进病理基础模型，相机把画面送进检测器或向量索引。采集者必须在拍摄当时、没有参考图的条件下判断这帧图像对下游模型是否够用。模糊是最常见的采集缺陷，这个判断包含两个问题：给定模型能容忍多少模糊，以及每个区域是否都落在容忍范围内、哪些部分必须重采。现有工具无法回答其中任何一个。\n\n### 二值掩码把「是否模糊」交给标注者\n模糊检测器（Shi et al., 2014；Zhao et al., 2018；D-DFFNet, 2023）与病理质控工具（HistoQC, 2019；GrandQC, 2024；SlideInspect, 2026）输出的是「模糊／不模糊」的分割掩码，边界取决于训练集标注者对「多少模糊算模糊」的判断。不同数据集的标注口径不同，同一阈值无法跨数据集使用，掩码本身也无法与具体模型的容忍度对照。\n\n### 对焦度量给出依赖内容的无单位分数\n经典对焦度量（Tenengrad, 1988；SML, 1994）与学习型对焦评分（FocusLiteNN, 2020）能在同一视野内很好地排序焦平面，但分数值随内容、染色和传感器漂移：同一个数值在不同图像上代表不同的模糊量。内容一变，分数不再可比，固定阈值就失去意义。\n\n### 去焦估计器有物理量纲但受限于训练域\nDMENet（2019）一类去焦图估计器直接回归物理模糊半径，是与本文最接近的任务，但它们只在照片的某一种模糊上训练。本文在它们自己的 RTF 基准上复算，误差仍高于本文方法，说明跨域精度不足以支撑采集决策。\n\n论文的目标因此可以写得很具体：让模糊读数本身带有物理量纲，使模型的容忍度只需测一次，就能用于任意一次新的采集。\n\n## Q2. 有哪些相关研究？\n\n### 1. 对焦度量与病理对焦评分\n梯度与拉普拉斯类算子（Tenengrad，Krotkov 1988；SML，Nayar & Nakagawa 1994；系统评测见 Pertuz et al., 2013）原本用于在同一内容的多张视图中挑出最清晰的一张，内容依赖在比较中相互抵消。病理领域的 FocusPath（Hosseini et al., 2020）、DeepFocus（2018）与 FocusLiteNN（2020）把对焦质量当作逐块回归或分类任务来学习，输出每块一个无单位分数。\n\n- **共同局限**：只保证同一视野内的相对排序，分数随内容、染色与传感器漂移，无法给出跨图像可比的绝对量，自然也无法写成模型可接受的阈值。\n- **本文差异**：输出以物理像素为单位的绝对模糊量，标定一次后同一阈值可跨切片、染色与扫描仪使用。\n\n### 2. 模糊检测与去焦图估计\n模糊检测（Shi et al., 2014；Zhao et al., 2018；LBP，Yi & Eramian 2016；D-DFFNet，Jin et al., 2023）分割照片中的模糊区域，监督目标是人画的边界；去焦图估计（Zhuo & Sim, 2011；D'Andrès et al., 2016；DMENet，Lee et al., 2019）预测逐像素模糊半径，是最接近本文的任务，但现有估计器只在照片去焦上训练。\n\n- **共同局限**：检测边界依赖各数据集的标注口径，估计器绑定单一模糊类型与单一域，换域后精度下降。\n- **本文差异**：用同一标量同时定义运动模糊、去焦及其叠加，加入无标注自校准，并在真实去焦、病理切片与荧光 z 栈上验证跨域行为。\n\n### 3. 病理质控与模型鲁棒性评测\nHistoQC（2019）、PathProfiler（2022）、GrandQC（2024）与 SlideInspect（2026）用规则或有监督分割器标记包括离焦在内的伪影，Kohlberger et al.（2019）已证明对焦质量会改变癌症检测器的输出。鲁棒性一侧，Dodge & Karam（2016）与 Hendrycks & Dietterich（2019）用已知强度的合成模糊说明识别模型会退化，选择性预测（Geifman & El-Yaniv, 2017）提供了按置信度决定是否采用预测的评测框架。\n\n- **共同局限**：质控工具按标注判定「模糊」，不回答给定下游模型能吸收多少模糊；鲁棒性研究注入已知强度的模糊，处理的是正向问题。\n- **本文差异**：在真实采集、模糊量未知的条件下仅凭图像预测模型特征是否漂移，给出容差曲线与可迁移的操作点。\n\n## Q3. 论文如何解决这个问题？\n\n整体思路是输入一张图，输出逐像素的模糊量 s。骨干为 DINOv3 ViT-L/16 编码器（Siméoni et al., 2025）加 DPT 解码头（Ranftl et al., 2021；256 通道，取第 5、11、17、23 层特征，Softplus 输出），约 3 亿参数。训练分两段：先用高帧率视频合成带稠密标签的运动模糊做有监督回归，再在没有标注的显微图像上做 500 步自校准，把读数锚定到物理单位；推理时用局部注意力让任意尺寸的图像无缝拼接。图 1 给出直观效果：同一场景在 f/4 与 f/22 下的读数中位数为 9.0 px 与 2.6 px，无需参考图；九层荧光 z 栈按读数排序后，UNI2-h（Chen et al., 2024）特征漂移随读数单调上升。\n\n### 1. 以点扩散函数二阶矩定义的物理单位\n设 k 为图像像素中的局部点扩散函数，质心为 μ，定义模糊量\n\n$$s=\\sqrt{12}\\left(\\int \\lVert \\mathbf{x}-\\boldsymbol{\\mu}\\rVert^{2}\\,k(\\mathbf{x})\\,d\\mathbf{x}\\right)^{1/2}$$\n\n即 √12 倍的点扩散函数 RMS 半径。它只取二阶矩，不描述核的形状，也不是轴向对焦误差；常数 12 使得长度为 L 的均匀运动拖影读数为 L，逐轴标准差为 σ 的各向同性高斯读数为 √24σ。二阶矩在卷积下可加，于是相互独立的模糊满足\n\n$$s(k_1 * k_2)^2 = s(k_1)^2 + s(k_2)^2.$$\n\n这个标量同时定义运动模糊、去焦及两者的混合，可以精确换算到已有去焦基准的单位（σ = s/√24），而组合规则本身不需要标签就能在训练中施加。规则在核于支撑域内恒定时精确成立，在深度与运动边界处模糊不再是卷积，只能近似满足。\n\n### 2. 合成监督与无标注自校准两阶段训练\n第一阶段用运动模糊做密集监督。作者录制 6,778 段 2704×1520、240 fps 的动作相机视频，切成 13,870 个片段；ABME（Park et al., 2021）按运动量插入 1、3 或 7 帧中间帧，让相邻帧位移不超过约 2 像素，再在线性光下按模拟曝光做梯形加权平均，SEA-RAFT（Wang et al., 2024）光流沿曝光累积得到逐像素路径长度作为标签。发布的训练集含 194,999 张带密集标签的图像。训练时解冻编码器，编码器学习率 10⁻⁵、头 10⁻⁴，AdamW 加 Huber 损失训练 25 轮。第一阶段结束后模型在同一图像内排序良好，但绝对数值随内容和输入尺寸漂移，且从未见过去焦。\n\n第二阶段用无标注显微图像校准绝对尺度。每组样本含一个裁片和两份用已知核 K 重新模糊的副本（圆盘、环、高斯、运动及混合核，模糊量 a 最大到 60 px），通过模拟传感器渲染。四个损失中重新模糊一致性是主信号：\n\n$$s(I*K)^2 - s(I)^2 = a^2,$$\n\n它直接施加组合规则；一个 1.6 px 的固定锚点（针对下采样 6–8 倍的裁片）钉住绝对水平；另外两项分别保证对亮度、对比度和色彩的光度不变性，以及同像素在不同尺寸裁片中读数一致。阶段顺序比损失形式更重要：联合训练两阶段或跳过第一阶段直接校准，在 SlideInspect 开发子集上只到 F1 0.76–0.77，两段式达到 0.82。\n\n### 3. 局部推理与可信度图\n全局注意力会让每个读数依赖整个视野，分块推理在瓦片边界不一致。推理时把注意力限制在半径 32 个 token 的邻域，旋转位置编码固定到网格，并把依赖图像的全局状态（类别 token、寄存器 token 与头归一化统计）替换为从 32 张域内无标注参考图一次性计算的常数（照片用 COCO val2017，显微用 32 张无标注 SlideInspect 瓦片）。超出单次处理的图像按 2,048 px 上下文开窗，开窗与单次推理的图平均相差 0.016 px，因此任意尺寸的图都没有接缝。\n\n当容差曲线在标定切片上测得后，它可以把新的采集直接读成可信度图。曲线 g(s) 是分类器输出的单位：一个 2 mm 区域的中位读数为 s 时，P(cancer) 相对对焦采集的平均绝对变化（8 px 以下 0.05，12 px 处 0.11，20 px 处 0.22）。对新的 z 栈，取每个区域在九个平面上的最佳读数 s* = min_z s_z 查表，得到的就是该区域预期偏离对焦输出的幅度；超过操作点的区域只能重新采集。这张图评价的是与对焦采集的一致程度，而非预测正确性。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n论文在三个场景验证「量对不对」与「阈值能不能迁移」。RTF 用 22 张带逐像素高斯 σ 真值的真实照片，直接按 σ = s/√24 换算、不做任何拟合；在噪声水平 0、1、1.6 下，BlurQuery 的 MAE 为 0.050、0.065、0.078，DMENet 为 0.077、0.101、0.158，三档的配对 bootstrap 区间都不含零（表 1）。只用第一阶段的模型读数偏低约 35%（MAE 0.106、0.137、0.200），说明把单位迁移到去焦靠的是从未见过照片的校准阶段。\n\n主结果是 SlideInspect：441 张全片、四种染色（289 H&E、96 IHC、28 PAS、28 张三色）、56 张含模糊，共 79 亿组织像素；阈值在一半切片上选取、应用到另一半。Laplacian 的像素排序 AUC 已接近 BlurQuery（0.970 对 0.993），但单一阈值的 F1 只有 0.429 对 0.783——排序好不等于阈值能固定，这是全文的核心对照。\n\n| 方法 | 像素 AUC（合并） | 单阈值 F1 | 逐片 Dice | 干净片误报 |\n| --- | --- | --- | --- | --- |\n| BlurQuery（零样本） | **0.993** | **0.783** | **0.644** | **0.12%** |\n| GrandQC | 0.844 | 0.390 | 0.425 | 1.71% |\n| FocusLiteNN | 0.966 | 0.384 | 0.377 | 0.31% |\n| Laplacian 能量 | 0.970 | 0.429 | 0.373 | 0.20% |\n| DMENet | 0.925 | 0.220 | 0.355 | 4.46% |\n\n数据集作者公开的有监督分割器 Dice 为 0.677，但未说明是按片平均还是合并计算；若是按片平均，BlurQuery 低约 0.03（0.644 对 0.677），若为合并，BlurQuery 反而领先（0.783 对 0.677）。作者只主张较弱的结论：未在该数据上训练过的方法与有监督模型相差不超过 0.03 Dice。\n\n其余基准各有分工。模糊区域检测在 CUHK 与 DUT 上超过 LBP、落后有监督的 D-DFFNet 0.03 与 0.01，但在 300 张几乎全清晰的 EBD 图像上反转（MAE 0.036 对 0.285）：在永远含模糊的图像上训练的检测器没有「无模糊」概念。FocusPath 上逐片 SRCC 为 0.876，低于已发布模型，但那些模型的划分把测试切片泄漏进了训练；按整片留出重训后 DenseNet-13 降到 0.731、ResNet-50 为 0.829，未见过测试切片的方法中 BlurQuery 最高。TCGA@Focus 上盲审发现 581 个标记类瓦片中有 167 个实为清晰，修正标签后各方法差异不再显著。\n\n### 2. 模糊容差测量与下游预测\n第二类实验回答「模型能忍多少模糊」。16 张前列腺切片经九层焦面扫描，每个 tile 以 UNI2-h 特征相对最清晰层的 1−cos 距离作为漂移标签，噪声底由读数与参考层相差 1 px 以内的 z 层漂移的第 95 百分位确定，共 762,861 个 tile、610 万个 tile z 层（图 3）。BlurQuery 在 16 张切片上预测漂移的平均 AUC 为 0.847［0.789, 0.885］，最好的替代分数为 0.602；在六张标定切片上为 0.885 对 0.677。容差曲线显示漂移比例在约 9 px 前保持低位、11–12 px 间越过 50%、20–22 px 达到 0.80–0.98；只保留最清晰一半时，漂移比例从基准 51% 降到 20%，FocusLiteNN 为 40%、SML 为 44%、Tenengrad 为 53%（与随机一半无异）。\n\n操作点可以迁移：20% 预算对应阈值 12.0 px［11.6, 12.4］，保留 52% 的 z 层；逐片留一时，保留部分的实际漂移为 15–26%，在四张高漂移的留出切片上为 10%、10%、11%、14%。漂移会传导到预测：P(cancer) 的平均绝对变化从 8 px 以下的 0.04 升到 12–14 px 的 0.12、20 px 以上的 0.21，跨越 0.5 的翻转调用从 5% 升到 23%；16 张切片合计，良性区域 P(cancer) 从 0.15 升到 0.23，癌症区域从 0.49 降到 0.35，同一模糊区间内的 AUC 从 0.92 降到 0.71，误报与漏诊同时出现。覆盖统计另给出采集端结论：六张对焦占优的切片有 5–31% 的 tile 从未在 10 px 以下被拍到，另外十张为 49–83%。\n\n### 3. 跨显微镜与自然照片\n在另外两台荧光显微镜上重复漂移协议：B（皮肤）四张切片全部领先，合并 AUC 0.873 对 0.805；C（前列腺，三个平面是三次独立扫描）噪声底是主研究的两倍，四例中三例领先，但按自身噪声底计算与基线差距不显著（0.760 对 0.748）。在 DPDD 的 500 个真实光学去焦场景上，对 ConvNeXt-B、DINOv2 ViT-B/14、CLIP ViT-B/16、ViT-B/16 与 ResNet-50 五个模型，448 px 瓦片合并 AUC 0.879 对 0.765，224 px 为 0.850 对 0.756；场景内排序在 448 px 下五个模型全胜，但在「只有模糊瓦片」的 224 px 设定下对两个模型落后、三个持平，纹理分层后五个模型里四个落后（−0.033 到 −0.060）。原因在内容混淆：经典度量在清晰瓦片上就能以最高 0.66 的 AUC 预测纯 8 px 平移造成的特征变化，这帮助它们排序全模糊的瓦片，也正是它们的分数无法跨内容解释的原因。\n\n### 关键消融与边界分析\n- 校准阶段是最大的单项增益：F1 从 0.670 升到 0.824，干净切片误报从 0.43% 降到 0.05%（约八分之一），而片内排序几乎不动（0.952 到 0.959）。提升的是阈值的可迁移性，不是排序能力。\n- 训练顺序关键，步数很快饱和：单阶段训练任意损失组合停在 F1 0.76 左右，500 步之后加到 1,500 或 3,000 步不再提升；去掉光度不变性配对会下降，更复杂的损失与增强没有额外收益。\n- 全局状态常数与域绑定：把显微图像的参考常数用在照片上，RTF MAE 升到 0.080，读数偏高 21–26%；照片用 COCO 常数则 DPDD 各 AUC 变化不超过 0.01。\n- 定位分辨率是硬边界：模糊图在 16 像素网格上，合成区域测试中 24 px 区域 Dice 0.63、384 px 达到 0.95；EBD 的全清晰图像与 224 px 纯模糊瓦片是两个明确的失败场景。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **原文承认的适用范围**：容差研究只覆盖一台扫描仪、一种组织与 UNI2-h 一个编码器，曲线需按模型与采集协议分别拟合；漂移标签部分依赖 BlurQuery 选择参考层，改用 Tenengrad 选参考后平均 AUC 变化小于 0.005，但这不构成完全独立。方法没有「信号」概念，纯噪声图会被读成清晰，读数需先用信号强度把关；模糊图在 16 像素网格上，小区域定位差；模型约 3 亿参数，偏重。\n- **跨设备结果暴露的边界**：显微镜 C 的平面是三次独立扫描，噪声底翻倍，固定阈值无法满足任何预算，只有改用自身噪声底才与基线持平；自然照片上，仅排序模糊小瓦片的 224 px 设定落后。\n- **推断 · 最脆弱假设**：单位定义依赖局部点扩散函数在支撑域内恒定的卷积模型，在深度与运动边界只近似成立；跨域迁移还假设「合成运动模糊监督加无标注校准」足以覆盖真实去焦，C 的结果说明当跨扫描配准噪声抬高噪声底时，绝对阈值会失效。若目标域的主要退化不是模糊（噪声、压缩、染色差异），读数与容差曲线都缺少定义。\n- **推断 · 可验证延伸方向**：把组合规则扩展到噪声、压缩等多重退化，并与感知型 IQA 的分布读出联合标定，检验模型的容差曲线能否作为服务时的质量门控信号；另一条路径是把 300M 模型蒸馏成轻量前端，在采集端实时给出可信度图。\n\n## Q6. 总结一下论文的主要内容\n\n论文要解决的问题是：在采集现场没有参考图的条件下，判断模糊是否超出下游模型的容忍度。做法是先用点扩散函数二阶矩定义一个有卷积可加性的物理像素单位，在合成运动模糊上做密集监督，再用无标注显微图像和重新模糊一致性损失校准绝对尺度，推理时用局部注意力输出无缝的逐像素模糊图。实证上，该方法在 RTF 去焦量上误差低于专门的估计器，在 441 张病理全片上用单一阈值取得逐片 Dice 0.644（最好的已发布工具为 0.425），并能从单张图像预测病理基础模型特征的漂移（AUC 0.847 对 0.602），最终把模糊图读成预测变化与重采区域的可信度图。它的实质价值在于把「质量」写成可跨采集复用的物理量，而不是每批数据重新拟合的分数。\n\n研究关联：对以 IQA 评分与多模态评分为主的研究，本文可直接借用的是评测协议而非网络结构——用特征漂移定义退化容忍度、用逐片留一验证操作点、用固定预算反推阈值，这套思路可以迁移到「评分模型的输出在何种退化强度下开始不可信」的问题上，补充目前以 SRCC/MAE 为主的评测。两阶段训练中「排序已好、绝对尺度依赖内容」的诊断，与分布式 IQA 读出面临的问题形式相近；无标注自校准加锚点固定尺度，可作为跨库适配与绝对分数校准的参考。可信度图把空间质量图映射到下游输出变化，对可解释质量定位类工作也有启发。不适用的部分同样明确：本文评价对象是采集缺陷与模型特征漂移，不涉及人类感知 MOS；只处理模糊一种失真，没有覆盖噪声、压缩等 IQA 常见维度；300M 的 DINOv3 主干与轻量、端侧 IQA 的目标存在直接冲突，方法部分只宜参考其单位定义与校准损失。\n"</script></article><article class="paper-card" id="paper-3"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 3/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2612.00307v1" target="_blank" rel="noreferrer">Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing</a></h3><div class="paper-meta">版本：2612.00307v1 · Hexuan Wang, Zixian Ma, Ranjay Krishna, Jaemin Cho · Rerank：0.019</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2612.00307v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-3">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-3">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>论文提出渲染归因：用一次彩色 id 渲染把每个渲染像素追回绘制它的代码，匹配参考元素并逐元素打分，再以元素级学分改写 GRPO 的优势分配；五个基准的 28 项比较全部提升，VFIG-Bench 的 LPIPS 降低 23%，训练步耗时最多增加 1.3%。</div><div class="paper-body" id="body-paper-3"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>图像转代码任务要求模型看一张参考图，写出能在渲染器中复现它的程序，语言可以是 SVG（图标、示意图）、TikZ（论文插图）或 HTML（网页截图）。好程序要满足两个条件：渲染结果接近原图，代码结构（分组、共享样式）便于后续修改。目前有两条获得路径：图像转代码模型一次性写出程序，再用强化学习按渲染图与参考图的相似度优化；或者让编码智能体从草稿出发，多轮比较渲染图并编辑。两条路径的反馈都停留在整张图这一层，而程序由成百上千行彼此独立的代码组成，这造成了两处具体障碍。</p>
+<p><strong>一个程序只拿一个分数，画对的代码和画错的代码无法区分。</strong> GRPO 的做法是同一张图采样若干程序，按渲染相似度标准化出程序级优势，再把这个数值原样赋给程序的每个 token。于是同一份 SVG 里，颜色正确的方框和位置错误的方框得到完全相同的学习信号，模型只能在多次训练步骤里，从不断累加的图像级奖励中反推哪一行该改。论文在 256 个采样程序上统计，SVG、TikZ、HTML 三种语言分别有 36%、38%、27% 的元素 token，其元素局部优劣与程序级优势的符号相反——也就是说，这些代码明明在所在元素上做得比组内平均更好（或更差），却被程序整体分数带向了反方向。</p>
+<p><strong>差异图能指出哪里不同，却指不出改哪一行。</strong> 编码智能体常用的工具是渲染、并排比较和像素差异热图。热图告诉 agent 哪个区域错了，但一个错误方框可能对应几十行嵌套元素，颜色错误甚至可能落在热图之外（图 4 中的 Encoder 方框颜色错误就是一个例子）。要把反馈变成可执行的修改，还需要一条从像素回到代码行的链接，以及“改成什么值”的建议。</p>
+<p><strong>难点在于“元素”这个中间层并不天然存在。</strong> 要把反馈落到元素上，必须先回答两个问题：每个渲染元素由哪段代码画出，包括自己不画像素、只影响其他元素外观的共享定义（如被三支箭头共用的箭头头部 &lt;marker&gt;）；以及每个参考元素对应哪个渲染元素、被复现得多好。第二问比看上去麻烦：一根细线偏移两像素时与参考完全不重叠，按像素重叠率判断会被判成彻底失败，这与人的判断相悖。论文的目标，就是把整图级反馈改写成指向具体代码的细粒度信号，并让同一套机制在训练和推理编辑中复用。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 以渲染结果为奖励的图像转代码强化学习</h4>
+<p>这条路线先用视觉语言模型生成矢量图或网页代码，再在渲染图上计算奖励做强化学习：StarVector 生成 SVG，DeTikZify 生成科学图表用的 TikZ，VFIG 处理复杂科学插图的 SVG，SciTikZer 用双自一致性奖励训练 TikZ 生成，VinciCoder 采用由粗到细的视觉强化学习；网页一侧有 WebSight 数据集、Design2Code 基准与 Sketch2Code 评测。近期的奖励设计越来越细，例如 GeoSVG-RL 加入几何约束，RULER 让视觉语言模型按评分细则判定，GVR-Coder 组合多种渲染信号。</p>
+<ul>
+<li><strong>共同局限</strong>：这些细粒度奖励最终仍会合成一个标量，再平均地发给程序的所有 token，奖励描述得更细，但发送方式没有变。</li>
+<li><strong>本文差异</strong>：保留原有奖励函数不动，只改变这个数在代码上的分配方式，因此可以直接叠加在上述任何奖励之上。</li>
+</ul>
+<h4>2. 沿生成过程分配学分的强化学习方法</h4>
+<p>更细的信用分配通常沿时间轴展开。PPO 用学习到的价值函数把序列奖励分摊到 token，GRPO 用组内基线替代价值函数；过程奖励模型逐步打分，分段奖励按片段给分，VinePPO 用蒙特卡洛 rollout 重新估计中间步骤的价值，面向代码生成的工作在执行轨迹首次分岔的语句处分配学分。与本文最接近的是 IR4RL：它在图像转代码任务中把每个程序前缀渲染出来，按前缀的画面质量为生成步骤分配学分。Visual-SDPO 则把重叠、文字被裁剪等视觉缺陷追溯到相关语句，并据此加权自蒸馏损失。</p>
+<ul>
+<li><strong>共同局限</strong>：学分按书写顺序或渲染前缀发放，需要额外的 rollout 或大量前缀渲染（IR4RL 每个 TikZ 程序的中位渲染次数是 22 次，训练步耗时是本文方法的 1.8 倍）；而且依赖“后写的代码影响后面步骤”的假设，在 HTML 中后出现的代码可能移动更早的元素，按顺序分配就会错位。</li>
+<li><strong>本文差异</strong>：按空间分配，按 token 画出了哪个元素而不是何时写出；每个程序只需一次额外渲染，不需要学习模型，也不依赖书写顺序。</li>
+</ul>
+<h4>3. 写图代码智能体的视觉反馈与可编辑性</h4>
+<p>编码智能体通过工具读取执行反馈来改代码，SWE-agent 总结了这类工具接口的设计，Self-Refine 把同样的自反馈循环用于生成任务。在图形代码方向，Render-in-the-Loop 与 DrawAI 让 agent 比较渲染图与参考图并迭代修正，RefineSVG 训练模型从残差图直接修正 SVG；VectorHarness 关注从图形中恢复保留关系的可编辑结构。编辑能力也有专门基准：EdiTikZ、Vector-Bench、VectorEdits、VectorGym 考察模型能否按指令修改既有矢量代码。</p>
+<ul>
+<li><strong>共同局限</strong>：这些信号描述的是“渲染图与参考图在哪里不同”，agent 仍需自行把差异区域对应到成百上千行代码中的某一行。</li>
+<li><strong>本文差异</strong>：在差异图之上补一条像素到代码行的链接，并额外给出经过重渲染验证的具体取值修改，agent 可以直接执行。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>整体思路可以概括为一句话：渲染器本来就知道每段代码画了哪些像素，因此不用学习模型去猜测，直接向它查询。一次训练迭代的处理流程是：对同一张参考图采样 8 个程序并渲染；为每个程序生成一张“id 渲染”，其中每个绘制单元被重绘为唯一的颜色，于是每个像素都能读出它所属的代码单元；把渲染元素与参考元素做一对一匹配；对每一对打分，并在 8 个采样之间标准化，得到元素级优势；最后把程序级优势与元素级优势混合后发给对应 token。同样的三个组件在推理阶段变成三个 agent 工具。训练流程见图 2。</p>
+<h4>1. id 渲染：把像素追回到代码单元</h4>
+<p>对每个程序多做一次渲染，把所有绘制单元改用唯一颜色绘制、几何形状保持不变，像素颜色就唯一确定了所属单元，这些像素合并起来就是一个“元素”。各语言对“一个单元”的定义不同：SVG 中每个直接绘制的 rect、path、text 各算一个单元，因此方框和它的标签是两个单元；TikZ 的一个 \node 同时画形状和文字，算一个单元；HTML 的文字归属于所在的 div，也算一个单元。TikZ 编译成 PDF 后无法逐图形改色，论文改为在每个绘制语句前插入不可见的彩色标记，把其后的内容归属给该语句。</p>
+<p>自己不画像素但影响多个元素外观的代码，论文称为共享定义，例如 SVG 的 &lt;marker&gt; 与分组、HTML 的 CSS 规则、TikZ 的命名样式与作用域。论文沿代码中的引用关系（id、类名、选择器）追踪这些依赖，使每个渲染元素同时关联到“直接绘制它的单元”和“控制它外观的共享定义”（图 3）。</p>
+<h4>2. 匹配与打分：判断元素被复现得多好</h4>
+<p>训练时参考元素来自生成参考图的原始程序，用同一套追踪流程提取，因此两侧元素是同构的。匹配要解决元素不重叠时的对应问题，论文选用对称 Chamfer 距离 $d(e,\hat{e})$ 度量两组像素的接近程度，再转换成相似度并以匈牙利算法求全局最优的部分一一匹配：</p>
+<p>$$\mathrm{sim}(e,\hat{e})=\exp\!\left(-\frac{d(e,\hat{e})^2}{2\tau^2}\right),\qquad m=\arg\max_{f\in\mathcal{M}}\sum_{e\in E_x}\mathrm{sim}\big(e,f(e)\big)$$</p>
+<p>其中 $\tau$ 取图像对角线长度的 3%，$\mathcal{M}$ 是所有合法部分一一匹配的集合；相似度低于 $10^{-3}$ 的配对直接丢弃，两侧元素都记为未匹配。语言差异通过规则处理：SVG 中文字只能和文字配对；TikZ 与 HTML 允许跨绘制类型匹配，但乘以 0.8 或 0.6 的折扣；文字还会乘以字符串相似度，避免“位置对、内容错”的标签被判为满分。</p>
+<p>匹配完成后，每个参考元素的保真度分数由外观项和几何项平均得到：</p>
+<p>$$s_e=\tfrac{1}{2}(a_e+g_e),\qquad a_e=1-\mathrm{LPIPS}_e(\hat{x},x),\qquad g_e=\frac{1}{|T|}\sum_{t\in T}\mathrm{Dice}_t\big(e,m(e)\big)$$</p>
+<p>外观项 $a_e$ 只在属于该元素的像素上计算 LPIPS，并且只读取 VGG 的前两层，感受野不超过 14 像素，这样一个元素的误差很难污染邻居的分数（附录实测 93% 的误差留在编辑像素 4 像素以内）。几何项 $g_e$ 是容差 Dice 在 $T=\{0,1,2,4,\dots,64\}$ 像素上的平均：容差为 $t$ 时，落在对方元素 $t$ 像素以内的像素就算匹配。取平均而不是单一容差，是为了让偏移 2 像素和偏移 20 像素的线得到不同分数，又不用为每种语言手调阈值；论文验证这组容差在三种语言上都与最优单容差持平。两个项各管一件事：外观项能发现颜色错误但分不清偏移多少，几何项能量出偏移但不看颜色，单独使用都更差。</p>
+<h4>3. RA-GRPO：把元素分转换成 token 级优势</h4>
+<p>程序级优势 $A_i$ 仍按 GRPO 的方式计算，奖励由图像相似度与元素匹配 F1 组成。元素级部分先把每个参考元素的分数在 8 个采样之间标准化：$z_{ie}=(s_{ie}-\mu_e)/\max(\sigma_e,\epsilon)$，均值为正表示该采样在这个元素上比同组平均画得好，与整个程序的得分无关。负责绘制该元素的代码所含 token 取这些标准分的均值，共享定义取使用它的那些元素的均值。最终每个 token 的优势为</p>
+<p>$$A_{ik}=(1-\lambda)A_i+\lambda\,\bar{z}_{ik},\qquad \lambda=0.5$$</p>
+<p>没有任何元素覆盖的 token（如程序头、未匹配元素的代码）保留 $A_i$；每个图像的全部 token 优势再用一个公共因子缩放，使总幅度与 GRPO 相等。这一步设计很关键：RA-GRPO 改变的是优势的去向，不是优势的总量，因此任何性能差异都不能归因于“更新幅度更大”。为防止同组采样几乎相同时把微小差异放大成极端值，标准化分母设有下限 0.02 与 $\epsilon$，单 token 优势还被裁剪到 $[-2,2]$；渲染样本少于 4 个时退回到 GRPO 的优势。渲染失败的程序只在解析或编译失败的那一行之后获得负优势，避免惩罚前面正确的代码。</p>
+<p>视觉保真度看不出一件事：两个程序渲染结果接近，但一个把相关元素分在一组、另一个散落各处，后者的代码更难改。论文为此增加代码感知奖励 $R_{\text{code}}=\frac{1}{3}\big[(1-\mathrm{LPIPS})+F_1+\frac{1}{2}(\mathrm{Rel}+E)\big]$，其中 Rel 衡量参考程序的分组与共享样式被保留的比例，E 衡量移动分组、改共享样式所需的代码修改量。对应的结构学分把每个控制至少两个元素的参考定义与各采样中的生成定义按 Jaccard 式重叠度打分，标准化后发给该定义的 token（图 5）。同一 token 同时获得元素学分与结构学分时，先在各自类别内取平均，再把两个结果平均。</p>
+<h4>4. 推理阶段的三个归因工具</h4>
+<p>同一套组件在 agent 编辑时变成工具，叠加在 Claude Code 已有的渲染、比较、像素差异工具之上：who_draws 接收一个像素坐标，借助 id 渲染返回画它的代码行以及控制其外观的共享定义；fit 接收一行代码，单独渲染该元素并移动像素来试候选的位置与尺寸，颜色直接从参考图像素读取，一秒内可评估数百个候选；findings 自动扫描整张图，按像素误差排序列出错位、错色、缺失、多余的元素，并把每个建议修改应用到代码副本上重渲染验证，只保留局部误差下降、整体像素误差与 LPIPS 不上升、其他元素不变的编辑。图 4 的例子中，findings 找出了差异热图漏掉的颜色错误，应用后 LPIPS 从 0.082 降到 0.007。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00307v1-Who-Drew-That-Pixel-Fine-Grained-Visual-Attribut__crop-p3-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 3 页｜训练流程的四步：id 渲染把每个像素标回代码行，渲染元素与参考元素一一配对，逐元素打分并在 8 个采样间标准化，最后按式(1)把元素分与程序级优势混合后分给 token。对照第 4 列可以看到，GRPO 给每一行同一个 +0.66，而本文让画错的两行（第 1、3 行）拿到负值。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>实验覆盖三种语言五个基准：SVG 用 VFIG-Bench（200 张）、分布外的 VFIG-OOD（198 张）与 SVG-Bench Emoji（200 张），TikZ 用 DaTikZ-v3 测试集（519 张），HTML 用 Design2Code（484 页）。每种语言训练一个 4B 起始模型，SVG 从 VFIG-4B 出发，TikZ 从 SciTikZer-4B 出发，HTML 缺少公开的 4B 模型，作者先在 44k 张 WebSight 页面上微调 Qwen3-VL-4B 作为共同起点。GRPO 与 RA-GRPO 使用同一奖励、数据、学习率、KL 设置、步数和失败程序处理方式，只差学分分配，作为对照的 IR4RL 也使用相同起点与步数。评测沿用各基准的既有指标（LPIPS、SSIM、DINOv2、KID、Compile、Design2Code 各分项等），并统一补充 DreamSim；渲染失败的程序不剔除，按失败计分。</p>
+<p>五个基准共 28 个“基准–指标”组合，RA-GRPO 全部优于 GRPO（表 2 至表 4）。在 SVG 上，LPIPS 从 20.6 降到 15.9（降幅 23%），SSIM 与 DINO 分别提升 4.9 与 2.5；分布外的 VFIG-OOD 上同样提升，说明增益不是只拟合训练分布。TikZ 上 LPIPS 从 48.2 降到 44.8，KID 从 26.5 降到 16.1，可编译程序比例从 92.1% 升到 96.1%，并在全部七项指标上超过按渲染前缀分配学分的 IR4RL——注意 IR4RL 的训练步耗时是本文方法的 1.8 倍。HTML 上 Design2Code 的块匹配从 69.0 升到 77.4，DreamSim 从 72.0 升到 77.7。</p>
+<div class="tablewrap"><table><thead><tr><th>基准与指标</th><th>GRPO</th><th>RA-GRPO</th><th>变化</th></tr></thead><tbody><tr><td>VFIG-Bench LPIPS↓</td><td>20.6</td><td><strong>15.9</strong></td><td>降低 23%</td></tr><tr><td>VFIG-Bench SSIM↑</td><td>74.8</td><td><strong>79.7</strong></td><td>+4.9</td></tr><tr><td>DaTikZ-v3 LPIPS↓</td><td>48.2</td><td><strong>44.8</strong></td><td>−3.4</td></tr><tr><td>DaTikZ-v3 Compile↑</td><td>92.1</td><td><strong>96.1</strong></td><td>+4.0</td></tr><tr><td>Design2Code Block↑</td><td>69.0</td><td><strong>77.4</strong></td><td>+8.4</td></tr><tr><td>Design2Code DreamSim↑</td><td>72.0</td><td><strong>77.7</strong></td><td>+5.7</td></tr></tbody></table></div>
+<p>成本方面，每个程序只需一次额外的 id 渲染，元素打分与学分路由每程序最多 64 毫秒 CPU 时间，训练步耗时最多增加 1.3%，整个训练运行的 GPU 小时与 GRPO 持平；得益于省去前缀渲染，TikZ 上甚至略快于 GRPO（表 1、表 14）。</p>
+<h4>2. 智能体编辑实验</h4>
+<p>在 100 张 VFIG-Bench 图像上评测 Claude Code 搭配两个模型：闭源的 Claude Sonnet 5.5 与开源的 Qwen3.8-27B。每个 agent 从自己无工具生成的 SVG 草稿出发，轮次预算取 2、4、8、16，两组唯一的差别是提示中多出一段工具说明、环境中多出三个归因工具。Sonnet 的草稿已经相当接近参考图（LPIPS 4.72），归因工具在四轮及以上的每个预算下仍把 LPIPS 降低 17%–32%，八轮时从 5.03 降到 3.44；四轮带工具的效果接近单独运行十六轮的最好结果，token 少 23%。Qwen3.8-27B 的收益更明显：无工具时它把大量预算花在写分析脚本上（十六轮时每图 14 次 shell 调用），很少真正编辑；有工具后每图平均八次编辑，四轮带工具就超过自己的十六轮结果，token 少 84%，十六轮时 LPIPS 低 22%。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>增益主要来自“把学分发给负责的代码”，而不是别的因素。</strong> 表 5 中，元素学分单独使用就把 LPIPS 从 20.6 拉到 16.9；把同样的标准分发到随机的代码行上（打乱归因），LPIPS 反而升到 22.7，比 GRPO 还差。这说明元素分本身的数值不是关键，发给正确的代码才是关键。</li>
+<li><strong>局部保真度与共享定义学分需要一起用。</strong> 只用匹配相似度替代真实保真度，或只把学分延伸到共享定义，成绩都在两者合用之下；两者合用得到最低的 LPIPS 15.9 与最高的 DreamSim 92.2。附录在三语言上的消融补充了一个条件依赖：在 HTML 中共享定义学分不可或缺，因为一条 CSS 规则经常决定很多元素的外观，去掉后 RA-GRPO 与 GRPO 持平。</li>
+<li><strong>结构学分只有同时进入奖励和学分时才起作用。</strong> 表 6 显示，仅把代码质量加入奖励（GRPO 的两行对比）能改善结构与编辑成本，但结构保留仍不完整；在同一代码感知奖励下再加入结构学分，组保留率 38.4→53.2、包含关系 53.6→80.2、训练中未见的编辑类型成本 85.8→92.0。反过来，只用外观奖励加元素学分时，共享填充色的保留率（26.6）比 GRPO（37.8）还低，说明元素学分不会自动带来结构质量。</li>
+<li><strong>归因本身的可信度有量化边界。</strong> 附录在训练后模型的输出上验证：id 渲染把 82%（SVG）、89%（TikZ）、95%（HTML）的墨迹像素归到真实归属单元，元素内部达到 94%–99%；错误几乎都落在元素边缘 1 像素以内，集中在 SVG 的文字与细线（37%–46%）。匹配在位移达到 $\tau/2$ 时仍能找回 91% 以上的真实配对，删掉 20% 元素几乎没有影响。真正会暴露问题的是两类情形：两个轮次预算下的反向案例——Sonnet 在两轮时因少数大改动把平均 LPIPS 拉到草稿之上（5.55 对 4.72）；以及不同语言共用同一组超参数（$\lambda$、容差集合、$\tau$）时，HTML 的收益中有很大一部分来自更少写出“完全不可用页面”（GRPO 119 页、RA-GRPO 76 页无法渲染），而不是在可渲染页面上逐项变好。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00307v1-Who-Drew-That-Pixel-Fine-Grained-Visual-Attribut__crop-p7-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 7 页｜SVG 主结果。只看 VFIG-4B 起始模型下的两行：奖励、数据与训练预算完全相同，仅学分分配不同，LPIPS 从 20.6 降到 15.9，SSIM 从 74.8 升到 79.7，DINO 从 91.2 升到 93.7；其余四列（VFIG-OOD、SVG-Bench Emoji）同向变化。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="assets/2026-12-03/2612.00307v1-Who-Drew-That-Pixel-Fine-Grained-Visual-Attribut__crop-p9-tab-6.png" alt="Table 6"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 6 · 第 9 页｜结构学分对代码组织与可编辑性的作用。比较同为 code-aware 奖励的两行 RA-GRPO：加入结构学先后，组保留率从 38.4 升到 53.2，包含关系从 53.6 升到 80.2，训练中未见的编辑类型成本从 85.8 升到 92.0，而外观指标基本持平。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>实验规模与统计强度有限。</strong> 每个基准只训练一次、比较单次运行（one run each），增益以配对 bootstrap 的半宽报告，但没有多种子方差；测试集为 200–519 张。SVG 上 3.6 分的 DreamSim 增益对应半宽 1.9，重复运行能否稳定复现同一幅度仍未知。</li>
+<li><strong>训练依赖源程序，推理侧的参考元素靠启发式重建。</strong> 训练时参考元素来自已知的原始程序，这一点在论文设定下成立；但 agent 编辑时没有源程序，findings 需要从参考图像素中重建参考区域（按出现频率最高的边框色定背景、最多 64 色调色板、连通的同色像素成区域、邻近字形合并为文本行）。这套规则对示意图尚可，遇到渐变、照片背景或密集小字网页时是否稳定，论文未做量化评估。</li>
+<li><strong>验证范围停在 4B 模型与单一 agent harness。</strong> 三种语言都从 4B 起点训练，归因工具只在 Claude Code 上、100 张图上测试；闭源大模型只作为对照列出、没有参与训练。方法在更大模型上是否还有同样的相对增益、在其他 harness 中工具描述方式是否影响使用率，都没有覆盖。</li>
+<li><strong>推断 · 最脆弱假设</strong>：整套方法假设参考元素与渲染元素可以近似一一对应。重叠、遮挡、由多个单元拼出的单个视觉对象（例如用三段路径画的一个圆角框）都会同时削弱追踪与匹配：追踪会把一个对象拆成几个元素，匹配则可能把它们的分数错配。论文的追踪准确率在元素内部很高，但细线、文字等“薄”元素已经出现 40% 以上的归属错误，说明这个假设在图形变密时会先断裂。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：把容差集合、$\tau$ 和跨类型折扣从手工设定改为用少量人工配对数据校准，并按语言或图元类型分别估计；同时把“按空间分配学分”迁移到其他程序化视觉输出（绘图代码、CAD、幻灯片）上，检验它在渲染结果不是二值着色、元素大量重叠时是否仍成立。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>这篇论文把图像转代码中一个被忽视的对应关系变成训练信号：渲染器知道每段代码画了哪些像素，于是作者用一次彩色 id 渲染建立像素到代码的映射，用 Chamfer 距离加匈牙利算法把渲染元素与参考元素一一配对，用“浅层 LPIPS 外观项 + 多容差 Dice 几何项”给每个元素打分，再把这些分数标准化后与程序级优势按 1:1 混合，在保持优势总幅度不变的前提下改写 GRPO 的分配方式。配合代码感知奖励与结构学分，它还能把分组、共享样式等结构信息送到负责的定义上。五个基准、三种语言、三个 4B 起点上 28 项比较全部提升，SVG 的 LPIPS 降低 23%，额外训练成本不超过 1.3%；同一套组件在推理时变成 who_draws、fit、findings 三个工具，让前沿 agent 在相同轮次下 LPIPS 再降 17%，让开源 27B agent 用四分之一的轮次和 84% 更少的 token 超过自己原先的十六轮结果。</p>
+<p>与当前研究的关联：Daily Research Digest 的 R1 主线正是“训练信号的粒度如何影响模型判断”，本文提供了一个可直接迁移的分析范式。可以借鉴的有四点。第一，“总量不变、只改分配位置”的控制变量设计——它与本轮固定共同图像曝光量、只替换监督目标的做法同构，能把“信号更强”与“信号更多”分开。第二，打乱归因的对照（把同样的分数发给随机代码）是检验归因有效性的直接手段，比只报告完整模型的增益更有说服力，可用于检验细粒度 IQA 奖励是否真的落到了对应失真区域。第三，局部保真度只用 VGG 前两层以避免邻居污染，并用量化实验（93% 误差留在 4 像素内）支撑这一选择，这对设计区域级质量奖励时的感受野取舍有直接参考价值。第四，逐元素打分、跨样本标准化、再与全局优势混合的结构，与分布监督中“保留组内相对信息”的思路相通，可作为把细粒度信号接入 GRPO 类训练的模板。不适用的部分同样明确：IQA 没有渲染器可以查询“哪个单元画了哪个像素”，id 渲染这套追踪机制无法照搬；自然图像的失真区域彼此重叠、边界模糊，元素一一匹配的假设比示意图更弱，若要借用，需要先解决“区域如何定义与配对”这个前置问题。</p></div><script type="application/json" id="md-paper-3">"# Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing\n\n- 原文：https://arxiv.org/abs/2612.00307v1\n- 版本：2612.00307v1\n\n## 📌 一句话速览\n\n论文提出渲染归因：用一次彩色 id 渲染把每个渲染像素追回绘制它的代码，匹配参考元素并逐元素打分，再以元素级学分改写 GRPO 的优势分配；五个基准的 28 项比较全部提升，VFIG-Bench 的 LPIPS 降低 23%，训练步耗时最多增加 1.3%。\n\n## Q1. 这篇论文试图解决什么问题？\n\n图像转代码任务要求模型看一张参考图，写出能在渲染器中复现它的程序，语言可以是 SVG（图标、示意图）、TikZ（论文插图）或 HTML（网页截图）。好程序要满足两个条件：渲染结果接近原图，代码结构（分组、共享样式）便于后续修改。目前有两条获得路径：图像转代码模型一次性写出程序，再用强化学习按渲染图与参考图的相似度优化；或者让编码智能体从草稿出发，多轮比较渲染图并编辑。两条路径的反馈都停留在整张图这一层，而程序由成百上千行彼此独立的代码组成，这造成了两处具体障碍。\n\n**一个程序只拿一个分数，画对的代码和画错的代码无法区分。** GRPO 的做法是同一张图采样若干程序，按渲染相似度标准化出程序级优势，再把这个数值原样赋给程序的每个 token。于是同一份 SVG 里，颜色正确的方框和位置错误的方框得到完全相同的学习信号，模型只能在多次训练步骤里，从不断累加的图像级奖励中反推哪一行该改。论文在 256 个采样程序上统计，SVG、TikZ、HTML 三种语言分别有 36%、38%、27% 的元素 token，其元素局部优劣与程序级优势的符号相反——也就是说，这些代码明明在所在元素上做得比组内平均更好（或更差），却被程序整体分数带向了反方向。\n\n**差异图能指出哪里不同，却指不出改哪一行。** 编码智能体常用的工具是渲染、并排比较和像素差异热图。热图告诉 agent 哪个区域错了，但一个错误方框可能对应几十行嵌套元素，颜色错误甚至可能落在热图之外（图 4 中的 Encoder 方框颜色错误就是一个例子）。要把反馈变成可执行的修改，还需要一条从像素回到代码行的链接，以及“改成什么值”的建议。\n\n**难点在于“元素”这个中间层并不天然存在。** 要把反馈落到元素上，必须先回答两个问题：每个渲染元素由哪段代码画出，包括自己不画像素、只影响其他元素外观的共享定义（如被三支箭头共用的箭头头部 <marker>）；以及每个参考元素对应哪个渲染元素、被复现得多好。第二问比看上去麻烦：一根细线偏移两像素时与参考完全不重叠，按像素重叠率判断会被判成彻底失败，这与人的判断相悖。论文的目标，就是把整图级反馈改写成指向具体代码的细粒度信号，并让同一套机制在训练和推理编辑中复用。\n\n## Q2. 有哪些相关研究？\n\n### 1. 以渲染结果为奖励的图像转代码强化学习\n\n这条路线先用视觉语言模型生成矢量图或网页代码，再在渲染图上计算奖励做强化学习：StarVector 生成 SVG，DeTikZify 生成科学图表用的 TikZ，VFIG 处理复杂科学插图的 SVG，SciTikZer 用双自一致性奖励训练 TikZ 生成，VinciCoder 采用由粗到细的视觉强化学习；网页一侧有 WebSight 数据集、Design2Code 基准与 Sketch2Code 评测。近期的奖励设计越来越细，例如 GeoSVG-RL 加入几何约束，RULER 让视觉语言模型按评分细则判定，GVR-Coder 组合多种渲染信号。\n\n- **共同局限**：这些细粒度奖励最终仍会合成一个标量，再平均地发给程序的所有 token，奖励描述得更细，但发送方式没有变。\n- **本文差异**：保留原有奖励函数不动，只改变这个数在代码上的分配方式，因此可以直接叠加在上述任何奖励之上。\n\n### 2. 沿生成过程分配学分的强化学习方法\n\n更细的信用分配通常沿时间轴展开。PPO 用学习到的价值函数把序列奖励分摊到 token，GRPO 用组内基线替代价值函数；过程奖励模型逐步打分，分段奖励按片段给分，VinePPO 用蒙特卡洛 rollout 重新估计中间步骤的价值，面向代码生成的工作在执行轨迹首次分岔的语句处分配学分。与本文最接近的是 IR4RL：它在图像转代码任务中把每个程序前缀渲染出来，按前缀的画面质量为生成步骤分配学分。Visual-SDPO 则把重叠、文字被裁剪等视觉缺陷追溯到相关语句，并据此加权自蒸馏损失。\n\n- **共同局限**：学分按书写顺序或渲染前缀发放，需要额外的 rollout 或大量前缀渲染（IR4RL 每个 TikZ 程序的中位渲染次数是 22 次，训练步耗时是本文方法的 1.8 倍）；而且依赖“后写的代码影响后面步骤”的假设，在 HTML 中后出现的代码可能移动更早的元素，按顺序分配就会错位。\n- **本文差异**：按空间分配，按 token 画出了哪个元素而不是何时写出；每个程序只需一次额外渲染，不需要学习模型，也不依赖书写顺序。\n\n### 3. 写图代码智能体的视觉反馈与可编辑性\n\n编码智能体通过工具读取执行反馈来改代码，SWE-agent 总结了这类工具接口的设计，Self-Refine 把同样的自反馈循环用于生成任务。在图形代码方向，Render-in-the-Loop 与 DrawAI 让 agent 比较渲染图与参考图并迭代修正，RefineSVG 训练模型从残差图直接修正 SVG；VectorHarness 关注从图形中恢复保留关系的可编辑结构。编辑能力也有专门基准：EdiTikZ、Vector-Bench、VectorEdits、VectorGym 考察模型能否按指令修改既有矢量代码。\n\n- **共同局限**：这些信号描述的是“渲染图与参考图在哪里不同”，agent 仍需自行把差异区域对应到成百上千行代码中的某一行。\n- **本文差异**：在差异图之上补一条像素到代码行的链接，并额外给出经过重渲染验证的具体取值修改，agent 可以直接执行。\n\n## Q3. 论文如何解决这个问题？\n\n整体思路可以概括为一句话：渲染器本来就知道每段代码画了哪些像素，因此不用学习模型去猜测，直接向它查询。一次训练迭代的处理流程是：对同一张参考图采样 8 个程序并渲染；为每个程序生成一张“id 渲染”，其中每个绘制单元被重绘为唯一的颜色，于是每个像素都能读出它所属的代码单元；把渲染元素与参考元素做一对一匹配；对每一对打分，并在 8 个采样之间标准化，得到元素级优势；最后把程序级优势与元素级优势混合后发给对应 token。同样的三个组件在推理阶段变成三个 agent 工具。训练流程见图 2。\n\n### 1. id 渲染：把像素追回到代码单元\n\n对每个程序多做一次渲染，把所有绘制单元改用唯一颜色绘制、几何形状保持不变，像素颜色就唯一确定了所属单元，这些像素合并起来就是一个“元素”。各语言对“一个单元”的定义不同：SVG 中每个直接绘制的 rect、path、text 各算一个单元，因此方框和它的标签是两个单元；TikZ 的一个 \\node 同时画形状和文字，算一个单元；HTML 的文字归属于所在的 div，也算一个单元。TikZ 编译成 PDF 后无法逐图形改色，论文改为在每个绘制语句前插入不可见的彩色标记，把其后的内容归属给该语句。\n\n自己不画像素但影响多个元素外观的代码，论文称为共享定义，例如 SVG 的 <marker> 与分组、HTML 的 CSS 规则、TikZ 的命名样式与作用域。论文沿代码中的引用关系（id、类名、选择器）追踪这些依赖，使每个渲染元素同时关联到“直接绘制它的单元”和“控制它外观的共享定义”（图 3）。\n\n### 2. 匹配与打分：判断元素被复现得多好\n\n训练时参考元素来自生成参考图的原始程序，用同一套追踪流程提取，因此两侧元素是同构的。匹配要解决元素不重叠时的对应问题，论文选用对称 Chamfer 距离 $d(e,\\hat{e})$ 度量两组像素的接近程度，再转换成相似度并以匈牙利算法求全局最优的部分一一匹配：\n\n$$\\mathrm{sim}(e,\\hat{e})=\\exp\\!\\left(-\\frac{d(e,\\hat{e})^2}{2\\tau^2}\\right),\\qquad m=\\arg\\max_{f\\in\\mathcal{M}}\\sum_{e\\in E_x}\\mathrm{sim}\\big(e,f(e)\\big)$$\n\n其中 $\\tau$ 取图像对角线长度的 3%，$\\mathcal{M}$ 是所有合法部分一一匹配的集合；相似度低于 $10^{-3}$ 的配对直接丢弃，两侧元素都记为未匹配。语言差异通过规则处理：SVG 中文字只能和文字配对；TikZ 与 HTML 允许跨绘制类型匹配，但乘以 0.8 或 0.6 的折扣；文字还会乘以字符串相似度，避免“位置对、内容错”的标签被判为满分。\n\n匹配完成后，每个参考元素的保真度分数由外观项和几何项平均得到：\n\n$$s_e=\\tfrac{1}{2}(a_e+g_e),\\qquad a_e=1-\\mathrm{LPIPS}_e(\\hat{x},x),\\qquad g_e=\\frac{1}{|T|}\\sum_{t\\in T}\\mathrm{Dice}_t\\big(e,m(e)\\big)$$\n\n外观项 $a_e$ 只在属于该元素的像素上计算 LPIPS，并且只读取 VGG 的前两层，感受野不超过 14 像素，这样一个元素的误差很难污染邻居的分数（附录实测 93% 的误差留在编辑像素 4 像素以内）。几何项 $g_e$ 是容差 Dice 在 $T=\\{0,1,2,4,\\dots,64\\}$ 像素上的平均：容差为 $t$ 时，落在对方元素 $t$ 像素以内的像素就算匹配。取平均而不是单一容差，是为了让偏移 2 像素和偏移 20 像素的线得到不同分数，又不用为每种语言手调阈值；论文验证这组容差在三种语言上都与最优单容差持平。两个项各管一件事：外观项能发现颜色错误但分不清偏移多少，几何项能量出偏移但不看颜色，单独使用都更差。\n\n### 3. RA-GRPO：把元素分转换成 token 级优势\n\n程序级优势 $A_i$ 仍按 GRPO 的方式计算，奖励由图像相似度与元素匹配 F1 组成。元素级部分先把每个参考元素的分数在 8 个采样之间标准化：$z_{ie}=(s_{ie}-\\mu_e)/\\max(\\sigma_e,\\epsilon)$，均值为正表示该采样在这个元素上比同组平均画得好，与整个程序的得分无关。负责绘制该元素的代码所含 token 取这些标准分的均值，共享定义取使用它的那些元素的均值。最终每个 token 的优势为\n\n$$A_{ik}=(1-\\lambda)A_i+\\lambda\\,\\bar{z}_{ik},\\qquad \\lambda=0.5$$\n\n没有任何元素覆盖的 token（如程序头、未匹配元素的代码）保留 $A_i$；每个图像的全部 token 优势再用一个公共因子缩放，使总幅度与 GRPO 相等。这一步设计很关键：RA-GRPO 改变的是优势的去向，不是优势的总量，因此任何性能差异都不能归因于“更新幅度更大”。为防止同组采样几乎相同时把微小差异放大成极端值，标准化分母设有下限 0.02 与 $\\epsilon$，单 token 优势还被裁剪到 $[-2,2]$；渲染样本少于 4 个时退回到 GRPO 的优势。渲染失败的程序只在解析或编译失败的那一行之后获得负优势，避免惩罚前面正确的代码。\n\n视觉保真度看不出一件事：两个程序渲染结果接近，但一个把相关元素分在一组、另一个散落各处，后者的代码更难改。论文为此增加代码感知奖励 $R_{\\text{code}}=\\frac{1}{3}\\big[(1-\\mathrm{LPIPS})+F_1+\\frac{1}{2}(\\mathrm{Rel}+E)\\big]$，其中 Rel 衡量参考程序的分组与共享样式被保留的比例，E 衡量移动分组、改共享样式所需的代码修改量。对应的结构学分把每个控制至少两个元素的参考定义与各采样中的生成定义按 Jaccard 式重叠度打分，标准化后发给该定义的 token（图 5）。同一 token 同时获得元素学分与结构学分时，先在各自类别内取平均，再把两个结果平均。\n\n### 4. 推理阶段的三个归因工具\n\n同一套组件在 agent 编辑时变成工具，叠加在 Claude Code 已有的渲染、比较、像素差异工具之上：who_draws 接收一个像素坐标，借助 id 渲染返回画它的代码行以及控制其外观的共享定义；fit 接收一行代码，单独渲染该元素并移动像素来试候选的位置与尺寸，颜色直接从参考图像素读取，一秒内可评估数百个候选；findings 自动扫描整张图，按像素误差排序列出错位、错色、缺失、多余的元素，并把每个建议修改应用到代码副本上重渲染验证，只保留局部误差下降、整体像素误差与 LPIPS 不上升、其他元素不变的编辑。图 4 的例子中，findings 找出了差异热图漏掉的颜色错误，应用后 LPIPS 从 0.082 降到 0.007。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\n实验覆盖三种语言五个基准：SVG 用 VFIG-Bench（200 张）、分布外的 VFIG-OOD（198 张）与 SVG-Bench Emoji（200 张），TikZ 用 DaTikZ-v3 测试集（519 张），HTML 用 Design2Code（484 页）。每种语言训练一个 4B 起始模型，SVG 从 VFIG-4B 出发，TikZ 从 SciTikZer-4B 出发，HTML 缺少公开的 4B 模型，作者先在 44k 张 WebSight 页面上微调 Qwen3-VL-4B 作为共同起点。GRPO 与 RA-GRPO 使用同一奖励、数据、学习率、KL 设置、步数和失败程序处理方式，只差学分分配，作为对照的 IR4RL 也使用相同起点与步数。评测沿用各基准的既有指标（LPIPS、SSIM、DINOv2、KID、Compile、Design2Code 各分项等），并统一补充 DreamSim；渲染失败的程序不剔除，按失败计分。\n\n五个基准共 28 个“基准–指标”组合，RA-GRPO 全部优于 GRPO（表 2 至表 4）。在 SVG 上，LPIPS 从 20.6 降到 15.9（降幅 23%），SSIM 与 DINO 分别提升 4.9 与 2.5；分布外的 VFIG-OOD 上同样提升，说明增益不是只拟合训练分布。TikZ 上 LPIPS 从 48.2 降到 44.8，KID 从 26.5 降到 16.1，可编译程序比例从 92.1% 升到 96.1%，并在全部七项指标上超过按渲染前缀分配学分的 IR4RL——注意 IR4RL 的训练步耗时是本文方法的 1.8 倍。HTML 上 Design2Code 的块匹配从 69.0 升到 77.4，DreamSim 从 72.0 升到 77.7。\n\n| 基准与指标 | GRPO | RA-GRPO | 变化 |\n| --- | --- | --- | --- |\n| VFIG-Bench LPIPS↓ | 20.6 | **15.9** | 降低 23% |\n| VFIG-Bench SSIM↑ | 74.8 | **79.7** | +4.9 |\n| DaTikZ-v3 LPIPS↓ | 48.2 | **44.8** | −3.4 |\n| DaTikZ-v3 Compile↑ | 92.1 | **96.1** | +4.0 |\n| Design2Code Block↑ | 69.0 | **77.4** | +8.4 |\n| Design2Code DreamSim↑ | 72.0 | **77.7** | +5.7 |\n\n成本方面，每个程序只需一次额外的 id 渲染，元素打分与学分路由每程序最多 64 毫秒 CPU 时间，训练步耗时最多增加 1.3%，整个训练运行的 GPU 小时与 GRPO 持平；得益于省去前缀渲染，TikZ 上甚至略快于 GRPO（表 1、表 14）。\n\n### 2. 智能体编辑实验\n\n在 100 张 VFIG-Bench 图像上评测 Claude Code 搭配两个模型：闭源的 Claude Sonnet 5.5 与开源的 Qwen3.8-27B。每个 agent 从自己无工具生成的 SVG 草稿出发，轮次预算取 2、4、8、16，两组唯一的差别是提示中多出一段工具说明、环境中多出三个归因工具。Sonnet 的草稿已经相当接近参考图（LPIPS 4.72），归因工具在四轮及以上的每个预算下仍把 LPIPS 降低 17%–32%，八轮时从 5.03 降到 3.44；四轮带工具的效果接近单独运行十六轮的最好结果，token 少 23%。Qwen3.8-27B 的收益更明显：无工具时它把大量预算花在写分析脚本上（十六轮时每图 14 次 shell 调用），很少真正编辑；有工具后每图平均八次编辑，四轮带工具就超过自己的十六轮结果，token 少 84%，十六轮时 LPIPS 低 22%。\n\n### 关键消融与边界分析\n\n- **增益主要来自“把学分发给负责的代码”，而不是别的因素。** 表 5 中，元素学分单独使用就把 LPIPS 从 20.6 拉到 16.9；把同样的标准分发到随机的代码行上（打乱归因），LPIPS 反而升到 22.7，比 GRPO 还差。这说明元素分本身的数值不是关键，发给正确的代码才是关键。\n- **局部保真度与共享定义学分需要一起用。** 只用匹配相似度替代真实保真度，或只把学分延伸到共享定义，成绩都在两者合用之下；两者合用得到最低的 LPIPS 15.9 与最高的 DreamSim 92.2。附录在三语言上的消融补充了一个条件依赖：在 HTML 中共享定义学分不可或缺，因为一条 CSS 规则经常决定很多元素的外观，去掉后 RA-GRPO 与 GRPO 持平。\n- **结构学分只有同时进入奖励和学分时才起作用。** 表 6 显示，仅把代码质量加入奖励（GRPO 的两行对比）能改善结构与编辑成本，但结构保留仍不完整；在同一代码感知奖励下再加入结构学分，组保留率 38.4→53.2、包含关系 53.6→80.2、训练中未见的编辑类型成本 85.8→92.0。反过来，只用外观奖励加元素学分时，共享填充色的保留率（26.6）比 GRPO（37.8）还低，说明元素学分不会自动带来结构质量。\n- **归因本身的可信度有量化边界。** 附录在训练后模型的输出上验证：id 渲染把 82%（SVG）、89%（TikZ）、95%（HTML）的墨迹像素归到真实归属单元，元素内部达到 94%–99%；错误几乎都落在元素边缘 1 像素以内，集中在 SVG 的文字与细线（37%–46%）。匹配在位移达到 $\\tau/2$ 时仍能找回 91% 以上的真实配对，删掉 20% 元素几乎没有影响。真正会暴露问题的是两类情形：两个轮次预算下的反向案例——Sonnet 在两轮时因少数大改动把平均 LPIPS 拉到草稿之上（5.55 对 4.72）；以及不同语言共用同一组超参数（$\\lambda$、容差集合、$\\tau$）时，HTML 的收益中有很大一部分来自更少写出“完全不可用页面”（GRPO 119 页、RA-GRPO 76 页无法渲染），而不是在可渲染页面上逐项变好。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **实验规模与统计强度有限。** 每个基准只训练一次、比较单次运行（one run each），增益以配对 bootstrap 的半宽报告，但没有多种子方差；测试集为 200–519 张。SVG 上 3.6 分的 DreamSim 增益对应半宽 1.9，重复运行能否稳定复现同一幅度仍未知。\n- **训练依赖源程序，推理侧的参考元素靠启发式重建。** 训练时参考元素来自已知的原始程序，这一点在论文设定下成立；但 agent 编辑时没有源程序，findings 需要从参考图像素中重建参考区域（按出现频率最高的边框色定背景、最多 64 色调色板、连通的同色像素成区域、邻近字形合并为文本行）。这套规则对示意图尚可，遇到渐变、照片背景或密集小字网页时是否稳定，论文未做量化评估。\n- **验证范围停在 4B 模型与单一 agent harness。** 三种语言都从 4B 起点训练，归因工具只在 Claude Code 上、100 张图上测试；闭源大模型只作为对照列出、没有参与训练。方法在更大模型上是否还有同样的相对增益、在其他 harness 中工具描述方式是否影响使用率，都没有覆盖。\n- **推断 · 最脆弱假设**：整套方法假设参考元素与渲染元素可以近似一一对应。重叠、遮挡、由多个单元拼出的单个视觉对象（例如用三段路径画的一个圆角框）都会同时削弱追踪与匹配：追踪会把一个对象拆成几个元素，匹配则可能把它们的分数错配。论文的追踪准确率在元素内部很高，但细线、文字等“薄”元素已经出现 40% 以上的归属错误，说明这个假设在图形变密时会先断裂。\n- **推断 · 可验证延伸方向**：把容差集合、$\\tau$ 和跨类型折扣从手工设定改为用少量人工配对数据校准，并按语言或图元类型分别估计；同时把“按空间分配学分”迁移到其他程序化视觉输出（绘图代码、CAD、幻灯片）上，检验它在渲染结果不是二值着色、元素大量重叠时是否仍成立。\n\n## Q6. 总结一下论文的主要内容\n\n这篇论文把图像转代码中一个被忽视的对应关系变成训练信号：渲染器知道每段代码画了哪些像素，于是作者用一次彩色 id 渲染建立像素到代码的映射，用 Chamfer 距离加匈牙利算法把渲染元素与参考元素一一配对，用“浅层 LPIPS 外观项 + 多容差 Dice 几何项”给每个元素打分，再把这些分数标准化后与程序级优势按 1:1 混合，在保持优势总幅度不变的前提下改写 GRPO 的分配方式。配合代码感知奖励与结构学分，它还能把分组、共享样式等结构信息送到负责的定义上。五个基准、三种语言、三个 4B 起点上 28 项比较全部提升，SVG 的 LPIPS 降低 23%，额外训练成本不超过 1.3%；同一套组件在推理时变成 who_draws、fit、findings 三个工具，让前沿 agent 在相同轮次下 LPIPS 再降 17%，让开源 27B agent 用四分之一的轮次和 84% 更少的 token 超过自己原先的十六轮结果。\n\n与当前研究的关联：Daily Research Digest 的 R1 主线正是“训练信号的粒度如何影响模型判断”，本文提供了一个可直接迁移的分析范式。可以借鉴的有四点。第一，“总量不变、只改分配位置”的控制变量设计——它与本轮固定共同图像曝光量、只替换监督目标的做法同构，能把“信号更强”与“信号更多”分开。第二，打乱归因的对照（把同样的分数发给随机代码）是检验归因有效性的直接手段，比只报告完整模型的增益更有说服力，可用于检验细粒度 IQA 奖励是否真的落到了对应失真区域。第三，局部保真度只用 VGG 前两层以避免邻居污染，并用量化实验（93% 误差留在 4 像素内）支撑这一选择，这对设计区域级质量奖励时的感受野取舍有直接参考价值。第四，逐元素打分、跨样本标准化、再与全局优势混合的结构，与分布监督中“保留组内相对信息”的思路相通，可作为把细粒度信号接入 GRPO 类训练的模板。不适用的部分同样明确：IQA 没有渲染器可以查询“哪个单元画了哪个像素”，id 渲染这套追踪机制无法照搬；自然图像的失真区域彼此重叠、边界模糊，元素一一匹配的假设比示意图更弱，若要借用，需要先解决“区域如何定义与配对”这个前置问题。\n"</script></article></section></main><div class="app-bar" role="region" aria-label="阅读工具栏"><input id="kw-input" type="search" placeholder="关键词高亮（空格分隔）"><label><input id="kw-filter" type="checkbox"> 仅看匹配</label><button type="button" id="btn-toggle-all">全部折叠</button><button type="button" id="btn-theme">🌙 深色</button><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div><div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div><div class="toast" id="toast"></div><script src="static/katex/katex.min.js"></script><script src="static/katex/auto-render.min.js"></script><script>
+(function() {
+  // 1. Theme restore & toggle
+  const savedTheme = localStorage.getItem('digest_theme') || 'light';
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  const themeBtn = document.getElementById('btn-theme');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('digest_theme', next);
+      syncThemeLabel();
+    });
+  }
+
+  // 2. Offline KaTeX math rendering
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false,
+    });
+  }
+
+  // 3. Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  // 4. Copy Markdown buttons
+  document.querySelectorAll('.btn-copy-md').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-md-id');
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      try {
+        const md = JSON.parse(el.textContent || '""');
+        await navigator.clipboard.writeText(md);
+        showToast('已复制完整 Q1–Q6 Markdown ✓');
+      } catch (e) {
+        showToast('复制失败，请手动选择');
+      }
+    });
+  });
+
+  // 5. Fold / unfold single & all papers
+  document.querySelectorAll('.btn-toggle-paper').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-target') || '');
+      if (!target) return;
+      const collapsed = target.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展开深读' : '折叠';
+    });
+  });
+  const toggleAllBtn = document.getElementById('btn-toggle-all');
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const bodies = Array.from(document.querySelectorAll('.paper-body'));
+      const anyOpen = bodies.some((b) => !b.classList.contains('collapsed'));
+      bodies.forEach((b) => {
+        b.classList.toggle('collapsed', anyOpen);
+        const btn = document.querySelector(`.btn-toggle-paper[data-target="${b.id}"]`);
+        if (btn) btn.textContent = anyOpen ? '展开深读' : '折叠';
+      });
+      toggleAllBtn.textContent = anyOpen ? '全部展开' : '全部折叠';
+    });
+  }
+
+  // 6. Image lightbox zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll('.vis-img-wrap img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  }
+
+  // 7. Cool Papers style multi-keyword highlight & filter (skips KaTeX DOM nodes)
+  const kwInput = document.getElementById('kw-input');
+  const kwFilter = document.getElementById('kw-filter');
+  function clearHighlights(root) {
+    root.querySelectorAll('mark.kw-hl').forEach((m) => {
+      m.replaceWith(document.createTextNode(m.textContent || ''));
+    });
+    root.normalize();
+  }
+  function highlightNode(root, regex) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || p.closest('.katex, script, style, code, pre, mark')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(text)) continue;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'kw-hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+        if (!m[0].length) break;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  function applySearch() {
+    const main = document.querySelector('main');
+    if (!main || !kwInput) return;
+    clearHighlights(main);
+    const terms = kwInput.value.trim().split(/\s+/).filter((t) => t.length >= 2);
+    const onlyMatch = kwFilter && kwFilter.checked;
+    const cards = Array.from(document.querySelectorAll('.brief-item, .paper-card'));
+    if (!terms.length) {
+      cards.forEach((c) => c.classList.remove('hidden-by-filter'));
+      return;
+    }
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(escaped.join('|'), 'gi');
+    cards.forEach((card) => {
+      const hay = (card.textContent || '').toLowerCase();
+      const matched = terms.some((t) => hay.includes(t.toLowerCase()));
+      card.classList.toggle('hidden-by-filter', Boolean(onlyMatch && !matched));
+      if (matched) highlightNode(card, re);
+    });
+  }
+  if (kwInput) kwInput.addEventListener('input', applySearch);
+  if (kwFilter) kwFilter.addEventListener('change', applySearch);
+
+  // 8. Date switcher
+  const dateSel = document.getElementById('date-select');
+  if (dateSel) {
+    dateSel.addEventListener('change', () => {
+      window.location.href = 'digest/' + encodeURIComponent(dateSel.value) + '/index.html';
+    });
+  }
+})();
+</script></body></html>

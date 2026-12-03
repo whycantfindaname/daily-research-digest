@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Research Digest · 2026-12-02 论文精读日报</title><link rel="stylesheet" href="../../static/katex/katex.min.css"><style>
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-hover: #f0f7f2;
+  --text: #2c313a;
+  --text-strong: #111827;
+  --muted: #666d78;
+  --border: #e5e7eb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --title: #258540;
+  --q-red: #c62828;
+  --q-border: #f3d4d4;
+  --accent: #e67e00;
+  --table-head: #f3f4f6;
+  --table-stripe: #fafafa;
+  --code-bg: #f1f5f9;
+  --code-fg: #b91c1c;
+  --mark-bg: #fef08a;
+  --mark-fg: #111827;
+  --bar-bg: rgba(255, 255, 255, 0.94);
+}
+[data-theme="dark"] {
+  --bg: #101318;
+  --surface: #181c23;
+  --surface-2: #1f2530;
+  --surface-hover: #222c28;
+  --text: #d8dee9;
+  --text-strong: #f3f4f6;
+  --muted: #9aa3b2;
+  --border: #2c3340;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --title: #4ade80;
+  --q-red: #f87171;
+  --q-border: #4a2a2d;
+  --accent: #fb923c;
+  --table-head: #222833;
+  --table-stripe: #1c212a;
+  --code-bg: #242b38;
+  --code-fg: #fca5a5;
+  --mark-bg: #854d0e;
+  --mark-fg: #fef9c3;
+  --bar-bg: rgba(24, 28, 35, 0.94);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.82 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  padding-bottom: 112px;
+}
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--title); outline-offset: 2px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1020px; margin: auto; padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px; color: var(--title); text-decoration: none;
+}
+.brand-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.date-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date-select {
+  background: var(--surface); color: var(--text-strong); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.nav-pill {
+  font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+}
+.nav-pill:hover { color: var(--title); border-color: var(--title); }
+main { max-width: 1020px; margin: 20px auto 0; padding: 0 18px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 24px; color: var(--text-strong); line-height: 1.3; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: #e8f5ec; color: #166534;
+}
+[data-theme="dark"] .status-pill { background: #143624; color: #86efac; }
+.status-pill.partial { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .status-pill.partial { background: #3d2c10; color: #fcd34d; }
+.sec-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.sec-header h2 { margin: 0; font-size: 19px; color: var(--text-strong); }
+.sec-sub { font-size: 13px; color: var(--muted); }
+.topic-legend {
+  margin: -4px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 14px; font-size: 12.8px; color: var(--muted);
+}
+.topic-legend summary {
+  cursor: pointer; font-weight: 600; color: var(--text); list-style: none;
+  display: inline-flex; align-items: center; gap: 6px; user-select: none;
+}
+.topic-legend summary::-webkit-details-marker { display: none; }
+.topic-legend summary::after { content: "▾"; font-size: 11px; color: var(--muted); transition: transform .15s; }
+.topic-legend[open] summary::after { transform: rotate(180deg); }
+.topic-legend-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+}
+.topic-legend-item { display: flex; align-items: baseline; gap: 7px; line-height: 1.5; }
+.topic-legend-item span:last-child { color: var(--text); }
+.brief-list { display: flex; flex-direction: column; gap: 11px; }
+.brief-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 15px 18px; box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.brief-item.is-deep {
+  border-left: 3.5px solid var(--title);
+  background: linear-gradient(90deg, rgba(37, 133, 64, 0.035) 0%, var(--surface) 22%);
+}
+[data-theme="dark"] .brief-item.is-deep {
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.06) 0%, var(--surface) 22%);
+}
+.brief-item:hover { border-color: var(--title); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+.brief-rank { flex-shrink: 0; padding-top: 2px; }
+.brief-main { flex: 1; min-width: 0; }
+.brief-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.brief-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+.btn-brief {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
+  text-decoration: none; line-height: 1.4; transition: border-color .15s, color .15s, background-color .15s;
+}
+.btn-brief:hover { border-color: var(--title); color: var(--title); background: var(--surface-hover); }
+.btn-brief-deep {
+  background: #e8f5ec; border-color: #b7e4c7; color: #166534;
+}
+.btn-brief-deep:hover { background: #dcfce7; border-color: var(--title); color: #14532d; }
+[data-theme="dark"] .btn-brief-deep { background: #143624; border-color: #22543d; color: #86efac; }
+.brief-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.brief-score { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.rank-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px;
+  font-size: 12px; font-weight: 700; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+}
+.brief-item.is-deep .rank-num { background: var(--title); color: #fff; border-color: var(--title); }
+.brief-title {
+  font-weight: 650; font-size: 15.5px; color: var(--title); text-decoration: none;
+  line-height: 1.44; overflow-wrap: anywhere;
+}
+.brief-title:hover { text-decoration: underline; }
+.brief-summary { margin: 8px 0 0; font-size: 14px; color: var(--text); line-height: 1.68; max-width: 78ch; }
+.paper-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; vertical-align: middle; white-space: nowrap;
+}
+.badge-deep { background: #dcfce7; color: #166534; }
+.badge-high { background: #fee2e2; color: #991b1b; }
+.badge-mid { background: #fef3c7; color: #92400e; }
+.badge-low { background: #f3f4f6; color: #4b5563; }
+.badge-topic { background: #e0f2fe; color: #075985; }
+.badge-vis-method { background: #dcfce7; color: #166534; }
+.badge-vis-exp { background: #dbeafe; color: #1e40af; }
+[data-theme="dark"] .badge-deep { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-high { background: #451a1a; color: #fca5a5; }
+[data-theme="dark"] .badge-mid { background: #3d2c10; color: #fcd34d; }
+[data-theme="dark"] .badge-low { background: #272d38; color: #9aa3b2; }
+[data-theme="dark"] .badge-topic { background: #172d44; color: #7dd3fc; }
+[data-theme="dark"] .badge-vis-method { background: #143624; color: #86efac; }
+[data-theme="dark"] .badge-vis-exp { background: #172554; color: #93c5fd; }
+.act-link {
+  font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+  padding: 1px 6px; border-radius: 5px;
+}
+.act-link:hover { text-decoration: underline; background: rgba(230, 126, 0, 0.08); }
+
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 26px; margin: 18px 0; box-shadow: var(--shadow);
+  scroll-margin-top: 66px;
+}
+.paper-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.paper-title { margin: 4px 0 8px; font-size: 20px; line-height: 1.4; color: var(--title); }
+.paper-title a { color: inherit; text-decoration: none; }
+.paper-title a:hover { text-decoration: underline; }
+.paper-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.paper-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-mini {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-mini:hover { border-color: var(--title); color: var(--title); }
+.one-liner-box {
+  margin: 14px 0 10px; padding: 11px 15px; border-radius: 9px;
+  background: var(--surface-2); border-left: 3.5px solid var(--title);
+  font-size: 14.8px; color: var(--text-strong); line-height: 1.65;
+}
+.paper-body.collapsed { display: none; }
+.q-heading {
+  color: var(--q-red); font-size: 17.5px; font-weight: 700;
+  margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--q-border);
+}
+.paper-body h3, .paper-body h4 {
+  color: var(--text-strong); font-size: 15.5px; margin: 16px 0 8px;
+}
+.paper-body p { margin: 8px 0; }
+.paper-body ul, .paper-body ol { padding-left: 22px; margin: 8px 0; }
+.paper-body li { margin: 6px 0; }
+.paper-body strong { color: var(--text-strong); }
+.paper-body code {
+  background: var(--code-bg); color: var(--code-fg);
+  padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.paper-body pre {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px;
+}
+.paper-body pre code { background: none; color: inherit; padding: 0; }
+.paper-body blockquote {
+  margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--title);
+  background: var(--surface-2); color: var(--muted); border-radius: 0 6px 6px 0;
+}
+.math-block { overflow-x: auto; padding: 6px 0; text-align: center; }
+.tablewrap {
+  overflow-x: auto; margin: 14px 0; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+th { background: var(--table-head); color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: var(--table-stripe); }
+tbody tr:hover { background: var(--surface-hover); }
+
+.vis-figure {
+  margin: 16px 0; padding: 12px; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 10px;
+}
+[data-theme="dark"] .vis-figure { background: #1d222b; }
+.vis-img-wrap {
+  background: #ffffff; border-radius: 6px; padding: 6px; text-align: center;
+  cursor: zoom-in;
+}
+.vis-img-wrap img {
+  display: block; max-width: 100%; max-height: 620px; width: auto; height: auto;
+  margin: auto; border-radius: 4px;
+}
+.vis-cap {
+  margin-top: 9px; font-size: 13.2px; color: var(--muted); line-height: 1.55;
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+}
+.app-bar {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  background: var(--bar-bg); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); flex-wrap: nowrap; white-space: nowrap;
+}
+.app-bar input[type="search"] {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; width: 200px; outline: none;
+}
+.app-bar input[type="search"]:focus { border-color: var(--title); }
+.app-bar label { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.app-bar button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-strong);
+  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.app-bar button:hover { border-color: var(--title); color: var(--title); }
+mark.kw-hl { background: var(--mark-bg); color: var(--mark-fg); padding: 0 2px; border-radius: 3px; }
+.hidden-by-filter { display: none !important; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.85);
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 8px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.toast {
+  position: fixed; top: 64px; right: 20px; z-index: 90;
+  background: var(--title); color: #fff; padding: 8px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0; transform: translateY(-8px); transition: all .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.archive-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit;
+  box-shadow: var(--shadow); transition: border-color .15s, transform .15s;
+}
+.archive-card:hover { border-color: var(--title); transform: translateY(-1px); }
+@media (max-width: 680px) {
+  main { padding: 0 10px; }
+  .hero, .paper-card { padding: 15px 14px; }
+  .paper-title { font-size: 17.5px; }
+  .brief-item { padding: 12px 13px; gap: 10px; }
+  .brief-top { flex-direction: column; gap: 8px; }
+  .paper-card-head { flex-direction: column; gap: 10px; }
+  .brief-summary { max-width: none; }
+  .app-bar { border-radius: 14px; bottom: 8px; padding: 6px 10px; gap: 6px; flex-wrap: wrap; white-space: normal; }
+  .app-bar input[type="search"] { width: 130px; }
+}
+</style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../../index.html">📚 Daily Research Digest Digest <span class="brand-sub">Cool Papers 精读版</span></a><div class="date-nav"><select id="date-select" class="date-select" aria-label="切换日报日期"><option value="2026-12-03">2026-12-03</option><option value="2026-12-02" selected>2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-29">2026-11-29</option></select><a class="nav-pill" href="#brief">精简速览</a><a class="nav-pill" href="#deep">精选深读</a><a class="nav-pill" href="../../archive/index.html">全部归档</a></div></div></header><main><section class="hero"><h1>Daily Research Digest · 2026-12-02 论文精读日报</h1><div class="hero-meta"><span class="status-pill partial">部分完成（精选深读 3/3 已全部完成；部分上游候选/源留待续扫）</span><span>扫描候选 2625 篇 · 精简速览 10 篇 · 精选深读 3 篇</span></div></section><section id="brief"><div class="sec-header"><h2>📌 精简速览（Top 10 相关论文）</h2><span class="sec-sub">按相关性从高到低排序 · 标 ★ 项下方附完整 Q1–Q6 图文深读</span></div><details class="topic-legend"><summary>标签说明：当日命中 8 个研究主题（点击展开完整含义）</summary><div class="topic-legend-grid"><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1">细粒度 IQA</span><span>细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1.a">参考、锚点与关系标尺</span><span>图像—分数参考、记忆锚点、in-context learning 与成对差距如何确定新域的目标标尺：锚点补足的是视觉证据、量表还是评分先…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R1.b">主观评价与成对比较统计</span><span>主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2">多任务 IQA 智能代理</span><span>图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R2.a">视觉工具与主动感知能力</span><span>围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3">质量概率分布与表征蒸馏</span><span>将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：R3.b">推理即表征</span><span>推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务…</span></div><div class="topic-legend-item"><span class="badge badge-topic" title="配置键：M.opd">On-Policy Distillation</span><span>On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程…</span></div></div></details><div class="brief-list"><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">1</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38015v1" target="_blank" rel="noreferrer">Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38015v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-1">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-high">高（建议精读）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="brief-score">Rerank 0.93</span></div><p class="brief-summary">揭示特权视觉蒸馏只学到教师作答、未获得感知通道，提出三段可验证监督的 LEAP，六基准平均提升 5.49 个百分点。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">2</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38245v1" target="_blank" rel="noreferrer">Agreement Is Not Fidelity: Auditing VLM Personas as a Synthetic Visual Audience</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38245v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-2">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="主观评价与成对比较统计：主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。（配置键：R1.b）">主观评价与成对比较统计</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><p class="brief-summary">论文审计VLM人设合成受众：同等校准后无persona提示在照片均值上更准，组间差主要是固定偏移，编辑也无显著增益。</p></div></article><article class="brief-item is-deep"><div class="brief-rank"><span class="rank-num">3</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38012v1" target="_blank" rel="noreferrer">Reading What Images Imply: Visual Opinion Mining in Vision-Language Models</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38012v1" target="_blank" rel="noreferrer">原文 ↗</a><a class="btn-brief btn-brief-deep" href="#paper-3">深读 ↓</a></div></div><div class="brief-meta"><span class="badge badge-deep">★ 长版深读</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务下是否成立。（配置键：R3.b）">推理即表征</span></div><p class="brief-summary">把结构化意见挖掘扩展到只给图像的条件，用四个诊断探针评测 7 个开源视觉语言模型，发现意见描述与视觉证据定位严重脱节。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">4</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38006v1" target="_blank" rel="noreferrer">MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38006v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">MarrBench 以闭卷重执行考智能体画经典视觉结果：54 任务最高仅 65.2，粗粒度得分比像素级高 14–36 分。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">5</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38051v1" target="_blank" rel="noreferrer">LarkupVideo: Towards Efficient and Grounded Agentic Long-Form Video Question Answering</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38051v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">长视频问答代理：一次建时间戳索引，按问题检索并按需回看原片；四读者通过率全升，Gemini +47.3 点、成本 −89.3%。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">6</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38272v1" target="_blank" rel="noreferrer">Send Probabilities, Not Answers: False Alarms Compound in Multi-Camera VLM Agent Teams</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38272v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span></div><p class="brief-summary">多相机 VLM 团队传 yes/no 会让误报随相机数复利；改传首 token 概率并用 noisy-OR 与按团队规模拟合的阈值融合，32 相机达 96.6% balanced accuracy，逼近 joint call。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">7</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38456v1" target="_blank" rel="noreferrer">Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38456v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span><span class="badge badge-topic" title="主观评价与成对比较统计：主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。（配置键：R1.b）">主观评价与成对比较统计</span></div><p class="brief-summary">S2V 评测可被复制参考内容刷分；论文提出免训练锚定评测（视角控制＋退化恢复），7 个模型排名反转，常规分数与复制增益相关 0.91。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">8</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38360v1" target="_blank" rel="noreferrer">Structured 3D Scene Representations Improve VLM Spatial Reasoning</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38360v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-low">低（了解即可）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">每场景一次性重建物体 3D 框文本列表，随帧喂给 VLM，无需微调使 VSI-Bench 从 67.5% 升至 73.6%，并证明漏掉被问物体是最致命错误。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">9</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38045v1" target="_blank" rel="noreferrer">Small-lesion evidence under budgeted whole-slide acquisition: a CAMELYON17 audit with held-out centres</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38045v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span></div><p class="brief-summary">CAMELYON17审计显示，0.375编码成本下ITC病灶捕获0.495，全信息注意力0.884。</p></div></article><article class="brief-item"><div class="brief-rank"><span class="rank-num">10</span></div><div class="brief-main"><div class="brief-top"><a class="brief-title" href="https://arxiv.org/abs/2611.38061v1" target="_blank" rel="noreferrer">CoHiD: Confidence-Aware Hyperbolic Image-to-LiDAR Distillation for LiDAR Representation Learning</a><div class="brief-actions"><a class="btn-brief" href="https://arxiv.org/abs/2611.38061v1" target="_blank" rel="noreferrer">原文 ↗</a></div></div><div class="brief-meta"><span class="badge badge-topic" title="质量概率分布与表征蒸馏：将教师多模态大模型对质量评分的概率分布与任务可用视觉表征蒸馏到给定预算的轻量视觉学生（学生推理不调用大模型）。对比仅拟合标量 MOS 与完整评分概率分布蒸馏、中间层/局部与关系表征迁移及跨领域反例。（配置键：R3）">质量概率分布与表征蒸馏</span><span class="brief-score">Rerank 0.50</span></div><p class="brief-summary">用双曲空间中的径向距离作为教师置信度的代理，按像素到点、超像素到超点、全局三级对齐进行跨模态蒸馏；这种置信度加权以及局部与关系表征的迁移方式，可借鉴到 IQA 软标签蒸馏，但该论文的任务是 LiDAR 分割，摘要中没有 IQA 证据。</p></div></article></div></section><section id="deep"><div class="sec-header"><h2>🔬 精选长版深读（Top 3 篇 · 图文结合）</h2><span class="sec-sub">点击任意图表可高清放大 · 支持实时关键词高亮与 Markdown 复制</span></div><article class="paper-card" id="paper-1"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 1/3</span><span class="badge badge-high">高（建议精读）</span><span class="badge badge-topic" title="On-Policy Distillation（OPD）：在学生自身采样轨迹或交互历史上使用教师反馈：机制、数据效率、与奖励/策略梯度结合、多轮与视觉 OPD、失败模式。适用于有生成过程或观察动作的学生；单次前向特征回归优先考虑离线蒸馏。（配置键：M.opd）">On-Policy Distillation</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="多任务 IQA 智能代理：图像质量与失真定位等任务的视觉工具、检索与多轮交互、harness 协议、任务评分和 Agent 训练。关注独立工具收益、错误机制、可靠性与成本；方法迁移需要同条件 direct 与 agent 对照。（配置键：R2）">多任务 IQA 智能代理</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.38015v1" target="_blank" rel="noreferrer">Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards</a></h3><div class="paper-meta">版本：2611.38015v1 · Pengyu Dai, Hongruixuan Chen, Junjue Wang, Jian Song, Yafei Ou et al. · Rerank：0.932</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.38015v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-1">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-1">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>揭示特权视觉蒸馏只学到教师作答、未获得感知通道，提出三段可验证监督的 LEAP，六基准平均提升 5.49 个百分点。</div><div class="paper-body" id="body-paper-1"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>多模态大模型在高分辨率图像上回答细粒度问题时，决定答案的证据常常只占画面的极小一部分，例如远处标牌上的字母或卡车驾驶室的颜色。把这块区域裁剪并放大后，同一个模型通常能够答对，说明瓶颈在感知通道，识别能力本身够用。特权视觉在线蒸馏（privileged vision on-policy distillation，OPD）把这一观察转化为训练信号：学生只接收完整图像，却要在自己生成的每个 token 上匹配一位看过证据裁剪的教师，教师通常是学生初始权重的冻结副本。</p>
+<p><strong>观察残差无法靠更好的拟合消除。</strong> 教师看到的像素全部来自学生自己的图像，它的优势只是同一块区域在视觉 token 中占的比例更高：训练样本里证据在学生 token 中的中位数为 1.1%，在教师中为 68%；仅把真值区域裁给基座模型，强制选择准确率就从 50.6% 升到 77.2%。按照 ADVISOR 的条件策略分解，模仿损失等于观察残差与拟合误差之和，学生无论怎样逼近教师输出，都无法降低全局编码丢失细节所造成的残差。</p>
+<p><strong>教师从不演示如何寻找证据。</strong> 拿到裁剪图后教师直接作答，输出中没有任何一次检查或缩放动作；对教师标签做任何重新加权，都补不出一个从未出现过的动作（Walsman et al., 2023）。触发是否调用工具因此完全缺少监督。</p>
+<p>两个障碍在训练后表现为双层模仿差距。答案层面，四个已发布的 4B 蒸馏模型对错误视觉陈述回答“是”的比例比基座高 14 到 28 个百分点，证据被遮挡时也更少拒答；行为层面，基座模型 100% 调用原生缩放工具，蒸馏学生只有 7.1% 到 58.7%，自主决定缩放时在 V★ 与 ZoomBench 上损失 2.1 到 7.1 个百分点。论文的目标是让学生在自己的图像上主动取得教师视角，再据此作答。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 高分辨率视觉工具与外部区域选择</h4>
+<p>Monkey (2024) 与 LLaVA-UHD (2024) 把高分辨率图像切成瓦片分别编码，VisionZip (2025) 剪枝冗余视觉 token，MLLMs know where to look (2025) 与 Retrieval-Augmented Perception (2025) 在模型外部裁剪或检索相关区域。这些工作说明看清局部能显著改善细粒度问答，但区域选择由固定规则或外部模块完成，与答案质量之间没有可训练的联系。</p>
+<ul>
+<li>共同局限：裁剪位置不进入策略，模型学不到何时该看、看哪里。</li>
+<li>本文差异：把区域选择写成策略的 tool-call token，用真值框的重叠度直接监督。</li>
+</ul>
+<h4>2. Thinking with Images 智能体与工具使用强化学习</h4>
+<p>V★ (2024) 把引导式视觉搜索接入问答模型，DeepEyes (2026)、Pixel Reasoner (2025)、Thyme (2026)、CodeV (2026) 与 SenseNova-MARS (2025) 通过强化学习训练交错的推理与图像操作。ToolVision (2026)、AdaTooler-V (2026) 与 ToolsRL (2026) 调整工具监督，The illusion of visual tool-use (2026) 等审计工作则质疑工具调用是否真正带来增益。</p>
+<ul>
+<li>共同局限：监督主要来自稀疏的结果奖励，工具 token 的信用分配困难，多轮训练成本高。</li>
+<li>本文差异：工具 token 使用教师裁剪框给出的稠密可验证奖励，不依赖结果奖励；触发由学生自己的直接作答失败校准。</li>
+</ul>
+<h4>3. 特权视觉蒸馏与信息不对称</h4>
+<p>ZwZ 系列 (2026) 用裁剪图生成问答对，Vision-OPD (2026) 在学生自己的 rollout 上做 token 级蒸馏，VAD、OPD-Aha 与 OPD-V (2026) 分别重构目标、加入对比和调整模态平衡，FP-OPD (2026) 与 ViCuR (2026) 把蒸馏目标投影到学生可实现的空间。模仿学习一侧，ADVISOR (2021) 提出模仿差距并对学生无法推断的教师动作降权，Walsman et al. (2023) 证明过强的专家不会演示信息采集动作；语言模型一侧，CaOPD (2026) 与 AD-OPSD (2026) 报告了特权上下文蒸馏下的过度自信与推理退化。</p>
+<ul>
+<li>共同局限：学生的视觉输入始终固定，这些方法只改进对未解决视角的拟合，对比目标甚至会进一步压低工具调用。</li>
+<li>本文差异：先让学生取得教师视角，再只在答案 token 上蒸馏 OPD-Aha 的对比目标，把采集动作交给独立监督。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>训练样本包含图像 $I$、问题 $q$、参考答案 $a^\star$ 与证据框 $b^\star$。学生看到干净输入 $x=(I,q)$，教师看到裁剪 $I^\star=\mathrm{Crop}(I,b^\star)$。LEAP 把一次回答分解为三个连续的 token 段，共享同一组参数：</p>
+<p>$$\Pi_\theta(a,y\mid x)=\underbrace{g_\theta(z\mid x)}_{\text{何时看}}\;\underbrace{q_\theta(u\mid x,z)}_{\text{看哪里}}\;\underbrace{\pi_\theta(y\mid H_a)}_{\text{回答什么}}$$</p>
+<p>第一个 token $z$ 决定发起缩放（$z=1$）还是直接作答（$z=0$）；工具 token $u$ 给出一个或多个候选框 $b$，工具返回裁剪 $Z_b$，答案从 $H_a=(x,Z_b)$ 生成。三个因子分别由特权设置中已经存在的信号监督：教师的分布监督回答，定义教师裁剪的 $b^\star$ 监督位置，学生自己的直接作答失败监督触发。完整流程见图 3。</p>
+<h4>1. 回答什么：对比式特权蒸馏（VPD）</h4>
+<p>学生看到标出 $b^\star$ 的完整图像 $I_g$，教师分别看裁剪 $I^\star$ 和一块用裁剪均值颜色填充的空视图 $I_0$。对比目标为</p>
+<p>$$T_t^\beta=\mathrm{softmax}\left(\log p_t^+ + \beta(\log p_t^+ - \log p_t^0)\right)$$</p>
+<p>其中 $p_t^+$ 与 $p_t^0$ 是教师在前缀 $h_t$ 下对裁剪和空视图的预测，$\beta$ 控制对比强度，$\beta=0$ 时退化为普通裁剪教师。VPD 用 Jensen–Shannon 散度训练学生在 $I_g$ 上的答案 token，使答案学习不必等待学生的搜索收敛；第 4 节再检验这份监督能否迁移到自取视角。</p>
+<h4>2. 看哪里：重叠奖励（PEA）</h4>
+<p>对每个问题采样 $M$ 次原生缩放调用，每个调用可能包含 $n_j$ 个工具块。奖励取候选框与 $b^\star$ 的最大 IoU，并对多余工具块施加惩罚：$R_j=\max_{b\in\mathcal{B}(u_j)}\mathrm{IoU}(b,b^\star)-\eta(n_j-1)$，无效调用得固定负奖励。组内中心化后得到优势，用裁剪的 GRPO 策略损失更新工具 token。论文选择 IoU 的依据是它与残差下降存在几何联系：IoU 越高，裁剪覆盖证据的比例越高，且不超出证据框太多；IoU 等于 1 时学生得到的正是教师视角。这一奖励不需要在候选裁剪上运行教师。若改用最终答案正确率作为奖励会失败，因为完整图像始终可见，答对并不能证明视角覆盖了证据。</p>
+<h4>3. 何时看：行为自适应触发器（BAT）</h4>
+<p>不是每张图都需要放大。论文对学生每个问题采样 $K$ 次直接作答，记录失败比例 $e_i$，再把触发边际 $m_i=\mathrm{logit}\,g_\theta(x_i)$ 训练成按 $e_i$ 排序的函数。为把相对优先级与检查预算解耦，BAT 拟合一个公共偏移 $\delta$，使平均触发概率匹配平均失败率，再对残差中心化：</p>
+<p>$$\mathcal{L}_{\mathrm{BAT}}=\frac{1}{N}\sum_i \mathrm{sg}(c_i)\,m_i^\theta,\qquad c_i=d_i-\frac{1}{N}\sum_j d_j$$</p>
+<p>$\mathrm{sg}$ 表示停止梯度，$d_i$ 是校准后的触发概率与失败率之差。由于残差之和为零，失败率高于预测的输入触发分数被推高，其余被压低；不动点按失败率排序，具体检查多少留给推理阈值。推理时若 $g_\theta(x)$ 超过在 480 条留出样本上校准的阈值，学生先缩放，再从完整图像与自取视角作答，否则直接回答。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38015v1-Look-Before-You-LEAP-Mitigating-the-Imitation-Ga__crop-p5-fig-3.png" alt="Fig. 3"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Fig. 3 · 第 5 页｜LEAP 把一次回答拆成触发、工具调用与作答三段 token，分别由直接作答失败率、证据框重叠和对比蒸馏监督；右侧是推理时先判断是否需要缩放、再结合完整图像与自取视角作答的流程。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>六个细粒度基准共 32,162 题：V★、ZoomBench、HR-Bench 4K/8K 与 MME-RealWorld 英中两个分片。Avg6 为六项准确率的未加权平均，评测沿用 Vision-OPD 的官方协议与判分模型。表 1 显示 LEAP 在两个规模上都取得最高平均分，4B 为 82.24%，9B 为 82.56%。</p>
+<div class="tablewrap"><table><thead><tr><th>模型</th><th>V★</th><th>ZoomBench</th><th>HR-4K</th><th>HR-8K</th><th>MME-EN</th><th>MME-CN</th><th>Avg6</th></tr></thead><tbody><tr><td>Qwen3.5-4B</td><td>81.15</td><td>48.76</td><td>85.62</td><td>80.25</td><td>63.85</td><td>63.55</td><td>70.53</td></tr><tr><td>Vision-OPD 4B</td><td>90.05</td><td>59.76</td><td>83.25</td><td>81.25</td><td>75.17</td><td>71.00</td><td>76.75</td></tr><tr><td>OPD-Aha 4B</td><td>94.76</td><td>62.84</td><td>88.12</td><td>85.25</td><td>77.67</td><td>74.58</td><td>80.54</td></tr><tr><td><strong>LEAP 4B</strong></td><td>92.67</td><td>69.59</td><td>90.00</td><td>88.50</td><td>78.30</td><td>74.40</td><td><strong>82.24</strong></td></tr><tr><td>OPD-Aha 9B</td><td><strong>96.34</strong></td><td>63.31</td><td>89.12</td><td>88.12</td><td><strong>78.55</strong></td><td><strong>75.21</strong></td><td>81.78</td></tr><tr><td><strong>LEAP 9B</strong></td><td>94.76</td><td><strong>69.70</strong></td><td><strong>90.75</strong></td><td><strong>90.25</strong></td><td>77.38</td><td>72.49</td><td><strong>82.56</strong></td></tr></tbody></table></div>
+<p>LEAP-4B 比 Vision-OPD 高 5.49 个百分点，比最强被动学生 OPD-Aha 高 1.70；LEAP-9B 分别高 3.49 和 0.78。监督更稠密的蒸馏明显优于监督较稀疏的基线：SFT 与结果奖励 GRPO 只把 4B 基座从 70.53% 提到 72.68% 与 71.72%。增益集中在需要放大细节的基准，ZoomBench 上 LEAP-4B 比 Vision-OPD 高 9.83 个百分点，HR-Bench 4K/8K 达到 90.00%/88.50%。LEAP-4B 同时超过 7B–8B 的 Thinking with Images 智能体 6.75 到 15.45 个百分点，以及 Gemini 3.8 Flash（80.79%）、Qwen3.5-397B-A17B（77.46%）与 Kimi K3（74.61%）。</p>
+<p>测试时缩放或额外计算不能解释这些增益。在四个感知基准上，缩放让基座提升 4.22 个百分点、LEAP 提升 3.01 个百分点，却让 Vision-OPD 下降 7.40、VAD 下降 4.08；即使强制首调用，四个已发布学生仍比各自单次作答低 0.91 到 3.17 个百分点。与 LEAP 缩放预算匹配的三样本多数投票只提高 0.20 个百分点。</p>
+<h4>2. 模仿差距与自取视角</h4>
+<p>表 2 从答案层与行为层审计差距。四个已发布方法的错误陈述肯定率增加 14.1 到 27.7 个百分点，误报增加 10.1 到 20.1；LEAP 分别为 +10.2 与 +7.0，并且在已发布方法中唯一保持净声明验证为正（+1.7 个百分点）。行为层，LEAP 的原生缩放调用率为 87.26%，自主缩放带来 +0.76 个百分点，其他方法只有 7.11% 到 58.67% 的调用率，并在自主缩放时损失 2.1 到 7.1 个百分点。</p>
+<p>ZoomBench 上，LEAP 自取视角的 69.59% 与使用真值裁剪的 69.47% 基本持平，填补了单次作答到真值视角差距的 101%，Vision-OPD-4B 的同一程序只填补 14%；把自取视角替换为随机裁剪或噪声图会分别下降 7.93 与 7.57 个百分点。增益也集中在最小证据上：按证据面积分位后，LEAP 相对最强已发布方法的领先主要在最小的两个四分位，最高达到 11.4 个百分点。</p>
+<h4>3. 跨域迁移</h4>
+<p>遥感提供极端高分辨率的压力测试。零样本 LEAP-9B 在三套遥感基准上平均 52.76%，与域内训练的 RS-OPSD-8B（51.70%）持平，比 Qwen3.5-9B 高 7.20 个百分点；用 RS-OPSD 数据训练 4B 后，LEAP-RS 达到 53.85%，为表中最高。LRS-VQA 上零样本比 RS-OPSD 低 3.32 个百分点，说明自由短语任务仍有差距。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li>单独使用 VPD 把 Avg6 提到 81.88%，但原生缩放调用降到 13.0%，ZoomBench 从 67.46% 降到 66.27%；单独加入 PEA（81.94%）或 BAT（81.62%）只部分恢复，两者联合训练才回到 82.24% 与 69.59%。对比目标与采集训练的交互为 +2.18 个百分点：$\beta=0$ 时采集训练甚至让视角增益从 +1.57 变为 −0.06。</li>
+<li>把 PEA 的 IoU 奖励换成结果奖励会显著变差：证据命中率从 74.52% 降到 42.51%，平均 IoU 从 0.54 降到 0.23，54.44% 的答对样本其实没有定位到证据。</li>
+<li>BAT 把检查排序的 AUROC 从 VPD 的 0.39 提到 0.62，在 72.6% 检查率下错误召回从 50.42% 提到 83.33%；PEA 与 BAT 对原生调用的交互达到 +65.1 个百分点。</li>
+<li>四个随机种子下 LEAP-4B 的 Avg6 为 82.29±0.19，LEAP-9B 为 82.68±0.09；每个种子都高于对应规模的最好基线，但 9B 相对 OPD-Aha 的平均领先缩小到 0.78 个百分点。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38015v1-Look-Before-You-LEAP-Mitigating-the-Imitation-Ga__crop-p11-tab-1.png" alt="Table 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 1 · 第 11 页｜六个细粒度基准的主结果，加粗为各列最优。LEAP 在 4B 与 9B 两个规模都取得最高 Avg6，增益主要集中在需要放大细节的 ZoomBench 与 HR-Bench。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38015v1-Look-Before-You-LEAP-Mitigating-the-Imitation-Ga__crop-p12-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 12 页｜模仿差距审计：与四个已发布蒸馏学生相比，LEAP 对错误陈述的肯定率和误报增幅最小，原生缩放调用率恢复到 87.26%，自主缩放不再损失准确率。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li>答案层的差距没有完全消除。证据被遮挡时的拒答率仍比基座低 35.5 个百分点，错误陈述肯定率仍高 10.2 个百分点；9B 相对 OPD-Aha 只高 0.78 个百分点，规模收益递减，且在 V★ 与 MME 英中分片上低于 OPD-Aha。</li>
+<li>训练依赖每个样本的证据框 $b^\star$。Vision-OPD-6K 与 GeoEvidence-6K 提供这类标注，换到没有区域标注的新领域时 PEA 无法直接训练，零样本迁移只能校准触发阈值，不能训练定位。</li>
+<li>推理开销为基座单次作答的 3.32 倍延迟与 2.34 倍 GPU 时间；检查比例按 480 条留出样本上的固定阈值校准到 90%，论文没有讨论不同预算下收益如何变化。</li>
+<li><strong>推断 · 最脆弱假设</strong>：主要证据落在单个连续框内，可以通过一次缩放完整恢复，并且 IoU 与残差下降单调相关。若证据分散在多个区域，或关键细节在 1,677 万像素的处理器上限下已被压缩掉，重叠奖励就不再可靠；BAT 还假设直接作答失败能指示视角是否有帮助，当缩放本身会破坏原本正确的答案时（论文报告 9.2% 的 break rate），这一假设只近似成立。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：用教师与学生在候选裁剪上的分布差异替代真值框，构造无需 $b^\star$ 的区域奖励，并在 IQA 的失真定位任务上验证同一“何时检查、检查哪里”的分解是否成立。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文把特权视觉蒸馏的失败定位在两点：学生的全局编码丢失了教师能看到的细节，教师的示范里又没有寻找细节的动作。LEAP 用一个策略的三段 token 分别负责何时看、看哪里、答什么，并用失败率、证据框重叠和对比蒸馏三种可验证信号训练。六基准上 4B 与 9B 的平均准确率分别为 82.24% 与 82.56%，比 Vision-OPD 高 5.49 与 3.49 个百分点；自取视角在 ZoomBench 上达到真值裁剪的水平，原生缩放调用恢复到 87.26%。这项工作把特权蒸馏从模仿教师的答案改为先取得教师的视角，为使用高分辨率证据的训练提供了可操作的监督分解。</p>
+<p>研究关联：对 R3 的表征与分布蒸馏，观察残差分解提供了一个判断工具——当学生输入本身缺少教师可见的信息时，改进蒸馏目标只能降低拟合误差，无法弥补观察残差。这直接影响“蒸馏完整评分分布还是期望分数”的对照解释，也说明需要先确认学生编码器能否分辨目标差异。BAT 用学生自身失败率校准检查时机、PEA 用标注区域重叠训练工具调用，两者都可以迁移到 R2 的 IQA 检查工具链，例如把失真区域标注当作 $b^\star$，训练模型在打分前决定是否放大可疑区域。需要保留的边界是：本文评测的是选择题准确率，IQA 的连续分数回归与 SRCC/MAE 协议不能直接套用；IQA 的证据常是弥散性失真而非单一目标框，IoU 代理需要重新设计。论文报告单独使用对比蒸馏会把原生工具调用压到 13%，这一反例同样适用于 R3：只匹配教师输出而不匹配输入访问，学生可能学到自信作答而非检查能力。</p></div><script type="application/json" id="md-paper-1">"# Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards\n\n- 原文：https://arxiv.org/abs/2611.38015v1\n- 版本：2611.38015v1\n\n## 📌 一句话速览\n\n揭示特权视觉蒸馏只学到教师作答、未获得感知通道，提出三段可验证监督的 LEAP，六基准平均提升 5.49 个百分点。\n\n## Q1. 这篇论文试图解决什么问题？\n\n多模态大模型在高分辨率图像上回答细粒度问题时，决定答案的证据常常只占画面的极小一部分，例如远处标牌上的字母或卡车驾驶室的颜色。把这块区域裁剪并放大后，同一个模型通常能够答对，说明瓶颈在感知通道，识别能力本身够用。特权视觉在线蒸馏（privileged vision on-policy distillation，OPD）把这一观察转化为训练信号：学生只接收完整图像，却要在自己生成的每个 token 上匹配一位看过证据裁剪的教师，教师通常是学生初始权重的冻结副本。\n\n**观察残差无法靠更好的拟合消除。** 教师看到的像素全部来自学生自己的图像，它的优势只是同一块区域在视觉 token 中占的比例更高：训练样本里证据在学生 token 中的中位数为 1.1%，在教师中为 68%；仅把真值区域裁给基座模型，强制选择准确率就从 50.6% 升到 77.2%。按照 ADVISOR 的条件策略分解，模仿损失等于观察残差与拟合误差之和，学生无论怎样逼近教师输出，都无法降低全局编码丢失细节所造成的残差。\n\n**教师从不演示如何寻找证据。** 拿到裁剪图后教师直接作答，输出中没有任何一次检查或缩放动作；对教师标签做任何重新加权，都补不出一个从未出现过的动作（Walsman et al., 2023）。触发是否调用工具因此完全缺少监督。\n\n两个障碍在训练后表现为双层模仿差距。答案层面，四个已发布的 4B 蒸馏模型对错误视觉陈述回答“是”的比例比基座高 14 到 28 个百分点，证据被遮挡时也更少拒答；行为层面，基座模型 100% 调用原生缩放工具，蒸馏学生只有 7.1% 到 58.7%，自主决定缩放时在 V★ 与 ZoomBench 上损失 2.1 到 7.1 个百分点。论文的目标是让学生在自己的图像上主动取得教师视角，再据此作答。\n\n## Q2. 有哪些相关研究？\n\n### 1. 高分辨率视觉工具与外部区域选择\nMonkey (2024) 与 LLaVA-UHD (2024) 把高分辨率图像切成瓦片分别编码，VisionZip (2025) 剪枝冗余视觉 token，MLLMs know where to look (2025) 与 Retrieval-Augmented Perception (2025) 在模型外部裁剪或检索相关区域。这些工作说明看清局部能显著改善细粒度问答，但区域选择由固定规则或外部模块完成，与答案质量之间没有可训练的联系。\n- 共同局限：裁剪位置不进入策略，模型学不到何时该看、看哪里。\n- 本文差异：把区域选择写成策略的 tool-call token，用真值框的重叠度直接监督。\n\n### 2. Thinking with Images 智能体与工具使用强化学习\nV★ (2024) 把引导式视觉搜索接入问答模型，DeepEyes (2026)、Pixel Reasoner (2025)、Thyme (2026)、CodeV (2026) 与 SenseNova-MARS (2025) 通过强化学习训练交错的推理与图像操作。ToolVision (2026)、AdaTooler-V (2026) 与 ToolsRL (2026) 调整工具监督，The illusion of visual tool-use (2026) 等审计工作则质疑工具调用是否真正带来增益。\n- 共同局限：监督主要来自稀疏的结果奖励，工具 token 的信用分配困难，多轮训练成本高。\n- 本文差异：工具 token 使用教师裁剪框给出的稠密可验证奖励，不依赖结果奖励；触发由学生自己的直接作答失败校准。\n\n### 3. 特权视觉蒸馏与信息不对称\nZwZ 系列 (2026) 用裁剪图生成问答对，Vision-OPD (2026) 在学生自己的 rollout 上做 token 级蒸馏，VAD、OPD-Aha 与 OPD-V (2026) 分别重构目标、加入对比和调整模态平衡，FP-OPD (2026) 与 ViCuR (2026) 把蒸馏目标投影到学生可实现的空间。模仿学习一侧，ADVISOR (2021) 提出模仿差距并对学生无法推断的教师动作降权，Walsman et al. (2023) 证明过强的专家不会演示信息采集动作；语言模型一侧，CaOPD (2026) 与 AD-OPSD (2026) 报告了特权上下文蒸馏下的过度自信与推理退化。\n- 共同局限：学生的视觉输入始终固定，这些方法只改进对未解决视角的拟合，对比目标甚至会进一步压低工具调用。\n- 本文差异：先让学生取得教师视角，再只在答案 token 上蒸馏 OPD-Aha 的对比目标，把采集动作交给独立监督。\n\n## Q3. 论文如何解决这个问题？\n\n训练样本包含图像 $I$、问题 $q$、参考答案 $a^\\star$ 与证据框 $b^\\star$。学生看到干净输入 $x=(I,q)$，教师看到裁剪 $I^\\star=\\mathrm{Crop}(I,b^\\star)$。LEAP 把一次回答分解为三个连续的 token 段，共享同一组参数：\n\n$$\\Pi_\\theta(a,y\\mid x)=\\underbrace{g_\\theta(z\\mid x)}_{\\text{何时看}}\\;\\underbrace{q_\\theta(u\\mid x,z)}_{\\text{看哪里}}\\;\\underbrace{\\pi_\\theta(y\\mid H_a)}_{\\text{回答什么}}$$\n\n第一个 token $z$ 决定发起缩放（$z=1$）还是直接作答（$z=0$）；工具 token $u$ 给出一个或多个候选框 $b$，工具返回裁剪 $Z_b$，答案从 $H_a=(x,Z_b)$ 生成。三个因子分别由特权设置中已经存在的信号监督：教师的分布监督回答，定义教师裁剪的 $b^\\star$ 监督位置，学生自己的直接作答失败监督触发。完整流程见图 3。\n\n### 1. 回答什么：对比式特权蒸馏（VPD）\n学生看到标出 $b^\\star$ 的完整图像 $I_g$，教师分别看裁剪 $I^\\star$ 和一块用裁剪均值颜色填充的空视图 $I_0$。对比目标为\n\n$$T_t^\\beta=\\mathrm{softmax}\\left(\\log p_t^+ + \\beta(\\log p_t^+ - \\log p_t^0)\\right)$$\n\n其中 $p_t^+$ 与 $p_t^0$ 是教师在前缀 $h_t$ 下对裁剪和空视图的预测，$\\beta$ 控制对比强度，$\\beta=0$ 时退化为普通裁剪教师。VPD 用 Jensen–Shannon 散度训练学生在 $I_g$ 上的答案 token，使答案学习不必等待学生的搜索收敛；第 4 节再检验这份监督能否迁移到自取视角。\n\n### 2. 看哪里：重叠奖励（PEA）\n对每个问题采样 $M$ 次原生缩放调用，每个调用可能包含 $n_j$ 个工具块。奖励取候选框与 $b^\\star$ 的最大 IoU，并对多余工具块施加惩罚：$R_j=\\max_{b\\in\\mathcal{B}(u_j)}\\mathrm{IoU}(b,b^\\star)-\\eta(n_j-1)$，无效调用得固定负奖励。组内中心化后得到优势，用裁剪的 GRPO 策略损失更新工具 token。论文选择 IoU 的依据是它与残差下降存在几何联系：IoU 越高，裁剪覆盖证据的比例越高，且不超出证据框太多；IoU 等于 1 时学生得到的正是教师视角。这一奖励不需要在候选裁剪上运行教师。若改用最终答案正确率作为奖励会失败，因为完整图像始终可见，答对并不能证明视角覆盖了证据。\n\n### 3. 何时看：行为自适应触发器（BAT）\n不是每张图都需要放大。论文对学生每个问题采样 $K$ 次直接作答，记录失败比例 $e_i$，再把触发边际 $m_i=\\mathrm{logit}\\,g_\\theta(x_i)$ 训练成按 $e_i$ 排序的函数。为把相对优先级与检查预算解耦，BAT 拟合一个公共偏移 $\\delta$，使平均触发概率匹配平均失败率，再对残差中心化：\n\n$$\\mathcal{L}_{\\mathrm{BAT}}=\\frac{1}{N}\\sum_i \\mathrm{sg}(c_i)\\,m_i^\\theta,\\qquad c_i=d_i-\\frac{1}{N}\\sum_j d_j$$\n\n$\\mathrm{sg}$ 表示停止梯度，$d_i$ 是校准后的触发概率与失败率之差。由于残差之和为零，失败率高于预测的输入触发分数被推高，其余被压低；不动点按失败率排序，具体检查多少留给推理阈值。推理时若 $g_\\theta(x)$ 超过在 480 条留出样本上校准的阈值，学生先缩放，再从完整图像与自取视角作答，否则直接回答。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n六个细粒度基准共 32,162 题：V★、ZoomBench、HR-Bench 4K/8K 与 MME-RealWorld 英中两个分片。Avg6 为六项准确率的未加权平均，评测沿用 Vision-OPD 的官方协议与判分模型。表 1 显示 LEAP 在两个规模上都取得最高平均分，4B 为 82.24%，9B 为 82.56%。\n\n| 模型 | V★ | ZoomBench | HR-4K | HR-8K | MME-EN | MME-CN | Avg6 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Qwen3.5-4B | 81.15 | 48.76 | 85.62 | 80.25 | 63.85 | 63.55 | 70.53 |\n| Vision-OPD 4B | 90.05 | 59.76 | 83.25 | 81.25 | 75.17 | 71.00 | 76.75 |\n| OPD-Aha 4B | 94.76 | 62.84 | 88.12 | 85.25 | 77.67 | 74.58 | 80.54 |\n| **LEAP 4B** | 92.67 | 69.59 | 90.00 | 88.50 | 78.30 | 74.40 | **82.24** |\n| OPD-Aha 9B | **96.34** | 63.31 | 89.12 | 88.12 | **78.55** | **75.21** | 81.78 |\n| **LEAP 9B** | 94.76 | **69.70** | **90.75** | **90.25** | 77.38 | 72.49 | **82.56** |\n\nLEAP-4B 比 Vision-OPD 高 5.49 个百分点，比最强被动学生 OPD-Aha 高 1.70；LEAP-9B 分别高 3.49 和 0.78。监督更稠密的蒸馏明显优于监督较稀疏的基线：SFT 与结果奖励 GRPO 只把 4B 基座从 70.53% 提到 72.68% 与 71.72%。增益集中在需要放大细节的基准，ZoomBench 上 LEAP-4B 比 Vision-OPD 高 9.83 个百分点，HR-Bench 4K/8K 达到 90.00%/88.50%。LEAP-4B 同时超过 7B–8B 的 Thinking with Images 智能体 6.75 到 15.45 个百分点，以及 Gemini 3.8 Flash（80.79%）、Qwen3.5-397B-A17B（77.46%）与 Kimi K3（74.61%）。\n\n测试时缩放或额外计算不能解释这些增益。在四个感知基准上，缩放让基座提升 4.22 个百分点、LEAP 提升 3.01 个百分点，却让 Vision-OPD 下降 7.40、VAD 下降 4.08；即使强制首调用，四个已发布学生仍比各自单次作答低 0.91 到 3.17 个百分点。与 LEAP 缩放预算匹配的三样本多数投票只提高 0.20 个百分点。\n\n### 2. 模仿差距与自取视角\n表 2 从答案层与行为层审计差距。四个已发布方法的错误陈述肯定率增加 14.1 到 27.7 个百分点，误报增加 10.1 到 20.1；LEAP 分别为 +10.2 与 +7.0，并且在已发布方法中唯一保持净声明验证为正（+1.7 个百分点）。行为层，LEAP 的原生缩放调用率为 87.26%，自主缩放带来 +0.76 个百分点，其他方法只有 7.11% 到 58.67% 的调用率，并在自主缩放时损失 2.1 到 7.1 个百分点。\n\nZoomBench 上，LEAP 自取视角的 69.59% 与使用真值裁剪的 69.47% 基本持平，填补了单次作答到真值视角差距的 101%，Vision-OPD-4B 的同一程序只填补 14%；把自取视角替换为随机裁剪或噪声图会分别下降 7.93 与 7.57 个百分点。增益也集中在最小证据上：按证据面积分位后，LEAP 相对最强已发布方法的领先主要在最小的两个四分位，最高达到 11.4 个百分点。\n\n### 3. 跨域迁移\n遥感提供极端高分辨率的压力测试。零样本 LEAP-9B 在三套遥感基准上平均 52.76%，与域内训练的 RS-OPSD-8B（51.70%）持平，比 Qwen3.5-9B 高 7.20 个百分点；用 RS-OPSD 数据训练 4B 后，LEAP-RS 达到 53.85%，为表中最高。LRS-VQA 上零样本比 RS-OPSD 低 3.32 个百分点，说明自由短语任务仍有差距。\n\n### 关键消融与边界分析\n- 单独使用 VPD 把 Avg6 提到 81.88%，但原生缩放调用降到 13.0%，ZoomBench 从 67.46% 降到 66.27%；单独加入 PEA（81.94%）或 BAT（81.62%）只部分恢复，两者联合训练才回到 82.24% 与 69.59%。对比目标与采集训练的交互为 +2.18 个百分点：$\\beta=0$ 时采集训练甚至让视角增益从 +1.57 变为 −0.06。\n- 把 PEA 的 IoU 奖励换成结果奖励会显著变差：证据命中率从 74.52% 降到 42.51%，平均 IoU 从 0.54 降到 0.23，54.44% 的答对样本其实没有定位到证据。\n- BAT 把检查排序的 AUROC 从 VPD 的 0.39 提到 0.62，在 72.6% 检查率下错误召回从 50.42% 提到 83.33%；PEA 与 BAT 对原生调用的交互达到 +65.1 个百分点。\n- 四个随机种子下 LEAP-4B 的 Avg6 为 82.29±0.19，LEAP-9B 为 82.68±0.09；每个种子都高于对应规模的最好基线，但 9B 相对 OPD-Aha 的平均领先缩小到 0.78 个百分点。\n\n## Q5. 有什么可以进一步探索的点？\n\n- 答案层的差距没有完全消除。证据被遮挡时的拒答率仍比基座低 35.5 个百分点，错误陈述肯定率仍高 10.2 个百分点；9B 相对 OPD-Aha 只高 0.78 个百分点，规模收益递减，且在 V★ 与 MME 英中分片上低于 OPD-Aha。\n- 训练依赖每个样本的证据框 $b^\\star$。Vision-OPD-6K 与 GeoEvidence-6K 提供这类标注，换到没有区域标注的新领域时 PEA 无法直接训练，零样本迁移只能校准触发阈值，不能训练定位。\n- 推理开销为基座单次作答的 3.32 倍延迟与 2.34 倍 GPU 时间；检查比例按 480 条留出样本上的固定阈值校准到 90%，论文没有讨论不同预算下收益如何变化。\n- **推断 · 最脆弱假设**：主要证据落在单个连续框内，可以通过一次缩放完整恢复，并且 IoU 与残差下降单调相关。若证据分散在多个区域，或关键细节在 1,677 万像素的处理器上限下已被压缩掉，重叠奖励就不再可靠；BAT 还假设直接作答失败能指示视角是否有帮助，当缩放本身会破坏原本正确的答案时（论文报告 9.2% 的 break rate），这一假设只近似成立。\n- **推断 · 可验证延伸方向**：用教师与学生在候选裁剪上的分布差异替代真值框，构造无需 $b^\\star$ 的区域奖励，并在 IQA 的失真定位任务上验证同一“何时检查、检查哪里”的分解是否成立。\n\n## Q6. 总结一下论文的主要内容\n\n论文把特权视觉蒸馏的失败定位在两点：学生的全局编码丢失了教师能看到的细节，教师的示范里又没有寻找细节的动作。LEAP 用一个策略的三段 token 分别负责何时看、看哪里、答什么，并用失败率、证据框重叠和对比蒸馏三种可验证信号训练。六基准上 4B 与 9B 的平均准确率分别为 82.24% 与 82.56%，比 Vision-OPD 高 5.49 与 3.49 个百分点；自取视角在 ZoomBench 上达到真值裁剪的水平，原生缩放调用恢复到 87.26%。这项工作把特权蒸馏从模仿教师的答案改为先取得教师的视角，为使用高分辨率证据的训练提供了可操作的监督分解。\n\n研究关联：对 R3 的表征与分布蒸馏，观察残差分解提供了一个判断工具——当学生输入本身缺少教师可见的信息时，改进蒸馏目标只能降低拟合误差，无法弥补观察残差。这直接影响“蒸馏完整评分分布还是期望分数”的对照解释，也说明需要先确认学生编码器能否分辨目标差异。BAT 用学生自身失败率校准检查时机、PEA 用标注区域重叠训练工具调用，两者都可以迁移到 R2 的 IQA 检查工具链，例如把失真区域标注当作 $b^\\star$，训练模型在打分前决定是否放大可疑区域。需要保留的边界是：本文评测的是选择题准确率，IQA 的连续分数回归与 SRCC/MAE 协议不能直接套用；IQA 的证据常是弥散性失真而非单一目标框，IoU 代理需要重新设计。论文报告单独使用对比蒸馏会把原生工具调用压到 13%，这一反例同样适用于 R3：只匹配教师输出而不匹配输入访问，学生可能学到自信作答而非检查能力。\n"</script></article><article class="paper-card" id="paper-2"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 2/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="主观评价与成对比较统计：主观投票、成对比较实验设计、MOS/JND 估计、排序统计与评测指标（相关性之外的一致性度量）。（配置键：R1.b）">主观评价与成对比较统计</span><span class="badge badge-topic" title="细粒度 IQA：训练信号与评分表达：多模态大模型对图像质量近邻差距的感知判别：评分分布与 soft label、数字 token 读出、排序/成对监督、IQA 强化学习，以及细粒度评测与跨域取舍。关注能改变细粒度判别的方法、可信评测和反例。（配置键：R1）">细粒度 IQA</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.38245v1" target="_blank" rel="noreferrer">Agreement Is Not Fidelity: Auditing VLM Personas as a Synthetic Visual Audience</a></h3><div class="paper-meta">版本：2611.38245v1 · Sajjad Pakdamansavoji, Amin Fadaeinejad · Rerank：0.085</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.38245v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-2">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-2">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>论文审计VLM人设合成受众：同等校准后无persona提示在照片均值上更准，组间差主要是固定偏移，编辑也无显著增益。</div><div class="paper-body" id="body-paper-2"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>研究者越来越习惯让语言模型扮演特定类型的受访者：给它一段人口学描述，它就能代替这类人填写问卷、发表意见。视觉语言模型把同一思路扩展到审美判断——只需在提示里写一张「28 岁、来自中国大陆、摄影初学者」的卡片，模型就会以这个人的口吻给照片打分；把几十上百次这样的调用聚合起来，便得到一个合成受众，既能预测某类观众对一张图的反应，也能把他们的抱怨交给图像编辑器。这样的受众便宜、快速、不知疲倦，在人类评分昂贵或缓慢的场合很有吸引力。</p>
+<p>问题在于，合成受众与真实观众的一致并不证明人设起了作用，至少有三条更廉价的路径能制造同样的结果。</p>
+<ol>
+<li><strong>校准与量表习惯。</strong> 模拟答案的离散程度低于真人，模型又把大多数评分压在量表的窄带里，于是「取平均并校正量表使用方式」本身就能逼近平均观众，卡片几乎不参与。</li>
+<li><strong>固定组偏移与提示措辞。</strong> 人设可能只复现了「某群体整体偏高或偏低」的常数，而不是图像层面的品味差异；同时 persona 提示与无 persona 提示在角色设定、评论要求上本就不同，卡片的效果与措辞的效果纠缠在一起。</li>
+<li><strong>下游选择效应。</strong> 当受众的批评驱动机器改图时，收益可能来自从多个候选中挑一个的选择器，而不是批评内容；评论听起来像人设，也可能只是在复述卡片里的词。</li>
+</ol>
+<p>审美判断让这些问题更尖锐：观众对同一批图像的偏好差异超出随机噪声，而个人品味通常从本人的历史评分中学到，一段自述未必承载得了。论文因此把问题定义为归因问题：每一种「与真人一致」的说法，都必须配一个足以解释它的更廉价对照。作者审计一个冻结的 Qwen2-VL-7B-Instruct 受众，人设卡由真实评分者的档案生成，逐一检查单条评分、图像均值、组间差、评论语言与下游编辑这五类一致性究竟支持什么。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 用语言模型模拟人群</h4>
+<p>这一路线用人口学条件化模型代替问卷受访者。Argyle 等人的 Out of One, Many（2023）表明，条件化模型可以复现多个群体的问卷答案分布；后续工作发现模拟答案的方差小于真人（Bisbee et al. 2024），部分群体的意见被错误代表（Santurkar et al. 2023），人设提示会产生漫画化（Cheng、Piccardi 与 Yang 的 CoMPosT，2023），身份群体被扁平化或错误呈现（Wang、Morgenstern 与 Dickerson 2025）。Park 等人（2026）发现基于访谈构建的 agent 比基于人口学描述更准确，Hu 与 Collier（2024）指出人设变量只解释很少的主观标注方差，Orlikowski 等人（2023）则用生态谬误说明群体社会人口学无法刻画个体标注行为。</p>
+<ul>
+<li><strong>共同局限</strong>：多数工作在文本问卷与群体均值上评估，把「个体稳定的评分偏移」与「画像能预测的部分」混在一起，也很少检查一致性能否在未参与构建的评分者身上复现。</li>
+<li><strong>本文差异</strong>：在视觉品味上，用同一批人的重复评分把这两个量分开，并要求跨互斥半样本、去中心化之后仍成立，才承认组间一致。</li>
+</ul>
+<h4>2. 美学评分与个性化图像美学</h4>
+<p>共识美学评分器为每张图输出一个分数或人群分布，例如 NIMA（Talebi 与 Milanfar，2018）、被广泛使用的 LAION 审美评分器（Schuhmann et al. 2022）以及把评分写成文本等级概率的 Q-Align（Wu et al. 2024）；AesBench（Huang et al. 2024）显示通用多模态模型在细粒度审美判断上仍弱于人类。个性化路线改为从每个用户自己的评分学习品味，如 Personalized Image Aesthetics（Ren et al. 2017）、基于元学习的个性化评估（Zhu et al. 2022）以及 Maerten 等人（2026）面向个体偏好的工作；P-MLLM（Wang et al. 2026）训练视觉融合模块读取画像，在 PARA 与 LAPIS 上评估用户相关；AesBiasBench（Li et al. 2025）表明提示中的身份信息会改变多模态模型的判断，Taylor 等人（2026）则审计了 LAION 评分器偏好的图像类型与艺术家。</p>
+<ul>
+<li><strong>共同局限</strong>：共识评分器不回答「谁喜欢什么」；个性化模型依赖用户历史评分，而卡片式画像本身不含这些；AesBiasBench 只问身份是否改变判断，不问改变是否与真实组间差同向。</li>
+<li><strong>本文差异</strong>：审计一个只接收卡片、权重冻结的模型，并把校准、固定组偏移与图像特定的组间差拆成可以分别检验的对照。</li>
+</ul>
+<h4>3. 生成循环中的批评与选择</h4>
+<p>生成质量可以用学习到的奖励改进（ImageReward、DDPO 一类方法），也可以用语言反馈迭代（Self-Refine、GenArtist、Idea2Img），图像编辑常借助指令式编辑器（InstructPix2Pix、FLUX.1-Kontext）；ZIPP（SI et al. 2026）让语言模型扮演人设改写生成提示。同一模型既提议又评判时，报告的增益可能来自自偏（Xu et al. 2024），多模型评审团只能部分缓解（Verga et al. 2024）。</p>
+<ul>
+<li><strong>共同局限</strong>：循环增益同时混合了批评质量与候选选择，缺少在同一选择器、同一门控下的配对比较。</li>
+<li><strong>本文差异</strong>：固定选择器与相似度门控，只更换批评来源，并以图像为单位报告配对不确定性。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>审计的整体设计是「每一种一致，都配一个能解释它的对照」。先把合成受众搭起来：每位真实评分者对应一张按固定模板填写的短卡片，卡片只含数据集已经记录的属性——PARA 记录年龄、性别、教育、艺术与摄影经验以及大五人格，EVA 记录年龄、性别、地区、摄影水平与视力，LAPIS 记录国籍、年龄、性别、教育、艺术兴趣与视力。冻结的 Qwen2-VL-7B-Instruct 以 bfloat16 精度、贪心解码为每一条人类评分回答一次；无 persona 面板提出同样的问题、保持同样的调用次数，只是不附卡片。随后五类一致性各配对照：单条评分对「只用画像的回归」，图像均值对「同等校准的无 persona 面板」，组间差对「互斥评分者半样本加去中心化」，评论对「遮掉卡片词后的词袋分类器」，编辑对「同一选择器下的固定指令」。图 1 用一张 EVA 照片串起研究的三个部分：人设卡与真实评分者的对照、合成受众与真实面板的分布对照、受众作为编辑批评者的循环。</p>
+<h4>1. 数据与人设受众</h4>
+<p>评分数据来自三个同时记录评分者身份与自述属性的数据集。PARA 提供 2,000 张照片和 5.17 万条 1–5 分评分，EVA 提供 4,070 张取自 AVA 的照片和 13.7 万条 0–10 分评分，LAPIS 提供 4,000 幅绘画和 9 万条 0–100 分评分；另用 Rapidata 的 898 对生成图像与 23,445 次偏好投票做成对比较，这些投票只公开投票者的国家与语言。所有分数按量表两端线性缩放到 [0,1]，论文只研究总体审美分。人设卡由评分者档案按模板填入，卡片之外不加任何推断信息；Rapidata 因无投票者标识，卡片只能写成「来自某国、说某语言的人」，同一张卡可能对应多位真人。受众按真实面板的构成聚合，是一个用于人群构造与验证的设置，不模拟观众之间的相互影响。</p>
+<h4>2. 校准评分</h4>
+<p>模型的原始评分分布与真人差异很大：34% 到 56% 的答案落在同一个最常见取值上，人类只有 5% 到 30%；在更宽的量表上，模型使用的取值也更少。由于这是模型的固定习惯而非随机噪声，扩大面板取平均并不能消除它，必须做单调映射。论文用等渗回归把原始分映射到同一评分者、同一图像的人类评分，跨评分者合并，在一半图像上拟合、在另一半上评估，再反向重复一次。这样每个校准结果都是「在人类评分上校准后、对留出图像做出的预测」。</p>
+<p>$$\hat{y} = f_{\mathrm{iso}}(s_{\mathrm{raw}})$$</p>
+<p>其中 $s_{\mathrm{raw}}$ 是模型对某条评分给出的原始分，$f_{\mathrm{iso}}$ 是在训练半图像的人类评分上拟合的单调映射，$\hat{y}$ 是校准后的预测。</p>
+<h4>3. 五类对照协议</h4>
+<p>单条评分检验「画像能否预测某位评分者偏离人群的稳定部分」。论文把每条评分写成图像均值加残差，用 one-hot 画像的线性回归（五折按评分者切分）预测留出评分者的残差，并与两个对照比较：只用最佳单属性的回归，以及该评分者本人其他图像的平均残差。</p>
+<p>图像均值检验「受众能否预测一张图的平均评分」。比较对象包括原始均值、等渗校准后的受众均值、两个常数先验（总是预测均值或中位数），以及同规模、同等校准的无 persona 面板。</p>
+<p>组间差检验「受众能否复现不同观众群体之间的差距」。论文在每张图内按属性把评分者分组（数值属性切三分位，每组至少 4 人），对每对组计算真实与预测的组均值差，在全部（图像，组对）单元上计算未中心化相关</p>
+<p>$$r = \frac{\sum pq}{\sqrt{\sum p^2 \sum q^2}}$$</p>
+<p>其中 $p$ 是预测组间差、$q$ 是真实组间差。未中心化相关把「在所有图像上都存在的固定组差」也算作一致，因此论文再去掉每对组在所有图像上的平均差，计算中心化相关。评分者被随机对半分 20 次，用 A 半的预测对 B 半的真实评分，并以「人-人对半参考」$\sum q_A q_B / \sum q_B^2$ 作为可达上界。</p>
+<p>评论检验「受众写出的文字是否携带人设」。用 TF-IDF 加多项逻辑回归从评论预测评分者的一个属性（PARA 用艺术经验、EVA 用摄影水平、LAPIS 用艺术兴趣），折按评分者切分，保证同一评分者不同时出现在训练与测试中；再遮掉数据集中所有卡片词重跑一遍，排除逐字复述。</p>
+<p>编辑检验「受众作为批评者能否带来超越固定指令的改进」。十张人设卡的抱怨由同一模型合并成一条不超过 15 词的指令，交给 FLUX.1-Kontext-dev 对原图生成三个候选；DINOv2 余弦相似度不低于 0.78 的候选才合格，LAION 审美评分器保留得分最高且超过当前最优的候选，共十轮。对照包括同一选择器下的固定指令、无 persona 批评者，以及八条通用指令循环。所有评分用贪心解码，因此本审计只约束卡片对众数答案的影响；无 persona 面板对同一图像几乎只给一个答案，天然无法区分群体。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38245v1-Agreement-Is-Not-Fidelity-Auditing-VLM-Personas-__crop-p2-fig-1.png" alt="Figure 1"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 1 · 第 2 页｜图 1 用一张 EVA 照片串起三类检验：人设卡与真实评分者的对照、合成受众与真实面板的分布差异、受众作为编辑批评者的循环。先看 (b) 的分布示意——模型分数在真实评分分散处反而聚拢。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>主实验在三个评分数据集上考察图像均值的预测误差，指标是每张图平均评分在留出图像半样本上的平均绝对误差（[0,1] 量表）；同时在 Rapidata 成对数据上比较多数投票与人群多数的一致率。表 1 先交代数据与「画像能解释什么」：单条评分的评分者间相关只有 0.19–0.47，图像均值达到 0.84–0.96；全画像回归在留出评分者上的残差解释率为 −0.9% 至 −3.4%，比常数基线还差；本人其他图像的平均残差能解释 18%–31%，最佳单属性最多解释 1.8%（LAPIS 的艺术兴趣），EVA 上没有任何属性有解释力。</p>
+<p>表 3 给出图像均值的结果。原始预测在每个数据集上都不如常数先验；校准把误差削减 42%–66%，但同等校准的无 persona 面板在 PARA 与 EVA 上更准，分别低 0.0061 [0.0044, 0.0079] 与 0.0026 [0.0017, 0.0034]。受众只在 LAPIS 上领先 0.0065 [0.0053, 0.0076]，而 LAPIS 的提示在措辞、分数分辨率与输出字段上都与照片实验不同，作者明确表示不能把这点优势单独归给卡片。</p>
+<div class="tablewrap"><table><thead><tr><th>数据集</th><th>原始</th><th>校准后面板</th><th>校准后无 persona</th><th>均值先验</th></tr></thead><tbody><tr><td>PARA</td><td>0.182</td><td>0.062</td><td><strong>0.056</strong></td><td>0.103</td></tr><tr><td>EVA</td><td>0.110</td><td>0.063</td><td><strong>0.061</strong></td><td>0.081</td></tr><tr><td>LAPIS</td><td>0.161</td><td><strong>0.073</strong></td><td>0.079</td><td>0.105</td></tr></tbody></table></div>
+<p>Rapidata 成对数据上，受众多数与人群多数的一致率为 65.9% [62.6, 68.9]，高于从不看图的流行度先验 60.0% [56.9, 63.1]；但在对半比较中（受众只投一半投票者的票，双方都对照另一半真实投票），优势缩小到 0.4 个百分点（61.9% 对 61.5%），而两个真人半样本之间的一致率为 67.3%。论文没有在这批成对数据上运行无 persona 面板，因此连这点优势也无法归因于人设。</p>
+<p>组间差的审计结论更直接。跨互斥评分者半样本，LAPIS 上艺术兴趣组的预测组差与真实组差相关为 0.229 [0.213, 0.245]，但去掉每对组的平均差后只剩 0.032 [0.017, 0.046]；PARA 的摄影经验为 0.034 [0.013, 0.053]，经 Holm 校正后仍显著，其余中心化值都不超过 0.032。EVA 上两个属性都为负（摄影水平 −0.126，年龄 −0.033），预测方向与真实方向相反：真实模式是 U 形，21–25 岁与业余摄影者最苛刻，模型的预测却随年龄与经验单调上升，跨年龄差幅只有真实值的约十二分之一。用其他评分者、其他图像测得的组差查表，在 8 项检验中有 7 项不劣于受众，其中 4 项高出至少 0.08。</p>
+<h4>2. 评论与编辑的下游检验</h4>
+<p>遮掉数据集中所有卡片词后，词袋分类器仍能从评论读出评分者属性：PARA 的 AUC 为 0.58，EVA 与 LAPIS 均为 0.70，无 persona 面板的评论停在 0.50 左右；遮词带来的变化不超过 0.0003。不过卡片词在 EVA 评论中只出现在 0.3% 的句子里，遮词几乎无词可遮，同义改写也未被排除。更关键的是方向不一致：EVA 的评论能以 0.70 的 AUC 读出摄影水平，同一批评分却把真实组差的方向弄反了。</p>
+<p>编辑循环的结果见表 11。受众的选中增益为 0.170，相对固定指令的 0.164 只高 0.006，95% 区间 [−0.020, 0.034] 跨零；无 persona 批评者为 0.155，通用指令循环反而达到 0.187。受众每条图额外消耗 110 次模型调用，是无 persona 批评者 20 次的 5.5 倍；它更常要求增删或替换物体（44% 的保留编辑，固定指令为 0%，通用循环为 2%），相似度门控通过 85% 的候选，7 张图整轮没有合格候选只能保留原图。</p>
+<div class="tablewrap"><table><thead><tr><th>批评来源</th><th>选中增益</th><th>每条图调用</th><th>内容型编辑</th></tr></thead><tbody><tr><td>固定指令</td><td>0.164</td><td>0</td><td>0%</td></tr><tr><td>无 persona</td><td>0.155</td><td>20</td><td>25%</td></tr><tr><td>受众</td><td>0.170</td><td>110</td><td>44%</td></tr><tr><td>通用指令循环</td><td><strong>0.187</strong></td><td>0</td><td>2%</td></tr></tbody></table></div>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>校准是最大误差来源，人设不是。</strong> 42%–66% 的误差削减来自等渗校准，persona 相对无 persona 面板的差异只有 0.0026–0.0065 量级；把 26–34 张卡聚合起来，精度仍不如一次校准后的无 persona 判断。</li>
+<li><strong>中心化决定组间差结论是否成立。</strong> 艺术兴趣从 0.229 降到 0.032，真人两半的中心化组差本身不协变（−0.003），说明未经中心化的「一致」主要是固定偏移；EVA 上方向相反，查表基线也全面优于受众。</li>
+<li><strong>文字可解码与判断正确是两件事。</strong> 评论能稳定读出人设，EVA 上却与真实组差反向；遮词几乎不影响 AUC，但 EVA 卡片词覆盖率极低，这一检验对同义改写没有效力。</li>
+<li><strong>编辑增益更多来自候选选择。</strong> 不看图的通用指令循环取得最高增益 0.187，受众 0.170 与固定指令 0.164 的配对区间全部跨零；受众的批评还倾向于增删物体，增加了触发相似度门控失败的概率。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38245v1-Agreement-Is-Not-Fidelity-Auditing-VLM-Personas-__crop-p5-tab-3.png" alt="Table 3"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 3 · 第 5 页｜表 3 给出各数据集图像均值的平均绝对误差：校准后无 persona 面板在 PARA（0.056 对 0.062）与 EVA（0.061 对 0.063）上更准，受众仅在 LAPIS 领先（0.073 对 0.079），而 LAPIS 提示本身不同。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38245v1-Agreement-Is-Not-Fidelity-Auditing-VLM-Personas-__crop-p6-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 6 页｜图 2(a) 比较各属性组间差相关在全部评分者（浅色）与另一半评分者（深色）下的取值：艺术兴趣跨半为 0.229，去中心化后只剩 0.032；EVA 两属性为负，方向与真实组差相反。图 2(b) 显示 EVA 真实年龄模式呈 U 形，模型预测却随年龄单调上升。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><p>论文承认的限制集中在四点。经验结论只对应一个冻结的 Qwen2-VL-7B-Instruct、贪心解码和一组特定提示，作者希望转移的是对照方法而非具体数字；受众代表的是各数据集保留下来的评分者，不是全国或人口学总体；人设的丰富程度受档案限制，Rapidata 的卡片甚至只描述国家与语言；所有校准结果都使用了人类评分，预训练若见过这些图像或评分只会抬高一致，无法解释零结果，但可能贡献了绘画上的正结果。编辑实验的增益由选择编辑的同一评分器测量，每组只按固定种子跑一次，没有人评价编辑是否真的服务于目标群体，而且 EVA 图像来自 AVA，正是 LAION 评分器的训练来源之一。</p>
+<ul>
+<li><strong>推断 · 最脆弱假设</strong>：卡片上的静态属性足以决定一个人的审美偏移。表 1 已经给出反证方向——画像回归对留出评分者为负，而本人其他图像能解释 18%–31% 的残差方差，真正可迁移的信息更像是「这个人怎么给分」而不是「这个人是谁」；任何只靠档案画像的新场景很可能重复同样的负结果。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：在固定解码与同一选择器的条件下，把卡片从「档案描述」换成该评分者若干条本人历史评分，重跑五类对照，观察中心化组间差能否从 0.032 级别上升，并同时报告跨半样本与查表基线；这能直接检验「人设信息不足」与「VLM 无法利用人设」哪一个是主因。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文追问合成受众的「一致」是否等于「忠实」，做法是给五种一致性各配一个更廉价的对照，审计一个由真实评分者档案生成人设的冻结 VLM 受众。结果显示：校准后的单次无 persona 判断在照片均值上不劣于 26–34 人的面板；组间一致主要是固定偏移，中心化后只剩 0.032，EVA 上方向相反；评论能读出人设，评分却不跟随；编辑循环在自身评分器下相对固定指令只有 +0.006 且区间跨零，通用指令循环反而更高。论文因此把「校准后的无 persona 面板、互斥半样本与中心化、遮词分类器、同选择器固定指令」整理成一份可复用的对照清单，并主张一致性必须与这些对照一起报告。</p>
+<p>研究关联：对 Daily Research Digest 的单图评分与 judge 验证都有可借用之处。等渗校准后再比较的协议，适合任何两个提示或两个模型在量表使用习惯上不同的评分对照；互斥评分者半样本、去中心化相关与查表基线这一套，可以直接迁移到「模型是否复现不同失真类型或内容类型的质量差异」这类组间主张；「一致不等于忠实」的论证结构也适合审计 LLM-as-judge——AUC 可解码、文字像人，都不代表判断方向正确。需要改造的前提有两点：本文只审计冻结模型的提示层，没有训练，结论不能直接外推到依赖用户历史评分的个性化模型；其研究对象是审美偏好而非质量评分，IQA 的 MOS 聚合是否同样由固定偏移主导仍需另行验证。综合看，这篇论文与当前研究方向属于方法层面的中等相关。</p></div><script type="application/json" id="md-paper-2">"# Agreement Is Not Fidelity: Auditing VLM Personas as a Synthetic Visual Audience\n\n- 原文：https://arxiv.org/abs/2611.38245v1\n- 版本：2611.38245v1\n\n## 📌 一句话速览\n\n论文审计VLM人设合成受众：同等校准后无persona提示在照片均值上更准，组间差主要是固定偏移，编辑也无显著增益。\n\n## Q1. 这篇论文试图解决什么问题？\n\n研究者越来越习惯让语言模型扮演特定类型的受访者：给它一段人口学描述，它就能代替这类人填写问卷、发表意见。视觉语言模型把同一思路扩展到审美判断——只需在提示里写一张「28 岁、来自中国大陆、摄影初学者」的卡片，模型就会以这个人的口吻给照片打分；把几十上百次这样的调用聚合起来，便得到一个合成受众，既能预测某类观众对一张图的反应，也能把他们的抱怨交给图像编辑器。这样的受众便宜、快速、不知疲倦，在人类评分昂贵或缓慢的场合很有吸引力。\n\n问题在于，合成受众与真实观众的一致并不证明人设起了作用，至少有三条更廉价的路径能制造同样的结果。\n\n1. **校准与量表习惯。** 模拟答案的离散程度低于真人，模型又把大多数评分压在量表的窄带里，于是「取平均并校正量表使用方式」本身就能逼近平均观众，卡片几乎不参与。\n2. **固定组偏移与提示措辞。** 人设可能只复现了「某群体整体偏高或偏低」的常数，而不是图像层面的品味差异；同时 persona 提示与无 persona 提示在角色设定、评论要求上本就不同，卡片的效果与措辞的效果纠缠在一起。\n3. **下游选择效应。** 当受众的批评驱动机器改图时，收益可能来自从多个候选中挑一个的选择器，而不是批评内容；评论听起来像人设，也可能只是在复述卡片里的词。\n\n审美判断让这些问题更尖锐：观众对同一批图像的偏好差异超出随机噪声，而个人品味通常从本人的历史评分中学到，一段自述未必承载得了。论文因此把问题定义为归因问题：每一种「与真人一致」的说法，都必须配一个足以解释它的更廉价对照。作者审计一个冻结的 Qwen2-VL-7B-Instruct 受众，人设卡由真实评分者的档案生成，逐一检查单条评分、图像均值、组间差、评论语言与下游编辑这五类一致性究竟支持什么。\n\n## Q2. 有哪些相关研究？\n\n### 1. 用语言模型模拟人群\n\n这一路线用人口学条件化模型代替问卷受访者。Argyle 等人的 Out of One, Many（2023）表明，条件化模型可以复现多个群体的问卷答案分布；后续工作发现模拟答案的方差小于真人（Bisbee et al. 2024），部分群体的意见被错误代表（Santurkar et al. 2023），人设提示会产生漫画化（Cheng、Piccardi 与 Yang 的 CoMPosT，2023），身份群体被扁平化或错误呈现（Wang、Morgenstern 与 Dickerson 2025）。Park 等人（2026）发现基于访谈构建的 agent 比基于人口学描述更准确，Hu 与 Collier（2024）指出人设变量只解释很少的主观标注方差，Orlikowski 等人（2023）则用生态谬误说明群体社会人口学无法刻画个体标注行为。\n\n- **共同局限**：多数工作在文本问卷与群体均值上评估，把「个体稳定的评分偏移」与「画像能预测的部分」混在一起，也很少检查一致性能否在未参与构建的评分者身上复现。\n- **本文差异**：在视觉品味上，用同一批人的重复评分把这两个量分开，并要求跨互斥半样本、去中心化之后仍成立，才承认组间一致。\n\n### 2. 美学评分与个性化图像美学\n\n共识美学评分器为每张图输出一个分数或人群分布，例如 NIMA（Talebi 与 Milanfar，2018）、被广泛使用的 LAION 审美评分器（Schuhmann et al. 2022）以及把评分写成文本等级概率的 Q-Align（Wu et al. 2024）；AesBench（Huang et al. 2024）显示通用多模态模型在细粒度审美判断上仍弱于人类。个性化路线改为从每个用户自己的评分学习品味，如 Personalized Image Aesthetics（Ren et al. 2017）、基于元学习的个性化评估（Zhu et al. 2022）以及 Maerten 等人（2026）面向个体偏好的工作；P-MLLM（Wang et al. 2026）训练视觉融合模块读取画像，在 PARA 与 LAPIS 上评估用户相关；AesBiasBench（Li et al. 2025）表明提示中的身份信息会改变多模态模型的判断，Taylor 等人（2026）则审计了 LAION 评分器偏好的图像类型与艺术家。\n\n- **共同局限**：共识评分器不回答「谁喜欢什么」；个性化模型依赖用户历史评分，而卡片式画像本身不含这些；AesBiasBench 只问身份是否改变判断，不问改变是否与真实组间差同向。\n- **本文差异**：审计一个只接收卡片、权重冻结的模型，并把校准、固定组偏移与图像特定的组间差拆成可以分别检验的对照。\n\n### 3. 生成循环中的批评与选择\n\n生成质量可以用学习到的奖励改进（ImageReward、DDPO 一类方法），也可以用语言反馈迭代（Self-Refine、GenArtist、Idea2Img），图像编辑常借助指令式编辑器（InstructPix2Pix、FLUX.1-Kontext）；ZIPP（SI et al. 2026）让语言模型扮演人设改写生成提示。同一模型既提议又评判时，报告的增益可能来自自偏（Xu et al. 2024），多模型评审团只能部分缓解（Verga et al. 2024）。\n\n- **共同局限**：循环增益同时混合了批评质量与候选选择，缺少在同一选择器、同一门控下的配对比较。\n- **本文差异**：固定选择器与相似度门控，只更换批评来源，并以图像为单位报告配对不确定性。\n\n## Q3. 论文如何解决这个问题？\n\n审计的整体设计是「每一种一致，都配一个能解释它的对照」。先把合成受众搭起来：每位真实评分者对应一张按固定模板填写的短卡片，卡片只含数据集已经记录的属性——PARA 记录年龄、性别、教育、艺术与摄影经验以及大五人格，EVA 记录年龄、性别、地区、摄影水平与视力，LAPIS 记录国籍、年龄、性别、教育、艺术兴趣与视力。冻结的 Qwen2-VL-7B-Instruct 以 bfloat16 精度、贪心解码为每一条人类评分回答一次；无 persona 面板提出同样的问题、保持同样的调用次数，只是不附卡片。随后五类一致性各配对照：单条评分对「只用画像的回归」，图像均值对「同等校准的无 persona 面板」，组间差对「互斥评分者半样本加去中心化」，评论对「遮掉卡片词后的词袋分类器」，编辑对「同一选择器下的固定指令」。图 1 用一张 EVA 照片串起研究的三个部分：人设卡与真实评分者的对照、合成受众与真实面板的分布对照、受众作为编辑批评者的循环。\n\n### 1. 数据与人设受众\n\n评分数据来自三个同时记录评分者身份与自述属性的数据集。PARA 提供 2,000 张照片和 5.17 万条 1–5 分评分，EVA 提供 4,070 张取自 AVA 的照片和 13.7 万条 0–10 分评分，LAPIS 提供 4,000 幅绘画和 9 万条 0–100 分评分；另用 Rapidata 的 898 对生成图像与 23,445 次偏好投票做成对比较，这些投票只公开投票者的国家与语言。所有分数按量表两端线性缩放到 [0,1]，论文只研究总体审美分。人设卡由评分者档案按模板填入，卡片之外不加任何推断信息；Rapidata 因无投票者标识，卡片只能写成「来自某国、说某语言的人」，同一张卡可能对应多位真人。受众按真实面板的构成聚合，是一个用于人群构造与验证的设置，不模拟观众之间的相互影响。\n\n### 2. 校准评分\n\n模型的原始评分分布与真人差异很大：34% 到 56% 的答案落在同一个最常见取值上，人类只有 5% 到 30%；在更宽的量表上，模型使用的取值也更少。由于这是模型的固定习惯而非随机噪声，扩大面板取平均并不能消除它，必须做单调映射。论文用等渗回归把原始分映射到同一评分者、同一图像的人类评分，跨评分者合并，在一半图像上拟合、在另一半上评估，再反向重复一次。这样每个校准结果都是「在人类评分上校准后、对留出图像做出的预测」。\n\n$$\\hat{y} = f_{\\mathrm{iso}}(s_{\\mathrm{raw}})$$\n\n其中 $s_{\\mathrm{raw}}$ 是模型对某条评分给出的原始分，$f_{\\mathrm{iso}}$ 是在训练半图像的人类评分上拟合的单调映射，$\\hat{y}$ 是校准后的预测。\n\n### 3. 五类对照协议\n\n单条评分检验「画像能否预测某位评分者偏离人群的稳定部分」。论文把每条评分写成图像均值加残差，用 one-hot 画像的线性回归（五折按评分者切分）预测留出评分者的残差，并与两个对照比较：只用最佳单属性的回归，以及该评分者本人其他图像的平均残差。\n\n图像均值检验「受众能否预测一张图的平均评分」。比较对象包括原始均值、等渗校准后的受众均值、两个常数先验（总是预测均值或中位数），以及同规模、同等校准的无 persona 面板。\n\n组间差检验「受众能否复现不同观众群体之间的差距」。论文在每张图内按属性把评分者分组（数值属性切三分位，每组至少 4 人），对每对组计算真实与预测的组均值差，在全部（图像，组对）单元上计算未中心化相关\n\n$$r = \\frac{\\sum pq}{\\sqrt{\\sum p^2 \\sum q^2}}$$\n\n其中 $p$ 是预测组间差、$q$ 是真实组间差。未中心化相关把「在所有图像上都存在的固定组差」也算作一致，因此论文再去掉每对组在所有图像上的平均差，计算中心化相关。评分者被随机对半分 20 次，用 A 半的预测对 B 半的真实评分，并以「人-人对半参考」$\\sum q_A q_B / \\sum q_B^2$ 作为可达上界。\n\n评论检验「受众写出的文字是否携带人设」。用 TF-IDF 加多项逻辑回归从评论预测评分者的一个属性（PARA 用艺术经验、EVA 用摄影水平、LAPIS 用艺术兴趣），折按评分者切分，保证同一评分者不同时出现在训练与测试中；再遮掉数据集中所有卡片词重跑一遍，排除逐字复述。\n\n编辑检验「受众作为批评者能否带来超越固定指令的改进」。十张人设卡的抱怨由同一模型合并成一条不超过 15 词的指令，交给 FLUX.1-Kontext-dev 对原图生成三个候选；DINOv2 余弦相似度不低于 0.78 的候选才合格，LAION 审美评分器保留得分最高且超过当前最优的候选，共十轮。对照包括同一选择器下的固定指令、无 persona 批评者，以及八条通用指令循环。所有评分用贪心解码，因此本审计只约束卡片对众数答案的影响；无 persona 面板对同一图像几乎只给一个答案，天然无法区分群体。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\n主实验在三个评分数据集上考察图像均值的预测误差，指标是每张图平均评分在留出图像半样本上的平均绝对误差（[0,1] 量表）；同时在 Rapidata 成对数据上比较多数投票与人群多数的一致率。表 1 先交代数据与「画像能解释什么」：单条评分的评分者间相关只有 0.19–0.47，图像均值达到 0.84–0.96；全画像回归在留出评分者上的残差解释率为 −0.9% 至 −3.4%，比常数基线还差；本人其他图像的平均残差能解释 18%–31%，最佳单属性最多解释 1.8%（LAPIS 的艺术兴趣），EVA 上没有任何属性有解释力。\n\n表 3 给出图像均值的结果。原始预测在每个数据集上都不如常数先验；校准把误差削减 42%–66%，但同等校准的无 persona 面板在 PARA 与 EVA 上更准，分别低 0.0061 [0.0044, 0.0079] 与 0.0026 [0.0017, 0.0034]。受众只在 LAPIS 上领先 0.0065 [0.0053, 0.0076]，而 LAPIS 的提示在措辞、分数分辨率与输出字段上都与照片实验不同，作者明确表示不能把这点优势单独归给卡片。\n\n| 数据集 | 原始 | 校准后面板 | 校准后无 persona | 均值先验 |\n|---|---|---|---|---|\n| PARA | 0.182 | 0.062 | **0.056** | 0.103 |\n| EVA | 0.110 | 0.063 | **0.061** | 0.081 |\n| LAPIS | 0.161 | **0.073** | 0.079 | 0.105 |\n\nRapidata 成对数据上，受众多数与人群多数的一致率为 65.9% [62.6, 68.9]，高于从不看图的流行度先验 60.0% [56.9, 63.1]；但在对半比较中（受众只投一半投票者的票，双方都对照另一半真实投票），优势缩小到 0.4 个百分点（61.9% 对 61.5%），而两个真人半样本之间的一致率为 67.3%。论文没有在这批成对数据上运行无 persona 面板，因此连这点优势也无法归因于人设。\n\n组间差的审计结论更直接。跨互斥评分者半样本，LAPIS 上艺术兴趣组的预测组差与真实组差相关为 0.229 [0.213, 0.245]，但去掉每对组的平均差后只剩 0.032 [0.017, 0.046]；PARA 的摄影经验为 0.034 [0.013, 0.053]，经 Holm 校正后仍显著，其余中心化值都不超过 0.032。EVA 上两个属性都为负（摄影水平 −0.126，年龄 −0.033），预测方向与真实方向相反：真实模式是 U 形，21–25 岁与业余摄影者最苛刻，模型的预测却随年龄与经验单调上升，跨年龄差幅只有真实值的约十二分之一。用其他评分者、其他图像测得的组差查表，在 8 项检验中有 7 项不劣于受众，其中 4 项高出至少 0.08。\n\n### 2. 评论与编辑的下游检验\n\n遮掉数据集中所有卡片词后，词袋分类器仍能从评论读出评分者属性：PARA 的 AUC 为 0.58，EVA 与 LAPIS 均为 0.70，无 persona 面板的评论停在 0.50 左右；遮词带来的变化不超过 0.0003。不过卡片词在 EVA 评论中只出现在 0.3% 的句子里，遮词几乎无词可遮，同义改写也未被排除。更关键的是方向不一致：EVA 的评论能以 0.70 的 AUC 读出摄影水平，同一批评分却把真实组差的方向弄反了。\n\n编辑循环的结果见表 11。受众的选中增益为 0.170，相对固定指令的 0.164 只高 0.006，95% 区间 [−0.020, 0.034] 跨零；无 persona 批评者为 0.155，通用指令循环反而达到 0.187。受众每条图额外消耗 110 次模型调用，是无 persona 批评者 20 次的 5.5 倍；它更常要求增删或替换物体（44% 的保留编辑，固定指令为 0%，通用循环为 2%），相似度门控通过 85% 的候选，7 张图整轮没有合格候选只能保留原图。\n\n| 批评来源 | 选中增益 | 每条图调用 | 内容型编辑 |\n|---|---|---|---|\n| 固定指令 | 0.164 | 0 | 0% |\n| 无 persona | 0.155 | 20 | 25% |\n| 受众 | 0.170 | 110 | 44% |\n| 通用指令循环 | **0.187** | 0 | 2% |\n\n### 关键消融与边界分析\n\n- **校准是最大误差来源，人设不是。** 42%–66% 的误差削减来自等渗校准，persona 相对无 persona 面板的差异只有 0.0026–0.0065 量级；把 26–34 张卡聚合起来，精度仍不如一次校准后的无 persona 判断。\n- **中心化决定组间差结论是否成立。** 艺术兴趣从 0.229 降到 0.032，真人两半的中心化组差本身不协变（−0.003），说明未经中心化的「一致」主要是固定偏移；EVA 上方向相反，查表基线也全面优于受众。\n- **文字可解码与判断正确是两件事。** 评论能稳定读出人设，EVA 上却与真实组差反向；遮词几乎不影响 AUC，但 EVA 卡片词覆盖率极低，这一检验对同义改写没有效力。\n- **编辑增益更多来自候选选择。** 不看图的通用指令循环取得最高增益 0.187，受众 0.170 与固定指令 0.164 的配对区间全部跨零；受众的批评还倾向于增删物体，增加了触发相似度门控失败的概率。\n\n## Q5. 有什么可以进一步探索的点？\n\n论文承认的限制集中在四点。经验结论只对应一个冻结的 Qwen2-VL-7B-Instruct、贪心解码和一组特定提示，作者希望转移的是对照方法而非具体数字；受众代表的是各数据集保留下来的评分者，不是全国或人口学总体；人设的丰富程度受档案限制，Rapidata 的卡片甚至只描述国家与语言；所有校准结果都使用了人类评分，预训练若见过这些图像或评分只会抬高一致，无法解释零结果，但可能贡献了绘画上的正结果。编辑实验的增益由选择编辑的同一评分器测量，每组只按固定种子跑一次，没有人评价编辑是否真的服务于目标群体，而且 EVA 图像来自 AVA，正是 LAION 评分器的训练来源之一。\n\n- **推断 · 最脆弱假设**：卡片上的静态属性足以决定一个人的审美偏移。表 1 已经给出反证方向——画像回归对留出评分者为负，而本人其他图像能解释 18%–31% 的残差方差，真正可迁移的信息更像是「这个人怎么给分」而不是「这个人是谁」；任何只靠档案画像的新场景很可能重复同样的负结果。\n- **推断 · 可验证延伸方向**：在固定解码与同一选择器的条件下，把卡片从「档案描述」换成该评分者若干条本人历史评分，重跑五类对照，观察中心化组间差能否从 0.032 级别上升，并同时报告跨半样本与查表基线；这能直接检验「人设信息不足」与「VLM 无法利用人设」哪一个是主因。\n\n## Q6. 总结一下论文的主要内容\n\n论文追问合成受众的「一致」是否等于「忠实」，做法是给五种一致性各配一个更廉价的对照，审计一个由真实评分者档案生成人设的冻结 VLM 受众。结果显示：校准后的单次无 persona 判断在照片均值上不劣于 26–34 人的面板；组间一致主要是固定偏移，中心化后只剩 0.032，EVA 上方向相反；评论能读出人设，评分却不跟随；编辑循环在自身评分器下相对固定指令只有 +0.006 且区间跨零，通用指令循环反而更高。论文因此把「校准后的无 persona 面板、互斥半样本与中心化、遮词分类器、同选择器固定指令」整理成一份可复用的对照清单，并主张一致性必须与这些对照一起报告。\n\n研究关联：对 Daily Research Digest 的单图评分与 judge 验证都有可借用之处。等渗校准后再比较的协议，适合任何两个提示或两个模型在量表使用习惯上不同的评分对照；互斥评分者半样本、去中心化相关与查表基线这一套，可以直接迁移到「模型是否复现不同失真类型或内容类型的质量差异」这类组间主张；「一致不等于忠实」的论证结构也适合审计 LLM-as-judge——AUC 可解码、文字像人，都不代表判断方向正确。需要改造的前提有两点：本文只审计冻结模型的提示层，没有训练，结论不能直接外推到依赖用户历史评分的个性化模型；其研究对象是审美偏好而非质量评分，IQA 的 MOS 聚合是否同样由固定偏移主导仍需另行验证。综合看，这篇论文与当前研究方向属于方法层面的中等相关。\n"</script></article><article class="paper-card" id="paper-3"><div class="paper-card-head"><div><div class="paper-badges"><span class="rank-num" style="background:var(--title);color:#fff;border-color:var(--title)">精选 3/3</span><span class="badge badge-mid">中（借用模块）</span><span class="badge badge-topic" title="视觉工具与主动感知能力：围绕视觉工具增强 IQA 的三项核心能力：工具本身效果与信号质量、模型能否在合适时机选择并调用工具（裁剪/缩放/探测与质量工具路由）、模型能否准确分析与利用工具返回结果。分别检验工具独立收益、调用策略与预算，以及结果使用归因。（配置键：R2.a）">视觉工具与主动感知能力</span><span class="badge badge-topic" title="推理即表征：质量理由、潜在推理与表征对齐：质量推理文本、潜在推理状态与图像表征之间的关系：显式理由是否真正被判断使用、能否对齐为可迁移的视觉表征，以及在新图像、标尺和任务下是否成立。（配置键：R3.b）">推理即表征</span></div><h3 class="paper-title"><a href="https://arxiv.org/abs/2611.38012v1" target="_blank" rel="noreferrer">Reading What Images Imply: Visual Opinion Mining in Vision-Language Models</a></h3><div class="paper-meta">版本：2611.38012v1 · Huiyao Chen, Bonian Jia, Yi Yang, Yumeng Fu, Meishan Zhang et al. · Rerank：0.009</div></div><div class="paper-actions"><a class="btn-mini" href="https://arxiv.org/abs/2611.38012v1" target="_blank" rel="noreferrer">原文 ↗</a><button type="button" class="btn-mini btn-copy-md" data-md-id="md-paper-3">复制 MD</button><button type="button" class="btn-mini btn-toggle-paper" data-target="body-paper-3">折叠</button></div></div><div class="one-liner-box"><strong>📌 一句话速览：</strong>把结构化意见挖掘扩展到只给图像的条件，用四个诊断探针评测 7 个开源视觉语言模型，发现意见描述与视觉证据定位严重脱节。</div><div class="paper-body" id="body-paper-3"><h3 class="q-heading">Q1. 这篇论文试图解决什么问题？</h3><p>一张照片里，不同的人可以对不同的对象持有不同态度。颁奖台上，获奖者对着奖杯微笑，亚军盯着奖牌皱眉，支持者为获奖者鼓掌；把这些反应写进描述，读者才知道参与者如何回应眼前的事件，只写“颁奖典礼”则丢掉了态度。人类判断情绪时会同时依赖身体姿态和面部（Aviezer et al., 2012），面向视障用户的视觉辅助研究也把这类语境理解列为生成描述的关键缺口（Karamolegkou et al., 2025）。自然语言处理中的结构化情感分析已经把持有者、对象、表达和极性组织成标注（Barnes et al., 2021, 2022），本文把这一结构搬到图像上，形成只给图像、不附文本的视觉意见挖掘任务。</p>
+<p><strong>角色绑定要求同时解释与定位。</strong> 一个微笑本身不说明对什么满意，模型要判断是谁在表达、针对哪个对象、依据哪个可见线索；三个角色各有短语和区域，描述正确不代表证据区域选对。</p>
+<p><strong>表达线索小而形态不定。</strong> 线索可能是一张脸、一双手、一段姿态或整个人。测试集表达框的中位面积只占图像的 2.0%，持有者框为 17.7%；即使把表达短语原样交给模型，定位仍然困难。</p>
+<p><strong>意见数量未知，场景可能包含多个持有者。</strong> 模型要自行决定报告几条，漏报与过度生成都会破坏结果：GLM-4.1V-9B-Thinking 在 7,150 条参考意见上只输出 1,481 条，匹配意见的情绪准确率高达 87.91%，语义 F1 却只有 19.93；Qwen3.5-9B 输出 15,689 条，语义 F1 也只有 45.33。</p>
+<p>论文因此把目标定成两件事：从单张图像预测一组带框的意见四元组，并用四个诊断探针把解释、定位和发现三种能力分开测量。</p><h3 class="q-heading">Q2. 有哪些相关研究？</h3><h4>1. 结构化意见挖掘与多模态情感分析</h4>
+<p>自然语言处理把意见拆成方面、表达和极性，SemEval 的方面级情感分析确立了这套标注传统（Pontiki et al., 2016），后续工作把方面类别、观点和情感组织成四元组（Cai et al., 2021；Zhang et al., 2021），结构化情感分析进一步把持有者、对象、表达与极性连成依存图（Barnes et al., 2021, 2022）。多模态方面级情感分析把图像引入，用文本方面引导视觉选择（Yu and Jiang, 2019；Ling et al., 2022；Zhou et al., 2023），CORSA 还给相关视觉对象标出边界框（Liu et al., 2025）。</p>
+<ul>
+<li><strong>共同局限</strong>：文本、语音或预先给定的方面承担了大部分引导，图像只是辅助信号，模型不需要自己发现有哪些意见。</li>
+<li><strong>本文差异</strong>：只给图像，模型要自行决定意见数量，并为持有者、对象和表达分别给出视觉证据。</li>
+</ul>
+<h4>2. 视觉社会与情感理解</h4>
+<p>这条线直接评测模型对图像中人和场景的理解。VCR 要求回答问题并给出理由，VisualCOMET 预测画面之前、之后的事件与人物意图（Zellers et al., 2019；Park et al., 2020）；Social-IQ、MMToM-QA 和 Read the Room 把评测推进到社交情境与心理状态推断（Zadeh et al., 2019；Jin et al., 2024；Niu et al., 2026）；Spot the Ball 用行为线索推断被遮挡物体的位置（Balamurugan et al., 2026）。视觉情感分析与上下文情绪识别则预测整图或单个人的情感标签（You et al., 2015, 2017；Kosti et al., 2020；Mittal et al., 2020）。</p>
+<ul>
+<li><strong>共同局限</strong>：标签通常落在整张图或某个人身上，不解释态度指向什么，也不要求指出支撑判断的视觉区域。</li>
+<li><strong>本文差异</strong>：同一场景允许多个持有者和多个对象，每条意见都要绑定角色短语与区域，并保留对同一对象的不同反应。</li>
+</ul>
+<h4>3. 视觉证据定位与 grounded 生成</h4>
+<p>指代与短语定位让模型根据文本找区域，代表性工作包括 MAttNet、MDETR 与 Grounding DINO（Yu et al., 2018；Kamath et al., 2021；Liu et al., 2024）；grounded 生成把语言输出与区域或掩码关联，例如 Shikra、Ferret、GLAMM 和 LISA（Chen et al., 2023；You et al., 2024；Rasheed et al., 2024；Lai et al., 2024）。在评测一侧，e-ViL 检查自然语言解释，物体幻觉研究检查描述中不存在的对象（Kayser et al., 2021；Li et al., 2023）；Sherlock 要求为溯因推理定位证据，Seeing Culture 把文化问答与器物分割配对（Hessel et al., 2022；Satar et al., 2025）。</p>
+<ul>
+<li><strong>共同局限</strong>：定位对象多是给定短语描述的人或物，不区分“谁在表达、态度指向什么、哪个动作或表情构成证据”三类区域，语义正确与证据正确通常分开考察。</li>
+<li><strong>本文差异</strong>：四个探针在“区域→短语”和“短语→区域”两个方向上交叉测试，并加入句子引导与纯图像发现两种条件。</li>
+</ul><h3 class="q-heading">Q3. 论文如何解决这个问题？</h3><p>任务给定一张图像，要求模型输出一个意见集合，数量由模型决定。每条意见写成四元组：持有者短语与框、对象短语与框、表达短语与框，以及 Positive、Negative、Neutral 三选一的情绪极性。持有者是人或群体，对象是态度指向的人、物、场景或事件，表达是支撑判断的可见行为；表达框可以覆盖面部、手势，也可以覆盖整个人，取决于线索落在哪里。获奖者微笑看向奖杯时，持有者是获奖者，对象是奖杯，表达是“微笑着看向”，证据框落在脸部。</p>
+<p>为分清模型在哪一步出错，论文设计了四个诊断探针（图 2）。A 给定图像、参考框和角色类型，要求写出该角色的短语；B 给定角色短语，要求输出边界框；C 给定一句完整意见，要求抽取四元组并定位三个角色；D 只给图像，要求发现所有意见并定位。A 与 B 测试单项能力，C 加入句子引导，D 才是完整任务。四个探针独立评测，因此可以把“描述不出来”和“框不准”分开归因，也能检查同一种引导是否对解释和定位产生相同帮助。</p>
+<h4>1. 意见表示与数据集</h4>
+<p>$$o_i = \big((h_i, b^h_i),\ (t_i, b^t_i),\ (e_i, b^e_i),\ s_i\big)$$</p>
+<p>其中 $h_i$、$t_i$、$e_i$ 是三类角色的短语，$b^h_i$、$b^t_i$、$b^e_i$ 是对应边界框，$s_i$ 是情绪极性。对象在画面外时（例如镜头、摄影师或画外的人），文本保留但框为空，这类意见不参与对象框评测；测试集 7,150 条意见中有 354 条属于这种情况，持有者和表达框则全部存在。</p>
+<p>数据来自 EMOTIC 的人物场景图池，六名标注者共标注 5,239 张图像、7,406 条意见。每条意见写成一句 “The [Holder] [Expression] the [Target]”，三个角色短语必须是指定句中逐字出现的连续片段；图像里有几个成立的持有者—对象配对，就有几条意见。表达框按线索类型确定：面部表情用脸，注视用脸、眼睛和头部朝向，手势用手臂，帮助或安抚用接触区域，姿态与身体语言用整个人；该框允许与持有者框重合，测试集中 22.4% 的意见如此。第一批 3,000 张由四人标注、两人复核，首轮接受率 85%；其余 2,239 张由两名复核者标注，抽查 200 张的接受率约 80%。</p>
+<p>适配集与测试集按图像划分：100 张图像、256 条意见用于适配（67 张含两条意见，33 张含三条及以上），其余 5,139 张、7,150 条意见用于测试，两个分区图像不重叠，dHash 距离不超过 6 的近似重复对为零。测试集 643 张图（12.5%）含至少两个不同持有者，覆盖 1,807 条意见（25.3%）；探针 A 与 B 各产生 21,096 个可评测的角色查询。</p>
+<h4>2. 语义、空间与发现的联合门控</h4>
+<p>探针 A 用 BGE 嵌入的余弦相似度衡量短语匹配，探针 B 报告 IoU ≥ 0.5 的框准确率。探针 C 要求三道门同时通过：三个角色短语的余弦都不低于 0.5，情绪完全一致，可用参考框上的平均 IoU 不低于 0.5。空间门写作</p>
+<p>$$g(\hat o, o) = \frac{1}{|R(o)|}\sum_{r \in R(o)} \mathrm{IoU}(\hat b_r, b_r) \ge 0.5$$</p>
+<p>其中 $R(o)$ 是该意见中带有参考框的角色集合，$\hat b_r$ 与 $b_r$ 分别是预测框与参考框。探针 C 每个查询只有一个预测，联合通过率同时等于精确率、召回率和 F1。</p>
+<p>探针 D 在同一图像内做一对一匹配：枚举所有满足指标条件的预测—参考对，按分数降序贪心接受，保证每条预测和每条参考最多使用一次。语义 F1 只要求三个角色短语都过阈值；联合 F1 再加上情绪一致与空间门。角色级分数单独匹配每个角色，条件框准确率只统计已匹配且带参考框的元素，grounded recall 则把正确匹配并定位的元素除以包括未被发现意见在内的全部参考框，因此同时惩罚漏发现与定位失败。无法解析的输出计为错误，解析率单独报告。</p>
+<h4>3. 小样本适配与推理期框修正</h4>
+<p>适配在 100 张图像上进行，把 256 条意见展开成 1,868 条覆盖四种探针格式的监督实例。六个开源模型用语言侧 LoRA 微调，rank 为 16，α 为 32，dropout 为 0.05，训练三个 epoch，学习率 $10^{-4}$，有效批大小 16，直接使用最终检查点。适配版提示允许在线索太小、无法单独框出时用整个人作为表达框，这一改动本身就会影响表达定位的评分口径。</p>
+<p>论文另测试两种不改变任务定义的改进。拒绝采样微调让已适配模型对训练查询生成多个答案，按与标注的短语相似度和框重叠筛选后，从基座模型重新训练。框修正则固定输出的意见文本，用 Grounding DINO 候选替换三个区域：top-1 取检测置信度最高者，snap 从置信度前 20 的候选里选与原 VLM 框 IoU 最高者。后者把原框当作空间提示，不接触参考框，用来检验“文本已经对了，只差框”能修复多少。</p><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38012v1-Reading-What-Images-Imply-Visual-Opinion-Mining-__crop-p4-fig-2.png" alt="Figure 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 2 · 第 4 页｜四个诊断探针的分工：A 由区域写短语、B 由短语找框、C 由意见句抽取并定位、D 仅凭图像发现全部意见。对照 A 与 B 可以看出解释与定位是两种能力，D 才是完整任务。</span></figcaption></figure><h3 class="q-heading">Q4. 论文做了哪些实验？</h3><h4>1. 主实验与基线对比</h4>
+<p>评测覆盖五个家族的七个开源视觉语言模型：Qwen3.5-9B、Qwen3.8-27B、InternVL3.5-8B、Ovis2.5-9B、Ovis2.5-2B、GLM-4.1V-9B-Thinking 和 MiniCPM-V-4.5；单项模型 Grounding DINO-B、OWLv2-B 用于探针 B，Florence-2-L 用于 A 与 B。开源模型在全部 5,139 张测试图像上评测，A、B、C、D 的查询数分别为 21,096、21,096、7,150 和 5,139。GPT-5.5 与 Gemini-3.6-Flash 另在 100 张图像、160 条意见的配对子集上以温度 0 查询。</p>
+<p>主结果见表 2。零样本语义发现最强的是 Qwen3.8-27B，语义 F1 为 61.24，联合 F1 只有 15.50；适配后最强的是 Ovis2.5-9B，两项分别为 71.55 与 16.74。加入情绪与空间门后模型排序会变化：Ovis2.5-2B 的语义 F1 为 58.18，高于 Qwen3.5-9B 的 45.33，联合 F1 却只有 5.77，不到后者 11.21 的一半。两个专有模型在配对子集上的语义 F1 为 57.08 和 61.58，联合 F1 降到 6.03 和 9.07，表达线索的 grounded recall 只有 3.75% 和 3.12%。</p>
+<div class="tablewrap"><table><thead><tr><th>模型</th><th>A 余弦</th><th>B 框准确率</th><th>C 联合</th><th>D 语义 F1</th><th>D 联合 F1</th></tr></thead><tbody><tr><td>Qwen3.8-27B（零样本）</td><td>64.27</td><td><strong>48.03</strong></td><td>38.29</td><td>61.24</td><td>15.50</td></tr><tr><td>Ovis2.5-2B（零样本）</td><td>65.26</td><td>35.48</td><td>15.51</td><td>58.18</td><td>5.77</td></tr><tr><td>GLM-4.1V-9B（零样本）</td><td>68.37</td><td>46.91</td><td>33.90</td><td>19.93</td><td>7.16</td></tr><tr><td>Ovis2.5-9B（适配）</td><td>78.09</td><td>42.57</td><td>34.01</td><td><strong>71.55</strong></td><td><strong>16.74</strong></td></tr><tr><td>Qwen3.5-9B（适配）</td><td><strong>79.57</strong></td><td>45.92</td><td><strong>39.61</strong></td><td>63.34</td><td>15.66</td></tr></tbody></table></div>
+<p>表中的五项依次是探针 A 的平均 BGE 余弦、探针 B 的框准确率、探针 C 的联合通过率、探针 D 的语义 F1 与联合 F1，全部按 0–100 计。高条件分数掩盖覆盖不足的问题同样明显：GLM 只输出 1,481 条意见，解析率 74.37%，匹配意见上的情绪准确率却是七个开源模型中最高（87.91%），语义 F1 仅 19.93；模型在少量样本上判断得准，却没有把该报告的意见找全。</p>
+<h4>2. 引导条件下的错误来源</h4>
+<p>探针 B 直接给出角色短语，只考定位。图 3 显示，十个零样本系统里表达线索都是最不准的角色：Qwen3.5-9B 能定位 80.71% 的持有者，表达只有 15.69%；Grounding DINO-B 的对应数字为 76.08% 和 14.03%；OWLv2-B 的表达准确率只有 4.91%。表达框中位面积仅为图像的 2.0%，边界稍有偏移就会掉到 IoU 0.5 以下。</p>
+<p>探针 C 给出完整意见句，把抽取与定位分开。Qwen3.8-27B 的三个短语在 99.15% 的意见上通过语义阈值，平均 IoU 门只在 48.01% 上通过，情绪门为 79.06%，三道门同时通过的比例降到 38.29%。InternVL3.5-8B 的短语通过率有 96.48%，空间门只有 4.92%；MiniCPM-V-4.5 相反，短语通过率只有 54.36%，抽取本身就不稳。两个专有模型把短语通过率做到 99.38% 以上，联合分数仍只有 20.00 和 28.75；引导越充分，剩余差距越集中在定位。</p>
+<p>探针 A 与 B 的排序还会互相矛盾。InternVL 的区域描述余弦为 65.51，略高于 Qwen3.8-27B 的 64.27，框准确率却是 9.84% 对 48.03%；MiniCPM 的 A 分数最高（68.53），C 联合分数只有 5.87。能描述给定区域，不等于能为一条意见挑出证据区域，这是论文同时测试两个方向的原因。</p>
+<h4>3. 适配、数据规模与框修正</h4>
+<p>六个模型适配后，探针 A 余弦、探针 C 联合分数和探针 D 语义 F1 全部提升，配对 bootstrap 区间都在零以上；联合 F1 六个模型都上升，其中五个区间不含零。Qwen3.8-27B 起点最高，联合 F1 只增加 0.47 分，区间跨零；InternVL 起点最低，增加 12.63 分，持有者定位从 9.50% 升到 71.50%。GLM 的解析率从 74.37% 升到 99.51%，语义 F1 提高 49.02 分。代价出现在对象定位上：两个 Qwen 模型和 GLM 的对象框准确率都下降约六个百分点，Qwen3.8-27B 的持有者准确率从 81.37% 升到 82.27%，对象却从 47.72% 降到 41.47%。</p>
+<p>数据规模实验使用 Qwen3.5-9B，从同一批图像取 25、50、100 张适配。探针 A 在 25 张时已达 78.01，100 张为 79.57；探针 C 在 25 张时为 40.85，100 张为 39.61，基本持平。语义发现 F1 随数据量明显变化，从 46.27 升到 53.33 和 63.34，解析率从 78.28% 升到 84.82% 和 95.89%。表达定位在三个规模上都处于 15.06% 到 16.22%，三个 100 张种子的结果为 15.08%、15.58%、16.20%。</p>
+<p>拒绝采样微调把语义 F1 从 63.34 推到 70.30，联合 F1 从 15.66 升到 16.86，输出意见数从 11,991 降到 10,373，表达定位仍停在 16.08%。框修正的收益更直接：在五种文本来源上，snap 规则让联合 F1 提高 1.52–2.76 分，五个配对区间都在零以上；对拒绝采样模型，联合 F1 从 16.86 升到 18.81，表达 grounded recall 从 14.97% 升到 16.97%。top-1 选择的变化在 −1.67 到 +0.37 分之间，检测器微调的改动不超过 0.7 分。若额外要求检测框与原框 IoU ≥ 0.5，两个最强文本来源的表达召回区间会跨零，严格过滤会丢掉一部分有效修正。</p>
+<h4>关键消融与边界分析</h4>
+<ul>
+<li><strong>增益主要来自发现与语义，不来自线索定位。</strong> 同一提示下，Qwen3.5-9B 适配后语义 F1 从 46.41 升到 63.34，表达框准确率只从 15.23% 变到 15.58%；解析率甚至从 98.56% 降到 95.89%，提升不是靠更稳定的输出格式。</li>
+<li><strong>25 张图像已足够让单项能力饱和。</strong> 探针 A、B、C 在 25 张与 100 张之间差别很小，继续加数据主要改善发现与输出有效性；表达定位对数据量不敏感，更像是表示与任务定义带来的固定困难。</li>
+<li><strong>修正框比微调检测器更有效。</strong> snap 用 VLM 原框当提示，从检测器候选中挑选，收益稳定且不改变意见文本；直接微调 Grounding DINO 或取检测置信度最高的框，都没有同样幅度的提升。</li>
+<li><strong>联合门控会放过低重叠的表达框。</strong> 平均 IoU 门允许单个角色明显不达标：附录例子中，两条联合匹配的表达框 IoU 只有 0.19 和 0.30，因为框覆盖嘴部而参考是整脸，平均分仍过 0.5；反过来，框都对但情绪标错的意见会整体失败。</li>
+</ul><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38012v1-Reading-What-Images-Imply-Visual-Opinion-Mining-__crop-p5-tab-2.png" alt="Table 2"></div><figcaption class="vis-cap"><span class="badge badge-vis-exp">核心实验表</span><span>Table 2 · 第 5 页｜全测试集主结果。重点看 D 列：零样本 Qwen3.8-27B 语义 F1 达 61.24，但加上情绪与空间门后联合 F1 只有 15.50；适配后最佳 Ovis2.5-9B 也只到 16.74。</span></figcaption></figure><figure class="vis-figure"><div class="vis-img-wrap"><img loading="lazy" src="../../assets/2026-12-02/2611.38012v1-Reading-What-Images-Imply-Visual-Opinion-Mining-__crop-p6-fig-3.png" alt="Figure 3"></div><figcaption class="vis-cap"><span class="badge badge-vis-method">原图精裁</span><span>Figure 3 · 第 6 页｜给定角色短语后的定位准确率（探针 B）。所有系统对表达线索的定位都是最差的一项：持有者可达 76–81%，表达只有 5–16%，说明线索框小且边界敏感。</span></figcaption></figure><h3 class="q-heading">Q5. 有什么可以进一步探索的点？</h3><ul>
+<li><strong>标注与证据表示。</strong> 每个角色只有一个参考框，小型表达框对边界选择敏感；图像上成立但未被标注的意见会被算作错误，未匹配的预测也没有人工裁决，因此精确率实际衡量的是与参考标注的一致率。</li>
+<li><strong>范围与混杂因素。</strong> 数据来自 EMOTIC 派生池，适配只在 100 张同域图像上完成；属性分析依赖 GPT-5.5 辅助标注的 599 条意见（76.0% 判为隐含线索，人工核对一致率 79.0%）；专有模型比较基于 100 张固定子集，且端点没有锁定模型快照；测试图像在探索阶段被反复使用，预训练是否见过源图像未知；多数训练变体只跑一个种子；GLM 的适配同时改变了监督与解码方式。</li>
+<li><strong>推断 · 最脆弱假设</strong>：一个紧边界框足以代表表达证据。姿态、注视和语境线索常落在整个人或跨区域上，测试集中 22.4% 的表达框与持有者框重合，表示形态与评分规则强耦合；换到失真在空间上弥散的质量定位任务，同一个 IoU 门控更容易被边界约定而不是判断能力左右。另一个隐含前提是同域小样本适配的收益能外推到新场景，原文没有做跨域测试。</li>
+<li><strong>推断 · 可验证延伸方向</strong>：把单框表示换成多框、掩码或连续区域分数，并在质量定位或失真描述数据上复现“文本固定、只替换框”的 snap 流程，检验联合指标是否仍主要由框质量决定，以及重新定义的表达证据能否缩小语义与 grounding 之间的差距。</li>
+</ul><h3 class="q-heading">Q6. 总结一下论文的主要内容</h3><p>论文把结构化情感分析从文本扩展到图像，定义了需要同时给出持有者、对象、表达与情绪极性并定位视觉证据的视觉意见挖掘任务，构建了 5,239 张图像、7,406 条意见的标注集和四个诊断探针，评测了七个开源视觉语言模型、三个单项模型与两个专有模型。结果显示，模型的意见描述能力明显强于证据定位能力：零样本语义发现 F1 最高 61.24，联合 F1 只有 15.50，表达线索的定位准确率不超过 15.69%；100 张图像上的适配稳定提升发现与语义，表达定位仍停留在 12–16%；多持有者场景的召回普遍低于单持有者场景。论文由此把表达线索定位与多持有者覆盖确定为从图像恢复结构化意见的两个独立难点。</p>
+<p>与当前研究的关系：这篇论文不涉及图像质量评分，也不使用工具调用，与 Daily Research Digest 的分布读出和 Agent harness 没有直接可比的方法结论。可直接借鉴的是评测协议：探针 A 与 B 把“给定区域写短语”和“给定短语找区域”拆开，证明两种能力会给模型排出不同顺序，这与质量定位评测中“能描述失真区域”和“能框出失真区域”属于两种能力的情况一致；grounded recall 把未被发现的元素计入分母，可以避免只统计已匹配样本时的高分假象；平均 IoU 门放过单个低重叠角色的现象，也提醒 Q-Ground 式多区域指标需要报告逐角色分数。适配提升发现而不提升定位的结果说明，SFT 未必能修复 grounding；如果后续在质量定位上遇到同类问题，固定文本、用检测器候选替换框的 snap 流程是一个成本较低的推理期对照。该文的影响、社交场景与四元组结构不能直接迁移到 IQA，引用时适合作为证据定位评测方法的参考，而不是质量评分结论的支持。</p></div><script type="application/json" id="md-paper-3">"# Reading What Images Imply: Visual Opinion Mining in Vision-Language Models\n\n- 原文：https://arxiv.org/abs/2611.38012v1\n- 版本：2611.38012v1\n\n## 📌 一句话速览\n\n把结构化意见挖掘扩展到只给图像的条件，用四个诊断探针评测 7 个开源视觉语言模型，发现意见描述与视觉证据定位严重脱节。\n\n## Q1. 这篇论文试图解决什么问题？\n\n一张照片里，不同的人可以对不同的对象持有不同态度。颁奖台上，获奖者对着奖杯微笑，亚军盯着奖牌皱眉，支持者为获奖者鼓掌；把这些反应写进描述，读者才知道参与者如何回应眼前的事件，只写“颁奖典礼”则丢掉了态度。人类判断情绪时会同时依赖身体姿态和面部（Aviezer et al., 2012），面向视障用户的视觉辅助研究也把这类语境理解列为生成描述的关键缺口（Karamolegkou et al., 2025）。自然语言处理中的结构化情感分析已经把持有者、对象、表达和极性组织成标注（Barnes et al., 2021, 2022），本文把这一结构搬到图像上，形成只给图像、不附文本的视觉意见挖掘任务。\n\n**角色绑定要求同时解释与定位。** 一个微笑本身不说明对什么满意，模型要判断是谁在表达、针对哪个对象、依据哪个可见线索；三个角色各有短语和区域，描述正确不代表证据区域选对。\n\n**表达线索小而形态不定。** 线索可能是一张脸、一双手、一段姿态或整个人。测试集表达框的中位面积只占图像的 2.0%，持有者框为 17.7%；即使把表达短语原样交给模型，定位仍然困难。\n\n**意见数量未知，场景可能包含多个持有者。** 模型要自行决定报告几条，漏报与过度生成都会破坏结果：GLM-4.1V-9B-Thinking 在 7,150 条参考意见上只输出 1,481 条，匹配意见的情绪准确率高达 87.91%，语义 F1 却只有 19.93；Qwen3.5-9B 输出 15,689 条，语义 F1 也只有 45.33。\n\n论文因此把目标定成两件事：从单张图像预测一组带框的意见四元组，并用四个诊断探针把解释、定位和发现三种能力分开测量。\n\n## Q2. 有哪些相关研究？\n\n### 1. 结构化意见挖掘与多模态情感分析\n\n自然语言处理把意见拆成方面、表达和极性，SemEval 的方面级情感分析确立了这套标注传统（Pontiki et al., 2016），后续工作把方面类别、观点和情感组织成四元组（Cai et al., 2021；Zhang et al., 2021），结构化情感分析进一步把持有者、对象、表达与极性连成依存图（Barnes et al., 2021, 2022）。多模态方面级情感分析把图像引入，用文本方面引导视觉选择（Yu and Jiang, 2019；Ling et al., 2022；Zhou et al., 2023），CORSA 还给相关视觉对象标出边界框（Liu et al., 2025）。\n\n- **共同局限**：文本、语音或预先给定的方面承担了大部分引导，图像只是辅助信号，模型不需要自己发现有哪些意见。\n- **本文差异**：只给图像，模型要自行决定意见数量，并为持有者、对象和表达分别给出视觉证据。\n\n### 2. 视觉社会与情感理解\n\n这条线直接评测模型对图像中人和场景的理解。VCR 要求回答问题并给出理由，VisualCOMET 预测画面之前、之后的事件与人物意图（Zellers et al., 2019；Park et al., 2020）；Social-IQ、MMToM-QA 和 Read the Room 把评测推进到社交情境与心理状态推断（Zadeh et al., 2019；Jin et al., 2024；Niu et al., 2026）；Spot the Ball 用行为线索推断被遮挡物体的位置（Balamurugan et al., 2026）。视觉情感分析与上下文情绪识别则预测整图或单个人的情感标签（You et al., 2015, 2017；Kosti et al., 2020；Mittal et al., 2020）。\n\n- **共同局限**：标签通常落在整张图或某个人身上，不解释态度指向什么，也不要求指出支撑判断的视觉区域。\n- **本文差异**：同一场景允许多个持有者和多个对象，每条意见都要绑定角色短语与区域，并保留对同一对象的不同反应。\n\n### 3. 视觉证据定位与 grounded 生成\n\n指代与短语定位让模型根据文本找区域，代表性工作包括 MAttNet、MDETR 与 Grounding DINO（Yu et al., 2018；Kamath et al., 2021；Liu et al., 2024）；grounded 生成把语言输出与区域或掩码关联，例如 Shikra、Ferret、GLAMM 和 LISA（Chen et al., 2023；You et al., 2024；Rasheed et al., 2024；Lai et al., 2024）。在评测一侧，e-ViL 检查自然语言解释，物体幻觉研究检查描述中不存在的对象（Kayser et al., 2021；Li et al., 2023）；Sherlock 要求为溯因推理定位证据，Seeing Culture 把文化问答与器物分割配对（Hessel et al., 2022；Satar et al., 2025）。\n\n- **共同局限**：定位对象多是给定短语描述的人或物，不区分“谁在表达、态度指向什么、哪个动作或表情构成证据”三类区域，语义正确与证据正确通常分开考察。\n- **本文差异**：四个探针在“区域→短语”和“短语→区域”两个方向上交叉测试，并加入句子引导与纯图像发现两种条件。\n\n## Q3. 论文如何解决这个问题？\n\n任务给定一张图像，要求模型输出一个意见集合，数量由模型决定。每条意见写成四元组：持有者短语与框、对象短语与框、表达短语与框，以及 Positive、Negative、Neutral 三选一的情绪极性。持有者是人或群体，对象是态度指向的人、物、场景或事件，表达是支撑判断的可见行为；表达框可以覆盖面部、手势，也可以覆盖整个人，取决于线索落在哪里。获奖者微笑看向奖杯时，持有者是获奖者，对象是奖杯，表达是“微笑着看向”，证据框落在脸部。\n\n为分清模型在哪一步出错，论文设计了四个诊断探针（图 2）。A 给定图像、参考框和角色类型，要求写出该角色的短语；B 给定角色短语，要求输出边界框；C 给定一句完整意见，要求抽取四元组并定位三个角色；D 只给图像，要求发现所有意见并定位。A 与 B 测试单项能力，C 加入句子引导，D 才是完整任务。四个探针独立评测，因此可以把“描述不出来”和“框不准”分开归因，也能检查同一种引导是否对解释和定位产生相同帮助。\n\n### 1. 意见表示与数据集\n\n$$o_i = \\big((h_i, b^h_i),\\ (t_i, b^t_i),\\ (e_i, b^e_i),\\ s_i\\big)$$\n\n其中 $h_i$、$t_i$、$e_i$ 是三类角色的短语，$b^h_i$、$b^t_i$、$b^e_i$ 是对应边界框，$s_i$ 是情绪极性。对象在画面外时（例如镜头、摄影师或画外的人），文本保留但框为空，这类意见不参与对象框评测；测试集 7,150 条意见中有 354 条属于这种情况，持有者和表达框则全部存在。\n\n数据来自 EMOTIC 的人物场景图池，六名标注者共标注 5,239 张图像、7,406 条意见。每条意见写成一句 “The [Holder] [Expression] the [Target]”，三个角色短语必须是指定句中逐字出现的连续片段；图像里有几个成立的持有者—对象配对，就有几条意见。表达框按线索类型确定：面部表情用脸，注视用脸、眼睛和头部朝向，手势用手臂，帮助或安抚用接触区域，姿态与身体语言用整个人；该框允许与持有者框重合，测试集中 22.4% 的意见如此。第一批 3,000 张由四人标注、两人复核，首轮接受率 85%；其余 2,239 张由两名复核者标注，抽查 200 张的接受率约 80%。\n\n适配集与测试集按图像划分：100 张图像、256 条意见用于适配（67 张含两条意见，33 张含三条及以上），其余 5,139 张、7,150 条意见用于测试，两个分区图像不重叠，dHash 距离不超过 6 的近似重复对为零。测试集 643 张图（12.5%）含至少两个不同持有者，覆盖 1,807 条意见（25.3%）；探针 A 与 B 各产生 21,096 个可评测的角色查询。\n\n### 2. 语义、空间与发现的联合门控\n\n探针 A 用 BGE 嵌入的余弦相似度衡量短语匹配，探针 B 报告 IoU ≥ 0.5 的框准确率。探针 C 要求三道门同时通过：三个角色短语的余弦都不低于 0.5，情绪完全一致，可用参考框上的平均 IoU 不低于 0.5。空间门写作\n\n$$g(\\hat o, o) = \\frac{1}{|R(o)|}\\sum_{r \\in R(o)} \\mathrm{IoU}(\\hat b_r, b_r) \\ge 0.5$$\n\n其中 $R(o)$ 是该意见中带有参考框的角色集合，$\\hat b_r$ 与 $b_r$ 分别是预测框与参考框。探针 C 每个查询只有一个预测，联合通过率同时等于精确率、召回率和 F1。\n\n探针 D 在同一图像内做一对一匹配：枚举所有满足指标条件的预测—参考对，按分数降序贪心接受，保证每条预测和每条参考最多使用一次。语义 F1 只要求三个角色短语都过阈值；联合 F1 再加上情绪一致与空间门。角色级分数单独匹配每个角色，条件框准确率只统计已匹配且带参考框的元素，grounded recall 则把正确匹配并定位的元素除以包括未被发现意见在内的全部参考框，因此同时惩罚漏发现与定位失败。无法解析的输出计为错误，解析率单独报告。\n\n### 3. 小样本适配与推理期框修正\n\n适配在 100 张图像上进行，把 256 条意见展开成 1,868 条覆盖四种探针格式的监督实例。六个开源模型用语言侧 LoRA 微调，rank 为 16，α 为 32，dropout 为 0.05，训练三个 epoch，学习率 $10^{-4}$，有效批大小 16，直接使用最终检查点。适配版提示允许在线索太小、无法单独框出时用整个人作为表达框，这一改动本身就会影响表达定位的评分口径。\n\n论文另测试两种不改变任务定义的改进。拒绝采样微调让已适配模型对训练查询生成多个答案，按与标注的短语相似度和框重叠筛选后，从基座模型重新训练。框修正则固定输出的意见文本，用 Grounding DINO 候选替换三个区域：top-1 取检测置信度最高者，snap 从置信度前 20 的候选里选与原 VLM 框 IoU 最高者。后者把原框当作空间提示，不接触参考框，用来检验“文本已经对了，只差框”能修复多少。\n\n## Q4. 论文做了哪些实验？\n\n### 1. 主实验与基线对比\n\n评测覆盖五个家族的七个开源视觉语言模型：Qwen3.5-9B、Qwen3.8-27B、InternVL3.5-8B、Ovis2.5-9B、Ovis2.5-2B、GLM-4.1V-9B-Thinking 和 MiniCPM-V-4.5；单项模型 Grounding DINO-B、OWLv2-B 用于探针 B，Florence-2-L 用于 A 与 B。开源模型在全部 5,139 张测试图像上评测，A、B、C、D 的查询数分别为 21,096、21,096、7,150 和 5,139。GPT-5.5 与 Gemini-3.6-Flash 另在 100 张图像、160 条意见的配对子集上以温度 0 查询。\n\n主结果见表 2。零样本语义发现最强的是 Qwen3.8-27B，语义 F1 为 61.24，联合 F1 只有 15.50；适配后最强的是 Ovis2.5-9B，两项分别为 71.55 与 16.74。加入情绪与空间门后模型排序会变化：Ovis2.5-2B 的语义 F1 为 58.18，高于 Qwen3.5-9B 的 45.33，联合 F1 却只有 5.77，不到后者 11.21 的一半。两个专有模型在配对子集上的语义 F1 为 57.08 和 61.58，联合 F1 降到 6.03 和 9.07，表达线索的 grounded recall 只有 3.75% 和 3.12%。\n\n| 模型 | A 余弦 | B 框准确率 | C 联合 | D 语义 F1 | D 联合 F1 |\n| --- | --- | --- | --- | --- | --- |\n| Qwen3.8-27B（零样本） | 64.27 | **48.03** | 38.29 | 61.24 | 15.50 |\n| Ovis2.5-2B（零样本） | 65.26 | 35.48 | 15.51 | 58.18 | 5.77 |\n| GLM-4.1V-9B（零样本） | 68.37 | 46.91 | 33.90 | 19.93 | 7.16 |\n| Ovis2.5-9B（适配） | 78.09 | 42.57 | 34.01 | **71.55** | **16.74** |\n| Qwen3.5-9B（适配） | **79.57** | 45.92 | **39.61** | 63.34 | 15.66 |\n\n表中的五项依次是探针 A 的平均 BGE 余弦、探针 B 的框准确率、探针 C 的联合通过率、探针 D 的语义 F1 与联合 F1，全部按 0–100 计。高条件分数掩盖覆盖不足的问题同样明显：GLM 只输出 1,481 条意见，解析率 74.37%，匹配意见上的情绪准确率却是七个开源模型中最高（87.91%），语义 F1 仅 19.93；模型在少量样本上判断得准，却没有把该报告的意见找全。\n\n### 2. 引导条件下的错误来源\n\n探针 B 直接给出角色短语，只考定位。图 3 显示，十个零样本系统里表达线索都是最不准的角色：Qwen3.5-9B 能定位 80.71% 的持有者，表达只有 15.69%；Grounding DINO-B 的对应数字为 76.08% 和 14.03%；OWLv2-B 的表达准确率只有 4.91%。表达框中位面积仅为图像的 2.0%，边界稍有偏移就会掉到 IoU 0.5 以下。\n\n探针 C 给出完整意见句，把抽取与定位分开。Qwen3.8-27B 的三个短语在 99.15% 的意见上通过语义阈值，平均 IoU 门只在 48.01% 上通过，情绪门为 79.06%，三道门同时通过的比例降到 38.29%。InternVL3.5-8B 的短语通过率有 96.48%，空间门只有 4.92%；MiniCPM-V-4.5 相反，短语通过率只有 54.36%，抽取本身就不稳。两个专有模型把短语通过率做到 99.38% 以上，联合分数仍只有 20.00 和 28.75；引导越充分，剩余差距越集中在定位。\n\n探针 A 与 B 的排序还会互相矛盾。InternVL 的区域描述余弦为 65.51，略高于 Qwen3.8-27B 的 64.27，框准确率却是 9.84% 对 48.03%；MiniCPM 的 A 分数最高（68.53），C 联合分数只有 5.87。能描述给定区域，不等于能为一条意见挑出证据区域，这是论文同时测试两个方向的原因。\n\n### 3. 适配、数据规模与框修正\n\n六个模型适配后，探针 A 余弦、探针 C 联合分数和探针 D 语义 F1 全部提升，配对 bootstrap 区间都在零以上；联合 F1 六个模型都上升，其中五个区间不含零。Qwen3.8-27B 起点最高，联合 F1 只增加 0.47 分，区间跨零；InternVL 起点最低，增加 12.63 分，持有者定位从 9.50% 升到 71.50%。GLM 的解析率从 74.37% 升到 99.51%，语义 F1 提高 49.02 分。代价出现在对象定位上：两个 Qwen 模型和 GLM 的对象框准确率都下降约六个百分点，Qwen3.8-27B 的持有者准确率从 81.37% 升到 82.27%，对象却从 47.72% 降到 41.47%。\n\n数据规模实验使用 Qwen3.5-9B，从同一批图像取 25、50、100 张适配。探针 A 在 25 张时已达 78.01，100 张为 79.57；探针 C 在 25 张时为 40.85，100 张为 39.61，基本持平。语义发现 F1 随数据量明显变化，从 46.27 升到 53.33 和 63.34，解析率从 78.28% 升到 84.82% 和 95.89%。表达定位在三个规模上都处于 15.06% 到 16.22%，三个 100 张种子的结果为 15.08%、15.58%、16.20%。\n\n拒绝采样微调把语义 F1 从 63.34 推到 70.30，联合 F1 从 15.66 升到 16.86，输出意见数从 11,991 降到 10,373，表达定位仍停在 16.08%。框修正的收益更直接：在五种文本来源上，snap 规则让联合 F1 提高 1.52–2.76 分，五个配对区间都在零以上；对拒绝采样模型，联合 F1 从 16.86 升到 18.81，表达 grounded recall 从 14.97% 升到 16.97%。top-1 选择的变化在 −1.67 到 +0.37 分之间，检测器微调的改动不超过 0.7 分。若额外要求检测框与原框 IoU ≥ 0.5，两个最强文本来源的表达召回区间会跨零，严格过滤会丢掉一部分有效修正。\n\n### 关键消融与边界分析\n\n- **增益主要来自发现与语义，不来自线索定位。** 同一提示下，Qwen3.5-9B 适配后语义 F1 从 46.41 升到 63.34，表达框准确率只从 15.23% 变到 15.58%；解析率甚至从 98.56% 降到 95.89%，提升不是靠更稳定的输出格式。\n- **25 张图像已足够让单项能力饱和。** 探针 A、B、C 在 25 张与 100 张之间差别很小，继续加数据主要改善发现与输出有效性；表达定位对数据量不敏感，更像是表示与任务定义带来的固定困难。\n- **修正框比微调检测器更有效。** snap 用 VLM 原框当提示，从检测器候选中挑选，收益稳定且不改变意见文本；直接微调 Grounding DINO 或取检测置信度最高的框，都没有同样幅度的提升。\n- **联合门控会放过低重叠的表达框。** 平均 IoU 门允许单个角色明显不达标：附录例子中，两条联合匹配的表达框 IoU 只有 0.19 和 0.30，因为框覆盖嘴部而参考是整脸，平均分仍过 0.5；反过来，框都对但情绪标错的意见会整体失败。\n\n## Q5. 有什么可以进一步探索的点？\n\n- **标注与证据表示。** 每个角色只有一个参考框，小型表达框对边界选择敏感；图像上成立但未被标注的意见会被算作错误，未匹配的预测也没有人工裁决，因此精确率实际衡量的是与参考标注的一致率。\n- **范围与混杂因素。** 数据来自 EMOTIC 派生池，适配只在 100 张同域图像上完成；属性分析依赖 GPT-5.5 辅助标注的 599 条意见（76.0% 判为隐含线索，人工核对一致率 79.0%）；专有模型比较基于 100 张固定子集，且端点没有锁定模型快照；测试图像在探索阶段被反复使用，预训练是否见过源图像未知；多数训练变体只跑一个种子；GLM 的适配同时改变了监督与解码方式。\n- **推断 · 最脆弱假设**：一个紧边界框足以代表表达证据。姿态、注视和语境线索常落在整个人或跨区域上，测试集中 22.4% 的表达框与持有者框重合，表示形态与评分规则强耦合；换到失真在空间上弥散的质量定位任务，同一个 IoU 门控更容易被边界约定而不是判断能力左右。另一个隐含前提是同域小样本适配的收益能外推到新场景，原文没有做跨域测试。\n- **推断 · 可验证延伸方向**：把单框表示换成多框、掩码或连续区域分数，并在质量定位或失真描述数据上复现“文本固定、只替换框”的 snap 流程，检验联合指标是否仍主要由框质量决定，以及重新定义的表达证据能否缩小语义与 grounding 之间的差距。\n\n## Q6. 总结一下论文的主要内容\n\n论文把结构化情感分析从文本扩展到图像，定义了需要同时给出持有者、对象、表达与情绪极性并定位视觉证据的视觉意见挖掘任务，构建了 5,239 张图像、7,406 条意见的标注集和四个诊断探针，评测了七个开源视觉语言模型、三个单项模型与两个专有模型。结果显示，模型的意见描述能力明显强于证据定位能力：零样本语义发现 F1 最高 61.24，联合 F1 只有 15.50，表达线索的定位准确率不超过 15.69%；100 张图像上的适配稳定提升发现与语义，表达定位仍停留在 12–16%；多持有者场景的召回普遍低于单持有者场景。论文由此把表达线索定位与多持有者覆盖确定为从图像恢复结构化意见的两个独立难点。\n\n与当前研究的关系：这篇论文不涉及图像质量评分，也不使用工具调用，与 Daily Research Digest 的分布读出和 Agent harness 没有直接可比的方法结论。可直接借鉴的是评测协议：探针 A 与 B 把“给定区域写短语”和“给定短语找区域”拆开，证明两种能力会给模型排出不同顺序，这与质量定位评测中“能描述失真区域”和“能框出失真区域”属于两种能力的情况一致；grounded recall 把未被发现的元素计入分母，可以避免只统计已匹配样本时的高分假象；平均 IoU 门放过单个低重叠角色的现象，也提醒 Q-Ground 式多区域指标需要报告逐角色分数。适配提升发现而不提升定位的结果说明，SFT 未必能修复 grounding；如果后续在质量定位上遇到同类问题，固定文本、用检测器候选替换框的 snap 流程是一个成本较低的推理期对照。该文的影响、社交场景与四元组结构不能直接迁移到 IQA，引用时适合作为证据定位评测方法的参考，而不是质量评分结论的支持。\n"</script></article></section></main><div class="app-bar" role="region" aria-label="阅读工具栏"><input id="kw-input" type="search" placeholder="关键词高亮（空格分隔）"><label><input id="kw-filter" type="checkbox"> 仅看匹配</label><button type="button" id="btn-toggle-all">全部折叠</button><button type="button" id="btn-theme">🌙 深色</button><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button></div><div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div><div class="toast" id="toast"></div><script src="../../static/katex/katex.min.js"></script><script src="../../static/katex/auto-render.min.js"></script><script>
+(function() {
+  // 1. Theme restore & toggle
+  const savedTheme = localStorage.getItem('digest_theme') || 'light';
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  const themeBtn = document.getElementById('btn-theme');
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('digest_theme', next);
+      syncThemeLabel();
+    });
+  }
+
+  // 2. Offline KaTeX math rendering
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false,
+    });
+  }
+
+  // 3. Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  // 4. Copy Markdown buttons
+  document.querySelectorAll('.btn-copy-md').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-md-id');
+      const el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      try {
+        const md = JSON.parse(el.textContent || '""');
+        await navigator.clipboard.writeText(md);
+        showToast('已复制完整 Q1–Q6 Markdown ✓');
+      } catch (e) {
+        showToast('复制失败，请手动选择');
+      }
+    });
+  });
+
+  // 5. Fold / unfold single & all papers
+  document.querySelectorAll('.btn-toggle-paper').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-target') || '');
+      if (!target) return;
+      const collapsed = target.classList.toggle('collapsed');
+      btn.textContent = collapsed ? '展开深读' : '折叠';
+    });
+  });
+  const toggleAllBtn = document.getElementById('btn-toggle-all');
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const bodies = Array.from(document.querySelectorAll('.paper-body'));
+      const anyOpen = bodies.some((b) => !b.classList.contains('collapsed'));
+      bodies.forEach((b) => {
+        b.classList.toggle('collapsed', anyOpen);
+        const btn = document.querySelector(`.btn-toggle-paper[data-target="${b.id}"]`);
+        if (btn) btn.textContent = anyOpen ? '展开深读' : '折叠';
+      });
+      toggleAllBtn.textContent = anyOpen ? '全部展开' : '全部折叠';
+    });
+  }
+
+  // 6. Image lightbox zoom
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll('.vis-img-wrap img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  }
+
+  // 7. Cool Papers style multi-keyword highlight & filter (skips KaTeX DOM nodes)
+  const kwInput = document.getElementById('kw-input');
+  const kwFilter = document.getElementById('kw-filter');
+  function clearHighlights(root) {
+    root.querySelectorAll('mark.kw-hl').forEach((m) => {
+      m.replaceWith(document.createTextNode(m.textContent || ''));
+    });
+    root.normalize();
+  }
+  function highlightNode(root, regex) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || p.closest('.katex, script, style, code, pre, mark')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue;
+      regex.lastIndex = 0;
+      if (!regex.test(text)) continue;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'kw-hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+        if (!m[0].length) break;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  function applySearch() {
+    const main = document.querySelector('main');
+    if (!main || !kwInput) return;
+    clearHighlights(main);
+    const terms = kwInput.value.trim().split(/\s+/).filter((t) => t.length >= 2);
+    const onlyMatch = kwFilter && kwFilter.checked;
+    const cards = Array.from(document.querySelectorAll('.brief-item, .paper-card'));
+    if (!terms.length) {
+      cards.forEach((c) => c.classList.remove('hidden-by-filter'));
+      return;
+    }
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(escaped.join('|'), 'gi');
+    cards.forEach((card) => {
+      const hay = (card.textContent || '').toLowerCase();
+      const matched = terms.some((t) => hay.includes(t.toLowerCase()));
+      card.classList.toggle('hidden-by-filter', Boolean(onlyMatch && !matched));
+      if (matched) highlightNode(card, re);
+    });
+  }
+  if (kwInput) kwInput.addEventListener('input', applySearch);
+  if (kwFilter) kwFilter.addEventListener('change', applySearch);
+
+  // 8. Date switcher
+  const dateSel = document.getElementById('date-select');
+  if (dateSel) {
+    dateSel.addEventListener('change', () => {
+      window.location.href = '../../digest/' + encodeURIComponent(dateSel.value) + '/index.html';
+    });
+  }
+})();
+</script></body></html>
