@@ -1,0 +1,155 @@
+{
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            }
+          },
+          "focus": {
+            "type": "boolean"
+          },
+          "curated": {
+            "type": "boolean"
+          },
+          "curation_criteria": {
+            "type": "object",
+            "properties": {
+              "specific_connection": {
+                "type": "boolean"
+              },
+              "key_body_checked": {
+                "type": "boolean"
+              },
+              "reusable_value": {
+                "type": "boolean"
+              },
+              "verifiable_identity": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "specific_connection",
+              "key_body_checked",
+              "reusable_value",
+              "verifiable_identity"
+            ],
+            "additionalProperties": false
+          },
+          "read_level": {
+            "type": "string",
+            "enum": [
+              "search_summary",
+              "key_body",
+              "body_and_figures"
+            ]
+          },
+          "figures_required": {
+            "type": "boolean"
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "paper",
+              "blog",
+              "engineering",
+              "theory"
+            ]
+          },
+          "doi": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "relevance": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "quality_reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "location": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "url",
+                "location"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "change_summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "topics",
+          "focus",
+          "curated",
+          "curation_criteria",
+          "read_level",
+          "figures_required",
+          "authors",
+          "published_at",
+          "source_type",
+          "doi",
+          "explanation",
+          "relevance",
+          "conditions",
+          "quality_reason",
+          "evidence",
+          "change_summary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "overview",
+    "items"
+  ],
+  "additionalProperties": false
+}

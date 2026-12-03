@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+outputs/
+data/
+site/
+*.egg-info/
+configs/materials/*.json
+!configs/materials/*.example.json

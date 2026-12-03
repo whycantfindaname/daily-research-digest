@@ -1,0 +1,102 @@
+{
+  "pipeline_version": 2,
+  "instance_id": "my-research",
+  "host_config": "daily_research_host.example.json",
+  "timezone": "Asia/Shanghai",
+  "project_name": "Daily Research",
+  "scholaraio_workspace": "default",
+  "notification": {
+    "enabled": false,
+    "identity": "bot",
+    "receive_id": "ou_replace_with_your_feishu_open_id",
+    "receive_id_type": "open_id",
+    "brief_max_papers": 10,
+    "max_cards": 3,
+    "deep_read_reserve_minutes": 10,
+    "web_base_url": "https://your-username.github.io/daily-research-digest"
+  },
+  "context_files": [],
+  "topics": [
+    {
+      "id": "T1",
+      "name": "Multimodal Perception & Reasoning",
+      "description": "Fine-grained visual perception, multimodal reasoning, and visual tool use in vision-language models.",
+      "preferences": [
+        "controlled ablations",
+        "failure analysis",
+        "reproducible benchmarks"
+      ],
+      "exclusions": [
+        "pure survey without new evidence"
+      ]
+    }
+  ],
+  "article_workers": 4,
+  "abstract_batch_size": 24,
+  "figure_batch_size": 4,
+  "ranking_global_pool": true,
+  "ranking_rerank_pool_size": 120,
+  "ranking_max_abstract_candidates": 96,
+  "daily_strict_recency": true,
+  "daily_recency_days": 1,
+  "load_historical_backlog": false,
+  "weekly_exploration_enabled": false,
+  "persistent_seen_dedup": true,
+  "pipeline_mode": "papers",
+  "allow_version_reentry": false,
+  "split_paper_reports": true,
+  "research_budget_minutes": {
+    "daily": 40,
+    "weekly": 60
+  },
+  "source_adapters": [
+    {
+      "id": "arxiv-new-listings",
+      "kind": "arxiv_new",
+      "categories": [
+        "cs.CV",
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "hugging-face",
+      "kind": "hf_daily",
+      "enabled": true,
+      "transport": "direct",
+      "base_url": "https://huggingface.co/api/daily_papers",
+      "use_latest": true
+    },
+    {
+      "id": "papers-cool-venues",
+      "kind": "papers_cool_venue",
+      "enabled": true,
+      "venues": [
+        "CVPR",
+        "ICCV",
+        "ECCV",
+        "ICLR",
+        "ICML",
+        "NeurIPS",
+        "AAAI",
+        "ACL",
+        "EMNLP"
+      ],
+      "max_candidates_per_venue": 30,
+      "max_new_venues_per_run": 2,
+      "min_year": 2026
+    },
+    {
+      "id": "openalex-daily",
+      "kind": "openalex",
+      "enabled": true,
+      "max_queries_per_run": 4,
+      "page_size": 25,
+      "queries": [
+        "multimodal large language model visual reasoning"
+      ]
+    }
+  ]
+}

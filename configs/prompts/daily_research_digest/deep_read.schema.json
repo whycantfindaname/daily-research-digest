@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "properties": {
+    "candidate_id": {
+      "type": "string"
+    },
+    "relevance_level": {
+      "type": "string",
+      "enum": [
+        "高（建议精读）",
+        "中（借用模块）",
+        "低（了解即可）"
+      ]
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 10,
+      "description": "1-2 sentence concise overview (problem + method + headline result, no raw LaTeX) for the brief list and paper lead."
+    },
+    "visuals": {
+      "type": "array",
+      "description": "Optional list of 1-3 precisely cropped figures/tables selected from available_visuals to embed inline in Q3 (method) and Q4 (experiments).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "visual_id": {
+            "type": "string",
+            "minLength": 2
+          },
+          "placement": {
+            "type": "string",
+            "enum": [
+              "method",
+              "experiments"
+            ]
+          },
+          "caption_zh": {
+            "type": "string",
+            "minLength": 4
+          }
+        },
+        "required": [
+          "visual_id",
+          "placement",
+          "caption_zh"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "problem": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q1. 这篇论文试图解决什么问题？"
+        },
+        "related_work": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q2. 有哪些相关研究？"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q3. 论文如何解决这个问题？"
+        },
+        "experiments": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q4. 论文做了哪些实验？"
+        },
+        "future_and_limitations": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q5. 有什么可以进一步探索的点？"
+        },
+        "summary_and_fit": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Q6. 总结一下论文的主要内容（含与当前研究的关联）"
+        }
+      },
+      "required": [
+        "problem",
+        "related_work",
+        "method",
+        "experiments",
+        "future_and_limitations",
+        "summary_and_fit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "candidate_id",
+    "relevance_level",
+    "one_liner",
+    "sections"
+  ],
+  "additionalProperties": false
+}

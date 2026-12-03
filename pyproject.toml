@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-research-digest"
+version = "0.1.0"
+description = "Resumable research discovery, reading, and daily reporting"
+requires-python = ">=3.12"
+dependencies = ["jsonschema", "PyMuPDF", "Pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["devtools*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+# PyMuPDF is required at runtime and ships no typing marker.
+[[tool.mypy.overrides]]
+module = ["fitz"]
+ignore_missing_imports = true

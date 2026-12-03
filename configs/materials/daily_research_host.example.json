@@ -1,0 +1,34 @@
+{
+  "report_dir": "./data/daily-reports",
+  "evidence_dir": "./data/evidence",
+  "log_dir": "./outputs/runs",
+  "lock_dir": "~/.local/state/daily-research-digest",
+  "scholaraio_config": "./data/library/config.yaml",
+  "scholaraio_source": "./vendor/scholaraio",
+  "model_backend": "codex",
+  "codex": "codex",
+  "model": "gpt-5.4",
+  "article_workers": 4,
+  "smart_search": "smart-search",
+  "scholaraio": "scholaraio",
+  "lark_cli": "lark-cli",
+  "call_timeout_seconds": 180,
+  "model_call_timeout_seconds": 900,
+  "ingest_call_timeout_seconds": 600,
+  "observation_minutes": {
+    "daily": 30,
+    "weekly": 60
+  },
+  "model_input_characters": 240000,
+  "research_budget_minutes": {
+    "daily": 40,
+    "weekly": 60
+  },
+  "ranking": {
+    "backend": "siliconflow",
+    "embedding_model": "Qwen/Qwen3-Embedding-8B",
+    "reranking_model": "Qwen/Qwen3-Reranker-8B",
+    "dimensions": 4096,
+    "revision": "default"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "properties": {
+    "searches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "papers",
+              "web"
+            ]
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "R1",
+              "R2",
+              "R3"
+            ]
+          },
+          "facet": {
+            "type": "string",
+            "enum": [
+              "problem",
+              "mechanism",
+              "neighbor",
+              "engineering"
+            ]
+          },
+          "query": {
+            "type": "string"
+          },
+          "historical": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "topic",
+          "facet",
+          "query",
+          "historical",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "url",
+          "pages",
+          "reason",
+          "image_urls"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stop": {
+      "type": "boolean"
+    },
+    "stop_reason": {
+      "type": "string"
+    },
+    "completed_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "papers",
+          "web"
+        ]
+      }
+    }
+  },
+  "required": [
+    "searches",
+    "reads",
+    "stop",
+    "stop_reason",
+    "completed_sources"
+  ],
+  "additionalProperties": false
+}

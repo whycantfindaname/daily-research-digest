@@ -1,0 +1,114 @@
+{
+  "type": "object",
+  "required": [
+    "daily_tldr",
+    "items",
+    "general_flashes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "daily_tldr": {
+      "type": "string",
+      "description": "2-3句总括今日最值得关注的2-3条核心信号；无条目时可为空字符串"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "tag",
+          "title",
+          "summary",
+          "topics",
+          "verified_details",
+          "community_discussion",
+          "research_action",
+          "evidence_ids"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ai_news",
+              "group_insight"
+            ]
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topics": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "verified_details": {
+            "type": "string"
+          },
+          "community_discussion": {
+            "type": "string"
+          },
+          "research_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "general_flashes": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "AI 日报中虽不直接关联特定研究主题、但全行业最值得知道的 0-3 条泛 AI 大事件（每条 1 句话快讯，不与 items 重复）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tag",
+          "headline",
+          "evidence_ids"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
